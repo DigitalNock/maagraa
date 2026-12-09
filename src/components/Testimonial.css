@@ -1,0 +1,605 @@
+/* ============================================
+   Testimonial.css — Magraa Fashions (Premium Editorial)
+   Logo palette: blue / cyan / silver / black / white
+   JSX / GSAP flow unchanged
+   ============================================ */
+
+/* Optional fonts (agar pehle se import nahi hain):
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap");
+*/
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+
+.tg-section {
+  --bg: #f3f6fa;
+  --ink: #0a0a0a;
+  --ink-soft: #46505b;
+  --gold: #0a66c2;          /* logo blue (accent) */
+  --gold-soft: #1aa7ec;     /* logo cyan  (accent light) */
+  --silver: #c9ced4;        /* logo silver ring */
+  --line: rgba(10, 10, 10, 0.14);
+  --serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 520px at 95% 0%, rgba(26, 167, 236, 0.18), transparent 60%),
+    radial-gradient(800px 560px at 0% 100%, rgba(10, 102, 194, 0.13), transparent 60%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  padding: clamp(23px, 3vw, 102px) clamp(20px, 5vw, 68px) clamp(30px, 3vw, 82px);
+}
+
+/* fine grain */
+.tg-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.05;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.tg-section *,
+.tg-section *::before,
+.tg-section *::after {
+  box-sizing: border-box;
+}
+
+.tg-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* ---------- Heading ---------- */
+
+.tg-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr);
+  column-gap: clamp(32px, 6vw, 110px);
+  align-items: end;
+  margin-bottom: clamp(56px, 8vw, 120px);
+}
+
+.tg-kicker {
+  margin: 0 0 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.tg-kicker::before {
+  content: "";
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.tg-heading h2 {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 500;
+  font-size: clamp(2.6rem, 4.2vw, 5.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+/* mask: yPercent animation ke liye clip */
+.tg-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.tg-heading-line {
+  display: block;
+  background: linear-gradient(180deg, #0a0a0a 0%, #0b2a4d 55%, var(--gold) 150%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.tg-mask:last-child .tg-heading-line {
+  font-style: italic;
+}
+
+.tg-heading-side {
+  margin: 0;
+  max-width: 400px;
+  justify-self: end;
+  padding-left: 22px;
+  border-left: 2px solid var(--gold-soft);
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+/* ---------- Layout ---------- */
+
+.tg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  column-gap: clamp(48px, 8vw, 130px);
+  align-items: center;
+}
+
+/* ---------- Figure + Tag ---------- */
+
+.tg-figure {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+}
+
+/* offset cyan outline behind photo */
+.tg-figure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(-16px, 16px);
+  border: 1px solid var(--gold-soft);
+  border-radius: 200px 10px 10px 10px;
+  opacity: 0.9;
+  box-shadow: 0 0 0 5px rgba(201, 206, 212, 0.25);
+  pointer-events: none;
+}
+
+/* clip-path GSAP ke liye khali */
+.tg-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 200px 10px 10px 10px;
+  background: #0a1422;
+  box-shadow:
+    0 44px 90px -38px rgba(6, 40, 80, 0.65),
+    0 14px 30px -16px rgba(10, 10, 10, 0.35);
+}
+
+.tg-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: saturate(0.95) contrast(1.04);
+}
+
+/* soft vignette */
+.tg-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(4, 12, 24, 0.45) 0%, rgba(4, 7, 12, 0) 45%);
+}
+
+/* hang tag — rotation GSAP karta hai, origin yahan set hai */
+.tg-tag {
+  position: absolute;
+  top: clamp(28px, 8%, 70px);
+  right: clamp(-48px, -3.4vw, -22px);
+  z-index: 3;
+  width: clamp(104px, 10vw, 128px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.tg-pin {
+  position: relative;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, var(--silver) 45%, #7d858e 100%);
+  box-shadow: 0 3px 8px rgba(10, 10, 10, 0.45);
+}
+
+.tg-thread {
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(180deg, var(--silver), rgba(10, 102, 194, 0.6));
+}
+
+.tg-tag-body {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 34px 12px 18px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #0f1e33 0%, #05080d 100%);
+  border: 1px solid rgba(26, 167, 236, 0.5);
+  box-shadow:
+    0 26px 44px -18px rgba(6, 40, 80, 0.7),
+    0 0 22px -6px rgba(26, 167, 236, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+/* punched hole */
+.tg-hole {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 1px 3px rgba(10, 10, 10, 0.5);
+}
+
+.tg-tag-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  line-height: 1;
+  color: var(--gold-soft);
+}
+
+.tg-tag-line {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-soft), var(--silver));
+  opacity: 0.9;
+}
+
+.tg-tag-loc {
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: rgba(226, 236, 247, 0.78);
+}
+
+.tg-tag-brand {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--silver);
+}
+
+/* ---------- Content ---------- */
+
+.tg-content {
+  min-width: 0;
+}
+
+.tg-label {
+  margin: 0 0 clamp(18px, 3vw, 34px);
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.tg-label::before {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* NOTE: .tg-text ke children par opacity/transform nahi — GSAP animate karta hai */
+.tg-text {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vw, 22px);
+  min-height: clamp(300px, 30vw, 380px);
+}
+
+.tg-mark {
+  display: block;
+  height: clamp(44px, 5.5vw, 76px);
+  font-family: var(--serif);
+  font-size: clamp(6rem, 10vw, 9.5rem);
+  line-height: 0.9;
+  color: var(--gold-soft);
+  user-select: none;
+}
+
+.tg-text blockquote {
+  margin: 0;
+  max-width: 28em;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.7vw, 2.55rem);
+  line-height: 1.28;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+.tg-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: clamp(14px, 2vw, 22px);
+}
+
+.tg-author img {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow:
+    0 0 0 1px var(--gold-soft),
+    0 12px 22px -10px rgba(6, 40, 80, 0.5);
+}
+
+.tg-author strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.tg-author span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ---------- Navigation ---------- */
+
+.tg-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: clamp(26px, 4vw, 48px);
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.tg-steps {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 26px);
+}
+
+.tg-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: rgba(10, 10, 10, 0.4);
+  transition: color 0.4s ease;
+}
+
+.tg-step span {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+}
+
+.tg-step i {
+  display: block;
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.6s cubic-bezier(0.22, 0.8, 0.2, 1), background 0.4s ease;
+}
+
+.tg-step:hover {
+  color: var(--ink);
+}
+
+.tg-step.is-active {
+  color: var(--ink);
+}
+
+.tg-step.is-active span {
+  color: var(--gold);
+}
+
+.tg-step.is-active i {
+  width: 54px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+}
+
+.tg-step:focus-visible,
+.tg-arrow:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 4px;
+}
+
+.tg-arrows {
+  display: flex;
+  gap: 12px;
+}
+
+.tg-arrow {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(10, 102, 194, 0.45);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+
+.tg-arrow:hover {
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+  border-color: var(--gold);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.tg-arrow:active {
+  transform: translateY(0);
+}
+
+/* ---------- Footer strip ---------- */
+
+.tg-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: clamp(37px, 3vw, 120px);
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.tg-footer i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  opacity: 0.9;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1024px) {
+  .tg-heading {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+    align-items: start;
+  }
+
+  .tg-heading-side {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .tg-layout {
+    grid-template-columns: 1fr;
+    row-gap: 64px;
+  }
+
+  .tg-figure {
+    max-width: 440px;
+    width: calc(100% - 28px);
+    justify-self: start;
+    margin-left: 16px;
+  }
+
+  .tg-tag {
+    right: -22px;
+  }
+
+  .tg-text {
+    min-height: 0;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 560px) {
+  .tg-section {
+    padding-inline: 16px;
+  }
+
+  .tg-figure {
+    width: calc(100% - 36px);
+    margin-left: 14px;
+  }
+
+  .tg-figure::before {
+    transform: translate(-10px, 10px);
+  }
+
+  .tg-media,
+  .tg-figure::before {
+    border-radius: 140px 10px 10px 10px;
+  }
+
+  .tg-tag {
+    width: 92px;
+    right: -26px;
+  }
+
+  .tg-tag-body {
+    padding: 30px 8px 14px;
+  }
+
+  .tg-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .tg-arrows {
+    align-self: flex-end;
+    margin-top: -64px;
+  }
+
+  .tg-arrow {
+    width: 48px;
+    height: 48px;
+  }
+
+  .tg-footer {
+    gap: 12px;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-step,
+  .tg-step i,
+  .tg-arrow {
+    transition: none;
+  }
+}

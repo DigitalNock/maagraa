@@ -1,0 +1,594 @@
+/* ============================================
+   Product.css — Magraa Fashions (Premium Pinned Showcase)
+   Logo palette: blue / cyan / silver / black / white
+   JSX / GSAP flow unchanged
+   ============================================ */
+
+/* Optional fonts (agar pehle se import nahi hain):
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap");
+*/
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+.product-section {
+  --bg: #f3f6fa;
+  --ink: #0a0a0a;
+  --ink-soft: #46505b;
+  --gold: #0a66c2;          /* logo blue (accent) */
+  --gold-soft: #1aa7ec;     /* logo cyan  (accent light) */
+  --silver: #c9ced4;        /* logo silver ring */
+  --line: rgba(10, 10, 10, 0.14);
+  --serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --count-h: clamp(3rem, 5vw, 4.4rem);
+
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 520px at 8% 8%, rgba(26, 167, 236, 0.18), transparent 60%),
+    radial-gradient(900px 600px at 100% 100%, rgba(10, 102, 194, 0.14), transparent 60%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+.product-section *,
+.product-section *::before,
+.product-section *::after {
+  box-sizing: border-box;
+}
+
+/* fine grain */
+.product-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.product-inner {
+  position: relative;
+  height: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vh, 56px) clamp(20px, 5vw, 72px) clamp(72px, 10vh, 104px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  column-gap: clamp(32px, 6vw, 110px);
+  align-items: center;
+}
+
+/* ---------- Left ---------- */
+
+.product-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(18px, 3.2vh, 34px);
+  min-width: 0;
+}
+
+.product-heading {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.3rem, 3.5vw, 4.9rem);
+  line-height: 1.2;
+  letter-spacing: 0.035em;
+  background: linear-gradient(180deg, #0a0a0a 0%, #0b2a4d 55%, var(--gold) 150%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* index list */
+.product-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 520px;
+  border-top: 1px solid var(--line);
+}
+
+.product-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.product-item {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 4px;
+  padding: clamp(10px, 1.7vh, 16px) 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: rgba(10, 10, 10, 0.42);
+  transition: color 0.45s ease;
+}
+
+.product-item::after {
+  content: "→";
+  font-size: 1.1rem;
+  color: var(--gold);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.product-item-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  transition: color 0.45s ease;
+}
+
+.product-item-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.1vw, 1.9rem);
+  letter-spacing: -0.01em;
+  transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.product-item:hover {
+  color: var(--ink);
+}
+
+.product-item:hover .product-item-title {
+  transform: translateX(6px);
+}
+
+.product-item.is-active {
+  color: var(--ink);
+}
+
+.product-item.is-active .product-item-num {
+  color: var(--gold);
+}
+
+.product-item.is-active .product-item-title {
+  transform: translateX(10px);
+}
+
+.product-item.is-active::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.product-item:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 2px;
+}
+
+/* details — saare stack hote hain, GSAP fade karta hai */
+.product-details {
+  position: relative;
+  max-width: 460px;
+  min-height: clamp(150px, 22vh, 200px);
+}
+
+.product-detail {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+}
+
+.product-tag {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 7px 14px;
+  border: 1px solid rgba(10, 102, 194, 0.45);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.product-detail p {
+  margin: 0 0 20px;
+  font-size: clamp(0.94rem, 1.1vw, 1.04rem);
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  transition: color 0.3s ease, gap 0.3s ease;
+}
+
+.product-link::after {
+  content: "↗";
+  font-size: 0.95rem;
+}
+
+.product-link:hover {
+  color: var(--gold);
+  gap: 14px;
+}
+
+.product-link:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 4px;
+}
+
+/* ---------- Right: arch ---------- */
+
+.product-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.product-arch {
+  position: relative;
+  height: min(72vh, 660px);
+  height: min(72svh, 660px);
+  aspect-ratio: 0.78;
+  max-width: 100%;
+}
+
+/* offset blue-silver outline arch behind */
+.product-arch-frame {
+  position: absolute;
+  inset: 0;
+  transform: translate(16px, 16px);
+  border: 1px solid var(--gold-soft);
+  border-radius: 999px 999px 30px 30px;
+  opacity: 0.85;
+  box-shadow: 0 0 0 5px rgba(201, 206, 212, 0.25);
+}
+
+.product-arch-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 999px 999px 30px 30px;
+  background: #0a1422;
+  box-shadow:
+    0 40px 80px -34px rgba(6, 40, 80, 0.6),
+    0 14px 30px -16px rgba(10, 10, 10, 0.35);
+}
+
+/* clipPath / transform GSAP ke liye khali */
+.product-img {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0a1422;
+}
+
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: saturate(1.03) contrast(1.04);
+}
+
+.product-arch-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgba(4, 12, 24, 0.82) 0%, rgba(6, 40, 80, 0.2) 38%, rgba(4, 7, 12, 0) 60%),
+    linear-gradient(180deg, rgba(4, 12, 24, 0.18) 0%, rgba(4, 7, 12, 0) 25%);
+}
+
+/* rolling counter */
+.product-count {
+  position: absolute;
+  left: clamp(20px, 3vw, 36px);
+  bottom: clamp(18px, 3vw, 34px);
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  color: #fff;
+}
+
+.product-count-window {
+  height: var(--count-h);
+  overflow: hidden;
+}
+
+.product-count-strip {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-count-strip span {
+  display: block;
+  height: var(--count-h);
+  line-height: var(--count-h);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: var(--count-h);
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.product-count em {
+  padding-bottom: 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-soft);
+}
+
+/* rotating badge */
+.product-badge {
+  position: absolute;
+  top: clamp(40px, 9%, 84px);
+  right: clamp(-44px, -3vw, -22px);
+  width: clamp(92px, 9vw, 128px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--silver);
+  box-shadow:
+    0 0 0 1px rgba(10, 102, 194, 0.35),
+    0 18px 36px -16px rgba(6, 40, 80, 0.5);
+  z-index: 3;
+}
+
+.product-badge-ring {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+}
+
+.product-badge-ring text {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: var(--ink);
+}
+
+.product-badge-m {
+  position: relative;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  color: var(--gold);
+}
+
+/* ---------- Footer / progress ---------- */
+
+.product-footer {
+  position: absolute;
+  left: clamp(20px, 5vw, 72px);
+  right: clamp(20px, 5vw, 72px);
+  bottom: clamp(20px, 4vh, 38px);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.product-footer span {
+  white-space: nowrap;
+}
+
+.product-progress {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: rgba(10, 10, 10, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.product-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+  /* transform GSAP set karta hai */
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1024px) {
+  .product-inner {
+    column-gap: 40px;
+  }
+
+  .product-badge {
+    right: -18px;
+  }
+}
+
+/* ---------- Mobile / small tablet: stacked (still pinned) ---------- */
+
+@media (max-width: 860px) {
+  .product-inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: 16px;
+    align-items: start;
+    padding-top: 24px;
+    padding-bottom: 68px;
+  }
+
+  .product-left {
+    gap: 12px;
+  }
+
+  .product-heading {
+    font-size: clamp(1.7rem, 7vw, 2.4rem);
+  }
+
+  /* index list horizontal scroll chips */
+  .product-list {
+    display: flex;
+    gap: 8px;
+    max-width: none;
+    border-top: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .product-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-list li {
+    flex: none;
+    border: 0;
+  }
+
+  .product-item {
+    display: inline-flex;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .product-item::after {
+    display: none;
+  }
+
+  .product-item-title {
+    font-size: 0.95rem;
+  }
+
+  .product-item-num {
+    font-size: 0.8rem;
+  }
+
+  .product-item.is-active {
+    border-color: var(--gold);
+    background: rgba(26, 167, 236, 0.14);
+  }
+
+  .product-item.is-active .product-item-title,
+  .product-item:hover .product-item-title {
+    transform: none;
+  }
+
+  .product-details {
+    max-width: none;
+    min-height: 118px;
+  }
+
+  .product-tag {
+    margin-bottom: 8px;
+    padding: 5px 12px;
+    font-size: 0.62rem;
+  }
+
+  .product-detail p {
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .product-visual {
+    align-self: stretch;
+    min-height: 0;
+  }
+
+  .product-arch {
+    height: 100%;
+    max-height: 100%;
+    width: auto;
+    aspect-ratio: 0.82;
+  }
+
+  .product-arch-frame {
+    transform: translate(10px, 10px);
+  }
+
+  .product-badge {
+    width: 84px;
+    top: 28px;
+    right: -14px;
+  }
+
+  .product-badge-ring text {
+    font-size: 12px;
+  }
+
+  .product-footer {
+    gap: 14px;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-inner {
+    padding-inline: 16px;
+  }
+
+  .product-count-strip span {
+    font-size: 2.6rem;
+  }
+
+  .product-section {
+    --count-h: 2.8rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .product-item,
+  .product-item-title,
+  .product-item::after,
+  .product-link {
+    transition: none;
+  }
+}
+.product-badge-m {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.product-badge-m img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

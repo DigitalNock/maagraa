@@ -1,0 +1,350 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+/* ============================================
+   TOKENS  Magraa logo: electric blue + chrome silver + black
+============================================ */
+.pre {
+  --navy: #050a14;
+  --navy-2: #0a1424;
+  --blue: #1ba5f2; /* logo bright blue   */
+  --blue-2: #7fd6ff; /* logo light cyan    */
+  --blue-deep: #0a5fb0; /* logo deep blue     */
+  --silver: #d3d7de; /* logo chrome ring   */
+  --muted: #8e9ab0;
+  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --sans: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --btn: clamp(170px, 21vw, 250px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: #f3f6fa;
+}
+
+.pre *,
+.pre *::before,
+.pre *::after {
+  box-sizing: border-box;
+}
+
+.pre p {
+  margin: 0;
+}
+
+/* ============================================
+   BACKGROUND (opens like a button hole)
+============================================ */
+.pre__bg {
+  --r: 0px;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(55% 50% at 50% 46%, rgba(27, 165, 242, 0.18), transparent 70%),
+    radial-gradient(60% 60% at 0% 100%, rgba(10, 95, 176, 0.3), transparent 70%),
+    linear-gradient(180deg, var(--navy-2), var(--navy));
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px));
+}
+
+/* soft ripples spreading from the button */
+.pre__ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(120vmin, 1100px);
+  height: min(120vmin, 1100px);
+  margin: calc(min(120vmin, 1100px) / -2) 0 0 calc(min(120vmin, 1100px) / -2);
+  border-radius: 50%;
+  border: 1px solid rgba(27, 165, 242, 0.2);
+  opacity: 0;
+  animation: pre-ripple 6s ease-out infinite;
+}
+
+.pre__ripple:nth-child(2) {
+  animation-delay: 2s;
+}
+
+.pre__ripple:nth-child(3) {
+  animation-delay: 4s;
+}
+
+/* blue edge of the opening */
+.pre__iris {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  border: 2px solid var(--blue-2);
+  box-shadow:
+    0 0 40px rgba(27, 165, 242, 0.55),
+    inset 0 0 40px rgba(27, 165, 242, 0.28);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================
+   STAGE
+============================================ */
+.pre__stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pre__logo-top {
+  position: absolute;
+  top: clamp(24px, 5vh, 52px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.pre__logo-top img {
+  display: block;
+  height: clamp(44px, 6vh, 60px);
+  width: auto;
+  border-radius: 10px;
+}
+
+.pre__foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(22px, 4vh, 40px);
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  color: rgba(142, 154, 176, 0.75);
+}
+
+.pre__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ============================================
+   RUNNING-STITCH RING
+============================================ */
+.pre__ring-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--btn) * 1.6);
+  height: calc(var(--btn) * 1.6);
+}
+
+.pre__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pre__ring circle {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-dasharray: 6 7;
+  stroke-linecap: round;
+}
+
+.pre__ring--track circle {
+  stroke: rgba(255, 255, 255, 0.13);
+}
+
+.pre__ring--prog {
+  --a: 0deg;
+  -webkit-mask-image: conic-gradient(#000 var(--a), transparent var(--a));
+  mask-image: conic-gradient(#000 var(--a), transparent var(--a));
+}
+
+.pre__ring--prog circle {
+  stroke: var(--blue);
+  filter: drop-shadow(0 0 4px rgba(27, 165, 242, 0.75));
+}
+
+/* ============================================
+   THE BUTTON  (chrome ring + blue dish, like the logo)
+============================================ */
+.pre__float {
+  position: relative;
+  z-index: 1;
+}
+
+.pre__button {
+  position: relative;
+  width: var(--btn);
+  height: var(--btn);
+  border-radius: 50%;
+  /* chrome silver outer rim */
+  background:
+    conic-gradient(from 20deg, #ffffff, #9aa1ab 18%, #eceef1 36%, #5d646f 56%, #eceef1 76%, #aab0b9 90%, #ffffff);
+  box-shadow:
+    0 40px 70px -24px rgba(0, 0, 0, 0.9),
+    0 0 90px -20px rgba(27, 165, 242, 0.55),
+    inset 0 2px 3px rgba(255, 255, 255, 0.7);
+}
+
+/* inner blue dish */
+.pre__button::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #8fdcff 0%, #1ba5f2 34%, #0a74c8 68%, #064a8c 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(2, 30, 70, 0.4),
+    inset 0 6px 14px rgba(255, 255, 255, 0.35),
+    inset 0 -8px 16px rgba(2, 25, 60, 0.45);
+}
+
+/* fine groove ring */
+.pre__button::after {
+  content: "";
+  position: absolute;
+  inset: 17%;
+  border-radius: 50%;
+  border: 1px solid rgba(2, 40, 90, 0.35);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.pre__hole {
+  position: absolute;
+  z-index: 1;
+  width: 11%;
+  height: 11%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 40% 35%, #02040a, #0e1a2e);
+  box-shadow:
+    inset 0 3px 5px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 0 2px rgba(205, 213, 226, 0.6);
+}
+
+.pre__hole--1 {
+  left: 35%;
+  top: 35%;
+}
+.pre__hole--2 {
+  left: 65%;
+  top: 35%;
+}
+.pre__hole--3 {
+  left: 35%;
+  top: 65%;
+}
+.pre__hole--4 {
+  left: 65%;
+  top: 65%;
+}
+
+/* ---------- thread ---------- */
+.pre__thread {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1.5px 1.2px rgba(0, 0, 0, 0.55));
+}
+
+.pre__thread path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.1;
+  stroke-linecap: butt;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* ============================================
+   COUNTER
+============================================ */
+.pre__info {
+  margin-top: clamp(-30px, -2vh, -10px);
+  text-align: center;
+}
+
+.pre__count {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--serif);
+  line-height: 1;
+}
+
+.pre__count span {
+  font-size: clamp(3rem, 6vw, 4.8rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, var(--blue-2), var(--blue) 55%, var(--blue-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pre__count small {
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.pre__info p {
+  margin-top: 10px !important;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  color: #e6ecf5;
+}
+
+/* ============================================
+   MOTION + MOBILE
+============================================ */
+@keyframes pre-ripple {
+  0% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .pre {
+    --btn: clamp(150px, 46vw, 200px);
+  }
+
+  .pre__ring-wrap {
+    width: calc(var(--btn) * 1.55);
+    height: calc(var(--btn) * 1.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pre__ripple {
+    animation: none;
+  }
+}
+
+.pre__count {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
