@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -15,6 +15,7 @@ import {
   faPhone,
   faLocationDot,
   faArrowUp,
+  faChevronDown,
 } from "@fortawesome/free-solid-svg-icons";
 
 import "./Footer.css";
@@ -95,8 +96,62 @@ const socials = [
   },
 ];
 
+// ---------- CONTACT / MAP DATA ----------
+const MAP_QUERY =
+  "64A+Silver+Spring+1st+Main+2nd+Cross+Prakash+Nagar+Bengaluru+560021";
+const MAP_SRC = `https://www.google.com/maps?q=${MAP_QUERY}&output=embed`;
+const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`;
+
+const enquiryTypes = [
+  "Footwear Fittings",
+  "Leather Goods Fittings",
+  "Belt Buckles",
+  "Metal Fittings",
+  "Logo Plates & Badges",
+  "Rivets & Studs",
+  "Zip Pullers",
+  "Buttons",
+  "Polymer Buckles",
+  "Garment Accessories",
+  "Key Holders",
+  "Bulk / Custom Order",
+  "Other",
+];
+
+const craftList = [
+  "Garment Accessories",
+  "Leather Goods Fittings",
+  "Footwear Fittings",
+];
+
+const initialForm = {
+  name: "",
+  email: "",
+  phone: "",
+  company: "",
+  type: "",
+  message: "",
+};
+
 export default function Footer() {
   const footerRef = useRef(null);
+  const [form, setForm] = useState(initialForm);
+  const [activeTab, setActiveTab] = useState("Home");
+
+  const handleChange = (e) =>
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+
+  // Abhi mailto khulega. Backend / EmailJS lagana ho to yahin replace karo.
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const subject = encodeURIComponent(`Enquiry – ${form.type}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nCompany: ${form.company}\nEnquiry type: ${form.type}\n\n${form.message}`
+    );
+
+    window.location.href = `mailto:magraa@magraa.in?subject=${subject}&body=${body}`;
+  };
 
   useLayoutEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -158,16 +213,6 @@ export default function Footer() {
             ease: "power3.out",
           },
           "-=0.5"
-        )
-        .from(
-          ".ft-info-block",
-          {
-            y: 35,
-            opacity: 0,
-            stagger: 0.12,
-            duration: 0.8,
-          },
-          "-=0.3"
         );
 
       // glass card halka sa tairta rahe
@@ -180,6 +225,44 @@ export default function Footer() {
           ease: "sine.inOut",
         });
       }
+
+      // contact cards (form + location)
+      gsap.from(".ft-card", {
+        y: 50,
+        opacity: 0,
+        stagger: 0.18,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".ft-contact-grid",
+          start: "top 85%",
+          toggleActions: "play none none reverse",
+        },
+      });
+
+      // brand / links / QR
+      gsap.from(".ft-info-block", {
+        y: 35,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.8,
+        scrollTrigger: {
+          trigger: ".ft-information",
+          start: "top 90%",
+          toggleActions: "play none none reverse",
+        },
+      });
+
+      gsap.from(".ft-tab", {
+        y: 20,
+        opacity: 0,
+        stagger: 0.08,
+        duration: 0.6,
+        scrollTrigger: {
+          trigger: ".ft-tabs",
+          start: "top 95%",
+        },
+      });
 
       gsap.from(".ft-bottom > *", {
         opacity: 0,
@@ -227,7 +310,7 @@ export default function Footer() {
             collection to life.
           </p>
 
-          <a href="#contact" className="ft-cta-button">
+          <a href="#footer-contact" className="ft-cta-button">
             <span>START A PROJECT</span>
             <span>↗</span>
           </a>
@@ -272,113 +355,193 @@ export default function Footer() {
         ))}
       </div>
 
-      {/* INFORMATION SECTION */}
 
-      <div className="ft-information">
-        {/* BRAND */}
+      {/* CONTACT GRID — FORM + LOCATION + ADDRESS */}
 
-        <div className="ft-info-block ft-brand-block">
-          <a href="#home" className="ft-logo">
-            <img src="/logo.png" alt="MAGRAA Logo" />
-          </a>
+      <div className="ft-contact-grid" id="footer-contact">
+        {/* 01 — ENQUIRY FORM */}
 
-          <p>
-            Magraa Fashions Pvt. Ltd is one of the reputed manufacturers of
-            World-Class Fashion Accessories for Garments, Leather Goods &
-            Footwear.
+        <div className="ft-card ft-form-card">
+          <span className="ft-card-eyebrow">01 / Get in touch</span>
+
+          <h2>
+            Send us an enquiry<span className="ft-dot">.</span>
+          </h2>
+          <p className="ft-sub">Tell us a little about your requirements.</p>
+
+          <form onSubmit={handleSubmit} className="ft-form">
+            <label className="ft-field">
+              <span>Your Name *</span>
+              <input
+                name="name"
+                required
+                placeholder="Enter your full name"
+                value={form.name}
+                onChange={handleChange}
+              />
+            </label>
+
+            <label className="ft-field">
+              <span>Email Address *</span>
+              <input
+                type="email"
+                name="email"
+                required
+                placeholder="Your email address"
+                value={form.email}
+                onChange={handleChange}
+              />
+            </label>
+
+            <label className="ft-field">
+              <span>Phone Number *</span>
+              <input
+                type="tel"
+                name="phone"
+                required
+                placeholder="+91 00000 00000"
+                value={form.phone}
+                onChange={handleChange}
+              />
+            </label>
+
+            <label className="ft-field">
+              <span>Company Name</span>
+              <input
+                name="company"
+                placeholder="Your company name"
+                value={form.company}
+                onChange={handleChange}
+              />
+            </label>
+
+            <label className="ft-field ft-full ft-select">
+              <span>Enquiry Type *</span>
+              <select
+                name="type"
+                required
+                value={form.type}
+                onChange={handleChange}
+              >
+                <option value="" disabled>
+                  Select your requirement
+                </option>
+                {enquiryTypes.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+              <FontAwesomeIcon icon={faChevronDown} className="ft-select-arrow" />
+            </label>
+
+            <label className="ft-field ft-full">
+              <span>Your Message *</span>
+              <textarea
+                name="message"
+                rows="2"
+                required
+                placeholder="Tell us about your project or requirements..."
+                value={form.message}
+                onChange={handleChange}
+              />
+            </label>
+
+            <button type="submit" className="ft-submit">
+              Send Enquiry <span>↗</span>
+            </button>
+          </form>
+        </div>
+
+        {/* 02 — LOCATION */}
+
+        <div className="ft-card ft-location-card">
+          <span className="ft-card-eyebrow">02 / Our location</span>
+
+          <h2>
+            Visit Our{" "}
+            <em>
+              Location<span className="ft-dot">.</span>
+            </em>
+          </h2>
+          <p className="ft-sub">
+            Connect with our team and discover our world of premium fashion
+            accessories.
           </p>
 
-          {/* SOCIAL ICONS */}
-
-          <div className="ft-socials">
-            {socials.map((social) => (
-              <a
-                href={social.href}
-                key={social.label}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                title={social.label}
-                className="ft-social-icon"
-              >
-                <FontAwesomeIcon icon={social.icon} />
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* QUICK LINKS */}
-
-        <nav className="ft-info-block ft-nav">
-          <h3>{quickLinks.title}</h3>
-
-          {quickLinks.links.map(([label, href]) => (
-            <a href={href} key={label}>
-              {label}
-              <span>↗</span>
+          <div className="ft-map">
+            <iframe
+              title="Magraa Fashions location"
+              src={MAP_SRC}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            <a
+              href={MAP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ft-map-open"
+            >
+              Open in Maps ↗
             </a>
-          ))}
-        </nav>
-
-        {/* QR CODE */}
-
-        <div className="ft-info-block ft-qr-block">
-          <h3>{qr.title}</h3>
-
-          <div className="ft-qr">
-            <img src={qr.src} alt={qr.alt} loading="lazy" />
-            <span>{qr.caption}</span>
           </div>
-        </div>
-
-        {/* CONTACT SECTION */}
-
-        <div className="ft-info-block ft-contact">
-          <h3>Office Address</h3>
 
           <a
-            href="https://www.google.com/maps/search/?api=1&query=64A+Silver+Spring+1st+Main+2nd+Cross+Prakash+Nagar+Bengaluru+560021"
+            href={MAP_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="ft-contact-item"
+            className="ft-info-card"
           >
-            <span className="ft-contact-icon">
+            <span className="ft-info-icon">
               <FontAwesomeIcon icon={faLocationDot} />
             </span>
-
-            <span>
-              #64-A, Silver Spring, 1st Main, 2nd Cross, Prakash Nagar,
-              Bengaluru-560021, Karnataka.
-            </span>
+            <div>
+              <small>Our Address</small>
+              <p>
+                #64-A, Silver Spring, 1st Main, 2nd Cross, Prakash Nagar,
+                Bengaluru – 560021, Karnataka.
+              </p>
+            </div>
+            <span className="ft-info-arrow">↗</span>
           </a>
 
-          <a href="mailto:magraa@magraa.in" className="ft-contact-item">
-            <span className="ft-contact-icon">
-              <FontAwesomeIcon icon={faEnvelope} />
-            </span>
-            <span>magraa@magraa.in</span>
-          </a>
+          <div className="ft-mini-row">
+            <a href="mailto:magraa@magraa.in" className="ft-info-card ft-mini">
+              <span className="ft-info-icon">
+                <FontAwesomeIcon icon={faEnvelope} />
+              </span>
+              <div>
+                <small>Email</small>
+                <p>magraa@magraa.in</p>
+              </div>
+            </a>
 
-          <a href="tel:+919448376584" className="ft-contact-item">
-            <span className="ft-contact-icon">
-              <FontAwesomeIcon icon={faPhone} />
-            </span>
-            <span>+91-9448376584</span>
-          </a>
+            <a href="tel:+919448376584" className="ft-info-card ft-mini">
+              <span className="ft-info-icon">
+                <FontAwesomeIcon icon={faPhone} />
+              </span>
+              <div>
+                <small>Call</small>
+                <p>+91-9448376584</p>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
 
-      {/* BOTTOM BAR */}
+      {/* QUICK LINKS — HORIZONTAL TABS */}
 
+
+
+      {/* BOTTOM STRIP */}
+
+      <div className="ft-bottom-strip">
       <div className="ft-bottom">
         <p>© {new Date().getFullYear()} Magraa Fashions Private Limited. ALL RIGHTS RESERVED.</p>
 
         <p>Designed &amp; Developed by : Digitalnock India Pvt Ltd</p>
 
-        <a href="#home">
-          BACK TO TOP
-          <FontAwesomeIcon icon={faArrowUp} />
-        </a>
+      </div>
       </div>
     </footer>
   );

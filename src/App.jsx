@@ -5,10 +5,11 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Philosophy from "./components/Philosophy";
 import Product from "./components/Product";
+import Collection from "./components/Collection";
+
 import Quality from "./components/Quality";
 import Gallery from "./components/Gallery";
 import Testimonial from "./components/Testimonial";
-import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import FloatingContact from "./components/FloatingContact";
 
@@ -29,10 +30,11 @@ export default function App() {
 <About image="/images/workshop.jpg" />
 <Philosophy />
 <Product />
+<Collection />
+
 <Quality />
 <Gallery />
 <Testimonial />
-<Contact />
 <Footer />
       <FloatingContact />
   </>

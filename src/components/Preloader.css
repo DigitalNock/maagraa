@@ -282,7 +282,7 @@
   justify-content: center;
   align-items: baseline;
   gap: 6px;
-  font-family: var(--serif);
+  font-family: 'Plus Jakarta Sans';
   line-height: 1;
 }
 

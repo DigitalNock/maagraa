@@ -234,7 +234,6 @@ export default function Product() {
 
         {/* Footer thread */}
         <div className="product-footer">
-          <span>Scroll to explore</span>
           <div className="product-progress">
             <div className="product-progress-fill"></div>
           </div>

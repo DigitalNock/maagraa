@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import "./Hero.css";
 
-/* slide background colours now follow the MAGRAA logo: deep blue, royal navy, graphite black */
+/* slide background colours follow the MAGRAA logo: deep blue, royal navy, graphite black */
 
 const SLIDES = [
   {
@@ -32,55 +32,166 @@ const SLIDES = [
   },
 ];
 
+const SLIDE_TIME = 4000; // ek banner kitni der (ms)
+const RESUME_AFTER = 3000; // user ke chhune ke baad auto scroll kab wapas chale (ms)
+
+const clamp = (n) => Math.min(1, Math.max(0, n));
+
 export default function Hero() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const sectionRef = useRef(null);
+  const stageRef = useRef(null);
+  const barRefs = useRef([]);
   const slide = SLIDES[index];
-  const next = () => setIndex((i) => (i + 1) % SLIDES.length);
+
+  useEffect(() => {
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const section = sectionRef.current;
+      const stage = stageRef.current;
+      const distance = section.offsetHeight - stage.offsetHeight;
+      const progress = clamp(-section.getBoundingClientRect().top / distance);
+      const raw = progress * SLIDES.length;
+
+      setIndex(Math.min(SLIDES.length - 1, Math.floor(raw)));
+
+      // har tab ki progress line scroll ke saath bharti hai
+      barRefs.current.forEach((bar, i) => {
+        if (bar) bar.style.transform = `scaleX(${clamp(raw - i)})`;
+      });
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  // apne aap scroll: saare banner khatam hote hi About Us khulta hai
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let frame = 0;
+    let last = performance.now();
+    let pausedUntil = last + 1000; // pehla banner thoda ruk kar
+    let y = null;
+
+    // user khud scroll / click kare to kuch der ruk jao
+    const pause = () => {
+      pausedUntil = performance.now() + RESUME_AFTER;
+    };
+    const events = ["wheel", "touchstart", "touchmove", "touchend", "pointerdown", "keydown"];
+    events.forEach((e) => window.addEventListener(e, pause, { passive: true }));
+
+    const tick = (now) => {
+      const dt = Math.min(now - last, 50);
+      last = now;
+
+      const section = sectionRef.current;
+      const stage = stageRef.current;
+      const rect = section.getBoundingClientRect();
+      const top = rect.top + window.scrollY;
+      const distance = section.offsetHeight - stage.offsetHeight;
+      const end = top + distance;
+
+      // user khud hero se aage nikal gaya to auto scroll band
+      if (rect.bottom <= 1) return;
+
+      if (now < pausedUntil) {
+        y = null;
+      } else {
+        const speed = distance / (SLIDES.length * SLIDE_TIME);
+        y = (y ?? window.scrollY) + speed * dt;
+
+        if (y >= end) {
+          // aakhri banner poora hua, ab About Us
+          window.scrollTo({ top: top + section.offsetHeight, behavior: "smooth" });
+          return;
+        }
+        window.scrollTo({ top: y, behavior: "instant" });
+      }
+
+      frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      events.forEach((e) => window.removeEventListener(e, pause));
+    };
+  }, []);
+
+  // tab click = us banner wali scroll position par jao
+  const goTo = (i) => {
+    const section = sectionRef.current;
+    const distance = section.offsetHeight - stageRef.current.offsetHeight;
+    const top = section.getBoundingClientRect().top + window.scrollY;
+
+    window.scrollTo({
+      top: top + ((i + 0.1) / SLIDES.length) * distance,
+      behavior: "smooth",
+    });
+  };
 
   return (
-    <section id="home" className="hero" style={{ backgroundColor: slide.color }}>
-      <div className="hero__copy" key={index}>
-        <h1>{slide.title}</h1>
-        <p>{slide.text}</p>
-        <a href="#contact" className="hero__btn">
-          Contact Us <ArrowRight size={18} aria-hidden="true" />
-        </a>
-      </div>
-
-      <div className="hero__visual">
-        {SLIDES.map((s, i) => (
-          <img
-            key={s.name}
-            src={s.image}
-            alt={s.name}
-            aria-hidden={i !== index}
-            className={i === index ? "is-active" : ""}
-          />
-        ))}
-      </div>
-
+    <section
+      id="home"
+      ref={sectionRef}
+      className="hero"
+      style={{ "--slides": SLIDES.length }}
+    >
       <div
-        className={`hero__tabs${paused ? " is-paused" : ""}`}
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocus={() => setPaused(true)}
-        onBlur={() => setPaused(false)}
+        ref={stageRef}
+        className="hero__stage"
+        style={{ backgroundColor: slide.color }}
       >
-        {SLIDES.map((s, i) => (
-          <button
-            type="button"
-            key={s.name}
-            onClick={() => setIndex(i)}
-            aria-pressed={i === index}
-          >
-            {s.name}
-            {/* progress line khatam hote hi agli slide */}
-            <span className="hero__bar" aria-hidden="true">
-              {i === index && <span onAnimationEnd={next} />}
-            </span>
-          </button>
-        ))}
+        <div className="hero__copy" key={index}>
+          <h1>{slide.title}</h1>
+          <p>{slide.text}</p>
+          <a href="#contact" className="hero__btn">
+            Contact Us <ArrowRight size={18} aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="hero__visual">
+          {SLIDES.map((s, i) => (
+            <img
+              key={s.name}
+              src={s.image}
+              alt={s.name}
+              aria-hidden={i !== index}
+              className={i === index ? "is-active" : ""}
+            />
+          ))}
+        </div>
+
+        <div className="hero__tabs">
+          {SLIDES.map((s, i) => (
+            <button
+              type="button"
+              key={s.name}
+              onClick={() => goTo(i)}
+              aria-pressed={i === index}
+            >
+              {s.name}
+              <span className="hero__bar" aria-hidden="true">
+                <span ref={(el) => (barRefs.current[i] = el)} />
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );

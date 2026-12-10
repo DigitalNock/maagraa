@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 const products = [
   {
     number: "01",
-    title: "Designer Buttons",
+    title: "Footwear Fittings ",
     category: "Garment",
     description:
       "Beautifully finished buttons that bring personality, elegance and individuality to every garment.",
@@ -18,7 +18,7 @@ const products = [
   },
   {
     number: "02",
-    title: "Zippers & Fasteners",
+    title: "Belt Bukles",
     category: "Garment",
     description:
       "Smooth, durable zippers and fasteners engineered for strength and a flawless finish.",
@@ -27,7 +27,7 @@ const products = [
   },
   {
     number: "03",
-    title: "Labels & Trims",
+    title: "Metal Fittings",
     category: "Garment",
     description:
       "Decorative labels and trims that carry your brand identity into every detail.",
@@ -53,7 +53,7 @@ const products = [
   },
   {
     number: "06",
-    title: "Studs & Metal Fittings",
+    title: "Logo Plates and Badges ",
     category: "Leather",
     description:
       "Premium hardware, decorative fittings and studs crafted to elevate every leather piece.",
@@ -62,7 +62,7 @@ const products = [
   },
   {
     number: "07",
-    title: "Eyelets & Lace Hooks",
+    title: "Zipp Pullers",
     category: "Footwear",
     description:
       "Engineered eyelets, lace hooks and rivets designed for durability and refined detailing.",
@@ -71,7 +71,7 @@ const products = [
   },
   {
     number: "08",
-    title: "Shoe Ornaments",
+    title: "Buttons  ",
     category: "Footwear",
     description:
       "Stylish ornaments and buckles that give every pair its own character and finish.",
@@ -245,7 +245,7 @@ export default function Quality() {
             <p className="pd-kicker">Our collection</p>
             <div className="pd-mask">
               <h2>
-                Designed to define <em>every detail.</em>
+                 Our Featured  <em>Products</em>
               </h2>
             </div>
           </div>
