@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./Collection.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* Default chapters (frame numbers, same as your original). Used only if you
-   don't pass a `chapters` prop. */
+/* Default chapters (frame numbers). Used only if you don't pass a `chapters` prop. */
 const DEFAULT_CHAPTERS = [
   { from: 0, to: 22, no: "01", title: "Where it begins", text: "A spark of gold across fine silk — every MAGRAA piece starts with a thought." },
   { from: 22, to: 62, no: "02", title: "Trims & Details", text: "Zippers, woven labels and buttons, finished to the last detail." },
@@ -19,6 +18,26 @@ const isLoaded = (img) => img && img.complete && img.naturalWidth > 0;
 
 // How many frames download at the same time (per sequence).
 const CONCURRENCY = 6;
+
+// Loading order: first, last, then every 16th, 8th, 4th, 2nd, every frame.
+// With no loader screen, this makes sure the animation already looks
+// smooth (using the nearest loaded frame) while the rest is still arriving.
+const buildOrder = (n) => {
+  const seen = new Set();
+  const order = [];
+  const add = (i) => {
+    if (i >= 0 && i < n && !seen.has(i)) {
+      seen.add(i);
+      order.push(i);
+    }
+  };
+  add(0);
+  add(n - 1);
+  [16, 8, 4, 2, 1].forEach((step) => {
+    for (let i = 0; i < n; i += step) add(i);
+  });
+  return order;
+};
 
 /**
  * Props (all optional):
@@ -55,14 +74,11 @@ export default function Collection({
   const chaptersRef = useRef(chapters);
   chaptersRef.current = chapters;
 
-  const [loaded, setLoaded] = useState(0);
-  const [ready, setReady] = useState(false);
-  const [missing, setMissing] = useState(0);
-
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx2d = canvas.getContext("2d");
     const images = new Array(frameCount);
+    const order = buildOrder(frameCount);
     const state = { frame: 0 };
     let cancelled = false;
     let done = 0;
@@ -70,10 +86,6 @@ export default function Collection({
     let active = 0;
     let next = 0;
     let activeChapter = -1;
-
-    setLoaded(0);
-    setMissing(0);
-    setReady(false);
 
     const frameSrc = (i) =>
       `${frameDir}/frame_${String(i + 1).padStart(4, "0")}.${ext}`;
@@ -128,7 +140,7 @@ export default function Collection({
     };
     setChapter(0);
 
-    /* ---------- ScrollTrigger is created immediately (before loading) so every
+    /* ---------- ScrollTrigger is created immediately so every
          section's pin-spacer exists in the right order ---------- */
     const gctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -168,21 +180,10 @@ export default function Collection({
       tl.fromTo(canvas, { scale: 1 }, { scale: 1.08, ease: "none", duration: 1 }, 0);
     }, sectionRef);
 
-    /* ---------- frame loading ---------- */
-    const finish = () => {
-      if (cancelled) return;
-      setReady(true);
-      draw(state.frame);
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
-    };
-
-    // Loads frames through a small queue so several sequences on one page
-    // don't all open hundreds of connections at once (this was the cause of
-    // only the first few sequences working).
+    /* ---------- silent background loading (no loader UI) ---------- */
     const pump = () => {
-      while (!cancelled && active < CONCURRENCY && next < frameCount) {
-        const i = next++;
+      while (!cancelled && active < CONCURRENCY && next < order.length) {
+        const i = order[next++];
         active++;
         const img = new Image();
         img.decoding = "async";
@@ -193,23 +194,26 @@ export default function Collection({
           active--;
           if (ok) {
             done++;
-            setLoaded(done);
-            if (i === 0) draw(0);
+            draw(state.frame); // show the best frame available right now
           } else {
             errors++;
-            setMissing(errors);
           }
-          if (done + errors === frameCount) finish();
-          else pump();
+          if (done + errors === frameCount) {
+            if (errors > 0) {
+              console.warn(`[${id}] ${errors} frame(s) not found in ${frameDir}`);
+            }
+          } else {
+            pump();
+          }
         };
 
         img.onload = () => settle(true);
-        img.onerror = () => settle(false); // a missing frame never blocks the loader
+        img.onerror = () => settle(false); // a missing frame never blocks the rest
         img.src = frameSrc(i);
       }
     };
 
-    // Start loading only when the section is close to the viewport.
+    // Start loading when the section is close to the viewport.
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -221,7 +225,7 @@ export default function Collection({
     );
     io.observe(sectionRef.current);
 
-    // Recalculate positions once all images/fonts on the page are in.
+    // Recalculate positions once the whole page (fonts, images) is in.
     const onWindowLoad = () => ScrollTrigger.refresh();
     if (document.readyState === "complete") onWindowLoad();
     else window.addEventListener("load", onWindowLoad);
@@ -238,24 +242,10 @@ export default function Collection({
     };
   }, [id, frameDir, frameCount, ext, preloadMargin]);
 
-  const pct = Math.round((loaded / frameCount) * 100);
-
   return (
     <section className="collection" id={id} ref={sectionRef}>
       <canvas className="collection__canvas" ref={canvasRef} />
       <div className="collection__shade" />
-
-      {/* loader */}
-      <div className={`collection__loader ${ready ? "is-done" : ""}`}>
-        <span className="collection__loader-label">Preparing the collection</span>
-        <div className="collection__loader-bar">
-          <i style={{ transform: `scaleX(${pct / 100})` }} />
-        </div>
-        <span className="collection__loader-pct">
-          {pct}%
-          {missing > 0 ? ` — ${missing} frame(s) not found in ${frameDir}` : ""}
-        </span>
-      </div>
 
       {/* heading */}
       <header className="collection__head">

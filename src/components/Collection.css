@@ -1,237 +1,390 @@
+/* =========================================================
+   Collection: scroll-scrubbed frame sequence (pinned by GSAP)
+   Loader hata diya gaya hai — section seedha khulta hai.
+   ========================================================= */
+
 .collection {
-  --gold: #e6c98a;
-  --gold-soft: rgba(230, 201, 138, 0.35);
-  --ink: #0a1020;
-  --ivory: #f7f1e6;
+  --nav-h: 80px;  /* apne navbar ki height */
+  --dock-h: 72px; /* mobile par neeche fixed Call/WhatsApp bar */
+  --silver: #c9dcf2;
+  --chrome: linear-gradient(135deg, #fff 0%, #dbe9fa 35%, #8fabd0 52%, #fff 70%, #b9cfea 100%);
+  --pad-x: clamp(20px, 6vw, 96px);
   position: relative;
+  box-sizing: border-box;
   width: 100%;
   height: 100vh;
-  height: 100dvh;
+  height: 100svh;
   overflow: hidden;
-  background: var(--ink);
-  color: var(--ivory);
   isolation: isolate;
+  background: #050d1a; /* frame aane se pehle bhi dark, blank white nahi */
+  color: #fff;
 }
 
+/* ---------- frame canvas ---------- */
 .collection__canvas {
   position: absolute;
   inset: 0;
+  z-index: 0;
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
-  transform-origin: 50% 55%;
+  transform-origin: 50% 50%;
   will-change: transform;
-  z-index: -2;
 }
 
-/* readability overlay: dark at left + bottom, clear on the product */
+/* text padhne layak banane ke liye halka shade */
 .collection__shade {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  pointer-events: none;
+  z-index: 1;
   background:
-    linear-gradient(90deg, rgba(10, 16, 32, 0.78) 0%, rgba(10, 16, 32, 0.35) 38%, transparent 65%),
-    linear-gradient(0deg, rgba(10, 16, 32, 0.7) 0%, transparent 35%),
-    linear-gradient(180deg, rgba(10, 16, 32, 0.5) 0%, transparent 25%);
-}
-
-/* ---------- loader ---------- */
-.collection__loader {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  background: var(--ink);
-  transition: opacity 0.8s ease, visibility 0.8s ease;
-}
-.collection__loader.is-done {
-  opacity: 0;
-  visibility: hidden;
-}
-.collection__loader-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-.collection__loader-bar {
-  width: min(260px, 60vw);
-  height: 1px;
-  background: rgba(255, 255, 255, 0.15);
-  overflow: hidden;
-}
-.collection__loader-bar i {
-  display: block;
-  height: 100%;
-  background: var(--gold);
-  transform-origin: left;
-  transition: transform 0.2s linear;
-}
-.collection__loader-pct {
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  opacity: 0.7;
+    linear-gradient(90deg, rgba(5, 13, 26, 0.72) 0%, rgba(5, 13, 26, 0.25) 45%, transparent 70%),
+    linear-gradient(0deg, rgba(5, 13, 26, 0.7) 0%, transparent 38%),
+    linear-gradient(180deg, rgba(5, 13, 26, 0.55) 0%, transparent 26%);
+  pointer-events: none;
 }
 
 /* ---------- heading ---------- */
 .collection__head {
   position: absolute;
-  top: clamp(88px, 12vh, 130px);
-  left: clamp(24px, 6vw, 96px);
-  max-width: 560px;
-}
-.collection__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 0.72rem;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-.collection__eyebrow::before {
-  content: "";
-  width: 42px;
-  height: 1px;
-  background: var(--gold);
-}
-.collection__title {
-  margin: 14px 0 0;
-  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
-  font-weight: 500;
-  font-size: clamp(2rem, 4.6vw, 4rem);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-}
-.collection__title em {
-  font-style: italic;
-  color: var(--gold);
-}
-
-/* ---------- chapters ---------- */
-.collection__chapters {
-  position: absolute;
-  left: clamp(24px, 6vw, 96px);
-  bottom: clamp(48px, 11vh, 120px);
-  width: min(440px, calc(100% - 48px));
-  height: 190px;
-}
-.collection__chapter {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding-left: 22px;
-  border-left: 1px solid var(--gold-soft);
-  opacity: 0;
-  transform: translateY(26px);
-  filter: blur(6px);
-  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
-    filter 0.7s ease;
+  z-index: 2;
+  top: calc(var(--nav-h) + clamp(14px, 4svh, 40px));
+  left: var(--pad-x);
+  right: var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   pointer-events: none;
 }
-.collection__chapter.is-active {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-.collection__no {
-  display: block;
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
-  font-size: 0.95rem;
-  color: var(--gold);
-  margin-bottom: 8px;
-}
-.collection__chapter h3 {
-  margin: 0 0 10px;
-  font-family: "Playfair Display", Georgia, serif;
-  font-weight: 500;
-  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
-  line-height: 1.1;
-}
-.collection__chapter p {
-  margin: 0;
-  max-width: 38ch;
-  font-size: 0.98rem;
-  line-height: 1.65;
-  color: rgba(247, 241, 230, 0.8);
+
+.collection__eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--silver);
 }
 
-/* ---------- progress rail ---------- */
+.collection__title {
+  margin: 0;
+  max-width: 18ch;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.1rem, 4.6vw, 4.6rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+  background: var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.collection__title em {
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* ---------- chapters (sab ek hi jagah par stacked, active wala dikhta hai) ---------- */
+.collection__chapters {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad-x);
+  bottom: clamp(40px, 11svh, 120px);
+  display: grid;
+  width: min(520px, calc(100% - var(--pad-x) * 2 - 70px));
+}
+
+.collection__chapter {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(26px);
+  pointer-events: none;
+  transition:
+    opacity 0.6s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s linear 0.6s;
+}
+
+.collection__chapter.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.6s ease 0.1s,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s,
+    visibility 0s;
+}
+
+.collection__no {
+  display: block;
+  margin-bottom: 4px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201, 220, 242, 0.7);
+}
+
+.collection__chapter h3 {
+  margin: 0 0 12px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+
+.collection__chapter p {
+  position: relative;
+  margin: 0;
+  padding-top: 16px;
+  max-width: 42ch;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  line-height: 1.7;
+  color: var(--silver);
+}
+
+/* silai wali line */
+.collection__chapter p::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 90px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--silver) 0 10px, transparent 10px 16px);
+}
+
+/* ---------- progress rail (right side) ---------- */
 .collection__rail {
   position: absolute;
-  right: clamp(18px, 3.2vw, 48px);
+  z-index: 2;
+  right: clamp(16px, 3vw, 44px);
   top: 50%;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
+  pointer-events: none;
 }
+
 .collection__count {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.5rem;
-  color: var(--gold);
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
 }
+
 .collection__count small {
-  font-size: 0.75rem;
-  color: rgba(247, 241, 230, 0.6);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(201, 220, 242, 0.6);
 }
+
 .collection__rail-track {
   position: relative;
-  width: 1px;
-  height: 140px;
-  background: rgba(255, 255, 255, 0.2);
+  width: 2px;
+  height: clamp(110px, 30svh, 260px);
+  background: rgba(201, 220, 242, 0.25);
   overflow: hidden;
 }
+
 .collection__rail-track i {
   position: absolute;
   inset: 0;
-  background: var(--gold);
-  transform-origin: top;
+  display: block;
+  background: var(--chrome);
   transform: scaleY(0);
-}
-.collection__scroll {
-  writing-mode: vertical-rl;
-  font-size: 0.65rem;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  color: rgba(247, 241, 230, 0.6);
+  transform-origin: top;
 }
 
-/* ---------- responsive ---------- */
-@media (max-width: 768px) {
+.collection__scroll {
+  writing-mode: vertical-rl;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(201, 220, 242, 0.7);
+}
+
+/* =========================================================
+   MOBILE (<= 820px)
+   ========================================================= */
+@media (max-width: 820px) {
+  .collection {
+    --nav-h: 68px;
+    --pad-x: 22px;
+  }
+
   .collection__shade {
     background:
-      linear-gradient(0deg, rgba(10, 16, 32, 0.88) 0%, rgba(10, 16, 32, 0.4) 45%, transparent 70%),
-      linear-gradient(180deg, rgba(10, 16, 32, 0.6) 0%, transparent 30%);
+      linear-gradient(0deg, rgba(5, 13, 26, 0.88) 0%, rgba(5, 13, 26, 0.45) 38%, transparent 62%),
+      linear-gradient(180deg, rgba(5, 13, 26, 0.6) 0%, transparent 28%);
   }
+
+  .collection__head {
+    right: calc(var(--pad-x) + 40px);
+    gap: 8px;
+  }
+
+  .collection__eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+  }
+
+  .collection__title {
+    font-size: clamp(1.9rem, 8vw, 2.8rem);
+  }
+
+  /* neeche wale fixed Call/WhatsApp bar ke upar */
+  .collection__chapters {
+    left: var(--pad-x);
+    width: calc(100% - var(--pad-x) - 62px);
+    bottom: calc(var(--dock-h) + 16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .collection__no {
+    font-size: clamp(2.4rem, 12vw, 3.4rem);
+  }
+
+  .collection__chapter h3 {
+    margin-bottom: 8px;
+    font-size: clamp(1.45rem, 6.4vw, 2rem);
+  }
+
+  .collection__chapter p {
+    padding-top: 12px;
+    font-size: clamp(0.86rem, 3.8vw, 1rem);
+    line-height: 1.55;
+  }
+
+  .collection__chapter p::before {
+    width: 64px;
+  }
+
   .collection__rail {
-    right: 12px;
+    right: max(12px, env(safe-area-inset-right, 0px));
+    top: calc(var(--nav-h) + 40svh);
+    transform: none;
+    gap: 10px;
   }
+
+  .collection__count {
+    font-size: 1.15rem;
+  }
+
   .collection__rail-track {
-    height: 90px;
+    height: clamp(80px, 20svh, 160px);
   }
+
   .collection__scroll {
     display: none;
   }
-  .collection__chapters {
-    bottom: 40px;
-    height: 170px;
+}
+
+/* chhote / kam height wale phone */
+@media (max-width: 820px) and (max-height: 700px) {
+  .collection__no {
+    font-size: 2.2rem;
   }
+
   .collection__chapter p {
-    font-size: 0.9rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+}
+
+/* =========================================================
+   PHONE LANDSCAPE (kam height, kisi bhi width par)
+   ========================================================= */
+@media (max-height: 520px) and (orientation: landscape) {
+  .collection {
+    --nav-h: 56px;
+    --dock-h: 0px;
+    --pad-x: max(24px, env(safe-area-inset-left, 0px));
+  }
+
+  .collection__shade {
+    background:
+      linear-gradient(90deg, rgba(5, 13, 26, 0.8) 0%, rgba(5, 13, 26, 0.3) 50%, transparent 75%),
+      linear-gradient(0deg, rgba(5, 13, 26, 0.6) 0%, transparent 40%);
+  }
+
+  .collection__head {
+    top: calc(var(--nav-h) + 6px);
+    right: var(--pad-x);
+    gap: 4px;
+  }
+
+  .collection__eyebrow {
+    font-size: 0.62rem;
+  }
+
+  .collection__title {
+    font-size: clamp(1.3rem, 3.6vw, 2.2rem);
+    max-width: 30ch;
+  }
+
+  .collection__chapters {
+    bottom: 16px;
+    width: min(440px, 52%);
+  }
+
+  .collection__no {
+    margin-bottom: 0;
+    font-size: 1.8rem;
+  }
+
+  .collection__chapter h3 {
+    margin-bottom: 4px;
+    font-size: 1.3rem;
+  }
+
+  .collection__chapter p {
+    padding-top: 8px;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .collection__rail {
+    top: 50%;
+    right: max(14px, env(safe-area-inset-right, 0px));
+    transform: translateY(-50%);
+    gap: 8px;
+  }
+
+  .collection__rail-track {
+    height: 22svh;
+  }
+
+  .collection__scroll {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .collection__chapter {
-    transition: opacity 0.3s ease;
+  .collection__chapter,
+  .collection__chapter.is-active {
+    transition: none;
     transform: none;
-    filter: none;
+  }
+
+  .collection__canvas {
+    will-change: auto;
   }
 }
