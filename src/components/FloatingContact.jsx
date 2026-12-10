@@ -49,33 +49,32 @@ export default function FloatingContact() {
 
   return (
     <div className="floating-contact">
+      {/* Mobile: neeche fixed footer bar (Call + WhatsApp, horizontal).
+          Desktop: sirf WhatsApp ka floating gola, Call chhupa rehta hai. */}
+      <div className="floating-dock">
+        <a
+          href={`tel:+${phoneNumber}`}
+          className="floating-call"
+          aria-label="Call MAGRAA"
+        >
+          <FontAwesomeIcon icon={faPhone} />
+          <span className="floating-label">Call Us</span>
+        </a>
 
-      {/* WHATSAPP BUTTON - DESKTOP & MOBILE */}
-
-      <a
-        href={`https://wa.me/${phoneNumber}`}
-        className="floating-whatsapp"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-      >
-        <FontAwesomeIcon icon={faWhatsapp} />
-        <span className="floating-tooltip">Chat with us</span>
-      </a>
-
-      {/* CALL BUTTON - MOBILE ONLY */}
-
-      <a
-        href={`tel:+${phoneNumber}`}
-        className="floating-call"
-        aria-label="Call MAGRAA"
-      >
-        <FontAwesomeIcon icon={faPhone} />
-        <span>CALL US</span>
-      </a>
+        <a
+          href={`https://wa.me/${phoneNumber}`}
+          className="floating-whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+        >
+          <FontAwesomeIcon icon={faWhatsapp} />
+          <span className="floating-label">WhatsApp</span>
+          <span className="floating-tooltip">Chat with us</span>
+        </a>
+      </div>
 
       {/* SCROLL TO TOP - DESKTOP & MOBILE */}
-
       <button
         type="button"
         className={`floating-top${visible ? " is-visible" : ""}`}
@@ -96,7 +95,6 @@ export default function FloatingContact() {
         </svg>
         <FontAwesomeIcon icon={faArrowUp} className="floating-top__icon" />
       </button>
-
     </div>
   );
 }

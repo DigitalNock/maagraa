@@ -97,11 +97,9 @@ const socials = [
 ];
 
 // ---------- CONTACT / MAP DATA ----------
-const MAP_QUERY =
-  "64A+Silver+Spring+1st+Main+2nd+Cross+Prakash+Nagar+Bengaluru+560021";
+const MAP_QUERY = "Magraa+Fashions+Pvt.+Ltd.+12.989006,77.557693";
 const MAP_SRC = `https://www.google.com/maps?q=${MAP_QUERY}&output=embed`;
 const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`;
-
 const enquiryTypes = [
   "Footwear Fittings",
   "Leather Goods Fittings",

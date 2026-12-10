@@ -147,12 +147,11 @@
   padding: 12px 22px;
   border-radius: 999px;
   background:linear-gradient(120deg, #4bb7f5, #1c92e1 50%, #1f97e4);
-  color: #1a1306;
+  color: white;
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 12px 26px -12px rgba(227, 184, 102, 0.7);
   transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
 }
 
