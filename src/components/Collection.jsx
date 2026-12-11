@@ -5,6 +5,9 @@ import "./Collection.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Mobile address-bar show/hide must NOT re-calculate pins (this causes jumps/overlap).
+ScrollTrigger.config({ ignoreMobileResize: true });
+
 /* Default chapters (frame numbers). Used only if you don't pass a `chapters` prop. */
 const DEFAULT_CHAPTERS = [
   { from: 0, to: 22, no: "01", title: "Where it begins", text: "A spark of gold across fine silk — every MAGRAA piece starts with a thought." },
@@ -19,9 +22,11 @@ const isLoaded = (img) => img && img.complete && img.naturalWidth > 0;
 // How many frames download at the same time (per sequence).
 const CONCURRENCY = 6;
 
+// Extra zoom applied while scrolling (drawn inside the canvas, NOT via CSS transform,
+// so nothing can bleed outside the section and overlap the next one).
+const ZOOM = 0.07;
+
 // Loading order: first, last, then every 16th, 8th, 4th, 2nd, every frame.
-// With no loader screen, this makes sure the animation already looks
-// smooth (using the nearest loaded frame) while the rest is still arriving.
 const buildOrder = (n) => {
   const seen = new Set();
   const order = [];
@@ -44,10 +49,13 @@ const buildOrder = (n) => {
  *  id            unique id per section, e.g. "collection-1"
  *  frameDir      folder inside /public, e.g. "/sequence1"
  *  frameCount    number of frames in that folder
- *  ext           file extension: "webp" | "jpg" | "png"
+ *  ext           "webp" | "jpg" | "png"
  *  chapters      [{ from, to, no, title, text }]  from/to = FRAME numbers
  *  eyebrow/title heading text
+ *  scrollLength  how many screen-heights the section stays pinned (default 4.5)
  *  preloadMargin how early (before the section scrolls in) frames start loading
+ *  order         position of this section on the page (0 = first pinned section,
+ *                1 = second, ...). Needed so GSAP calculates pins top-to-bottom.
  */
 export default function Collection({
   id = "collection",
@@ -61,7 +69,9 @@ export default function Collection({
       Crafted <em>detail</em> by detail
     </>
   ),
-  preloadMargin = "400%",
+  scrollLength = 4.5,
+  preloadMargin = "300%",
+  order: sectionOrder = 0,
 }) {
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
@@ -76,10 +86,13 @@ export default function Collection({
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const ctx2d = canvas.getContext("2d");
+    const ctx2d = canvas.getContext("2d", { alpha: false });
     const images = new Array(frameCount);
     const order = buildOrder(frameCount);
-    const state = { frame: 0 };
+
+    // target  = where the scroll is (0..1)
+    // current = smoothed value that we actually draw (0..1)
+    const state = { target: 0, current: 0 };
     let cancelled = false;
     let done = 0;
     let errors = 0;
@@ -90,9 +103,9 @@ export default function Collection({
     const frameSrc = (i) =>
       `${frameDir}/frame_${String(i + 1).padStart(4, "0")}.${ext}`;
 
-    /* ---------- draw one frame (cover-fit); falls back to nearest loaded ---------- */
-    const draw = (value) => {
-      let i = Math.min(frameCount - 1, Math.max(0, Math.round(value)));
+    /* ---------- draw one frame (cover-fit + zoom); falls back to nearest loaded ---------- */
+    const draw = (f, zoom) => {
+      let i = Math.min(frameCount - 1, Math.max(0, Math.round(f)));
       if (!isLoaded(images[i])) {
         let found = -1;
         for (let d = 1; d < frameCount; d++) {
@@ -106,28 +119,13 @@ export default function Collection({
       const cw = canvas.width;
       const ch = canvas.height;
       if (!cw || !ch) return;
-      const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight) * zoom;
       const w = img.naturalWidth * scale;
       const h = img.naturalHeight * scale;
       ctx2d.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
     };
 
-    /* ---------- keep canvas pixel size in sync with its CSS size ---------- */
-    const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.round(canvas.clientWidth * dpr);
-      const h = Math.round(canvas.clientHeight * dpr);
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-      }
-      draw(state.frame);
-    };
-    size();
-    const ro = new ResizeObserver(size);
-    ro.observe(canvas);
-
-    /* ---------- chapters / counter (direct DOM, no re-render per scroll tick) ---------- */
+    /* ---------- chapters / counter (direct DOM, no React re-render) ---------- */
     const setChapter = (idx) => {
       if (idx === activeChapter) return;
       activeChapter = idx;
@@ -138,49 +136,72 @@ export default function Collection({
         countRef.current.firstChild.textContent = String(idx + 1).padStart(2, "0");
       }
     };
-    setChapter(0);
 
-    /* ---------- ScrollTrigger is created immediately so every
-         section's pin-spacer exists in the right order ---------- */
+    /* ---------- render everything for the current (smoothed) progress ---------- */
+    const render = () => {
+      const p = state.current;
+      const f = p * (frameCount - 1);
+      draw(f, 1 + ZOOM * p);
+      if (railRef.current) railRef.current.style.transform = `scaleY(${p})`;
+      const list = chaptersRef.current;
+      const idx = list.findIndex((c) => f >= c.from && f < c.to);
+      setChapter(idx === -1 ? list.length - 1 : idx);
+    };
+
+    /* ---------- keep canvas pixel size in sync with its CSS size ---------- */
+    const size = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = Math.round(canvas.clientWidth * dpr);
+      const h = Math.round(canvas.clientHeight * dpr);
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      render();
+    };
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(canvas);
+
+    /* ---------- smooth follow: ease `current` towards `target` ---------- */
+    const tick = () => {
+      const diff = state.target - state.current;
+      if (Math.abs(diff) < 0.0004) {
+        if (state.current !== state.target) {
+          state.current = state.target;
+          render();
+        }
+        return;
+      }
+      // frame-rate independent easing
+      const k = 1 - Math.pow(1 - 0.14, gsap.ticker.deltaRatio());
+      state.current += diff * k;
+      render();
+    };
+    gsap.ticker.add(tick);
+
+    /* ---------- ScrollTrigger: pins the section, only stores progress ---------- */
     const gctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          id,
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "+=450%",
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.5,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (railRef.current) {
-              railRef.current.style.transform = `scaleY(${self.progress})`;
-            }
-            const f = self.progress * (frameCount - 1);
-            const list = chaptersRef.current;
-            const idx = list.findIndex((c) => f >= c.from && f < c.to);
-            setChapter(idx === -1 ? list.length - 1 : idx);
-          },
+      ScrollTrigger.create({
+        id,
+        trigger: sectionRef.current,
+        start: "top top",
+        // Use the section's own CSS height (100svh) so pin length and layout always agree.
+        end: () =>
+          `+=${Math.round(sectionRef.current.offsetHeight * scrollLength)}`,
+        pin: true,
+        pinSpacing: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        // Earlier sections must be calculated first (higher number = first).
+        refreshPriority: -sectionOrder,
+        onUpdate: (self) => {
+          state.target = self.progress;
         },
       });
-
-      tl.to(
-        state,
-        {
-          frame: frameCount - 1,
-          ease: "none",
-          duration: 1,
-          onUpdate: () => draw(state.frame),
-        },
-        0
-      );
-
-      tl.fromTo(canvas, { scale: 1 }, { scale: 1.08, ease: "none", duration: 1 }, 0);
     }, sectionRef);
 
-    /* ---------- silent background loading (no loader UI) ---------- */
+    /* ---------- silent background loading ---------- */
     const pump = () => {
       while (!cancelled && active < CONCURRENCY && next < order.length) {
         const i = order[next++];
@@ -194,7 +215,7 @@ export default function Collection({
           active--;
           if (ok) {
             done++;
-            draw(state.frame); // show the best frame available right now
+            render(); // show the best frame available right now
           } else {
             errors++;
           }
@@ -225,22 +246,30 @@ export default function Collection({
     );
     io.observe(sectionRef.current);
 
-    // Recalculate positions once the whole page (fonts, images) is in.
+    // Recalculate every pin position once fonts/images of the WHOLE page are in.
+    // (Wrong positions here = sections overlapping each other.)
     const onWindowLoad = () => ScrollTrigger.refresh();
-    if (document.readyState === "complete") onWindowLoad();
-    else window.addEventListener("load", onWindowLoad);
+    if (document.readyState === "complete") {
+      requestAnimationFrame(onWindowLoad);
+    } else {
+      window.addEventListener("load", onWindowLoad);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => !cancelled && ScrollTrigger.refresh());
+    }
 
     return () => {
       cancelled = true;
+      gsap.ticker.remove(tick);
       io.disconnect();
       ro.disconnect();
       window.removeEventListener("load", onWindowLoad);
-      gctx.revert();
+      gctx.revert(); // kills the trigger and removes the pin-spacer cleanly
       images.forEach((img) => {
         if (img) { img.onload = null; img.onerror = null; }
       });
     };
-  }, [id, frameDir, frameCount, ext, preloadMargin]);
+  }, [id, frameDir, frameCount, ext, preloadMargin, scrollLength, sectionOrder]);
 
   return (
     <section className="collection" id={id} ref={sectionRef}>
@@ -253,7 +282,7 @@ export default function Collection({
         <h2 className="collection__title">{title}</h2>
       </header>
 
-      {/* chapters */}
+      {/* chapters (all stacked in one grid cell, only the active one is visible) */}
       <div className="collection__chapters">
         {chapters.map((c, i) => (
           <article

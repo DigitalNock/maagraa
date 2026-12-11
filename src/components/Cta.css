@@ -1,0 +1,459 @@
+/* =========================================================
+   CTASection: heading + arch images + glass chip + showcase strip
+   Class prefix "cta-" hai, isliye Footer.css se koi takraav nahi.
+   ========================================================= */
+
+.cta {
+  --cta-bg: #050d1a; /* footer ke background se match karna ho to yahan badlo */
+  --silver: #c9dcf2;
+  --chrome: linear-gradient(135deg, #fff 0%, #dbe9fa 35%, #8fabd0 52%, #fff 70%, #b9cfea 100%);
+  --cta-pad-x: clamp(20px, 6vw, 96px);
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(49px, 1vw, 120px) 0 clamp(40px, 2vw, 78px);
+  background: var(--cta-bg);
+  color: #fff;
+  overflow: hidden;
+}
+
+/* ---------- top: text + visual ---------- */
+.cta-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 100px);
+  padding: 0
+    max(var(--cta-pad-x), env(safe-area-inset-right, 0px))
+    0
+    max(var(--cta-pad-x), env(safe-area-inset-left, 0px));
+}
+
+.cta-left {
+  min-width: 0;
+}
+
+.cta-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--silver);
+}
+
+/* eyebrow se pehle silai wali line */
+.cta-eyebrow i {
+  display: block;
+  flex: none;
+  width: 44px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--silver) 0 8px, transparent 8px 13px);
+}
+
+/* heading: har line ek mask ke andar, neeche se upar uthti hai */
+.cta-heading {
+  margin: 0 0 24px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 3.2vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+.cta-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em; /* g, y jaise letters ka neeche wala hissa na kate */
+}
+
+.cta-heading-line {
+  display: block;
+  background: var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cta-text {
+  margin: 0 0 34px;
+  max-width: 46ch;
+  font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+  line-height: 1.8;
+  color: var(--silver);
+}
+
+.cta-button {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 8px 8px 30px;
+  border-radius: 999px;
+  background: var(--chrome);
+  color: #071a30;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cta-button-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #071a30;
+  color: #fff;
+  font-size: 1.1rem;
+  transition: transform 0.4s ease;
+}
+
+/* chamak */
+.cta-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+}
+
+.cta-button:focus-visible {
+  outline: 2px solid var(--silver);
+  outline-offset: 4px;
+}
+
+/* ---------- visual: arch image + circle + glass chip ---------- */
+.cta-visual {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 5 / 6;
+}
+
+.cta-visual-main {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 82%;
+  height: 86%;
+  overflow: hidden;
+  border-radius: 999px 999px 18px 18px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 0 0 1px rgba(201, 220, 242, 0.5),
+    0 40px 80px rgba(0, 0, 0, 0.5);
+}
+
+/* stitched border */
+.cta-visual-main::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  z-index: 2;
+  border: 1.5px dashed rgba(255, 255, 255, 0.7);
+  border-radius: 999px 999px 10px 10px;
+  pointer-events: none;
+}
+
+.cta-visual-main img,
+.cta-visual-small img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cta-visual-small {
+  position: absolute;
+  left: 0;
+  bottom: 6%;
+  width: 38%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 5px solid var(--cta-bg);
+  box-shadow:
+    0 0 0 1px rgba(201, 220, 242, 0.5),
+    0 20px 44px rgba(0, 0, 0, 0.5);
+}
+
+/* bahar wala chip entry animation ke liye, andar wala tairne ke liye */
+.cta-visual-chip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(58%, 250px);
+}
+
+.cta-chip-inner {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(201, 220, 242, 0.3);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
+.cta-chip-label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cta-chip-inner ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cta-chip-inner li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 0.88rem;
+  color: var(--silver);
+  border-top: 1px solid rgba(201, 220, 242, 0.18);
+}
+
+.cta-chip-inner li i {
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(201, 220, 242, 0.6);
+}
+
+/* ---------- showcase strip: floating, staggered cards ---------- */
+.cta-showcase {
+  --cta-accent: #22a6ff;
+  --cta-stagger: clamp(40px, 4.6vw, 88px); /* 2 aur 4 number wale card kitne neeche */
+  --cta-float: -14px;                       /* floating ki unchai */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(14px, 2.4vw, 46px);
+  margin-top: clamp(40px, 6vw, 90px);
+  padding:
+4px
+    max(var(--cta-pad-x), env(safe-area-inset-right, 0px))
+    calc(var(--cta-stagger) + 0px)
+    max(var(--cta-pad-x), env(safe-area-inset-left, 0px));
+}
+
+.cta-showcase-item {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 19 / 31;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(70, 150, 255, 0.38);
+  box-shadow:
+    0 0 0 1px rgba(8, 24, 56, 0.7),
+    0 0 30px rgba(34, 166, 255, 0.14),
+    0 30px 60px rgba(0, 0, 0, 0.55);
+  animation: cta-float 5.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* pehla card arch shape me */
+.cta-showcase-item:first-child {
+  border-radius: 999px 999px 26px 26px;
+}
+
+/* 2 aur 4 number wale card neeche, 1 aur 3 upar */
+.cta-showcase-item:nth-child(even) {
+  margin-top: var(--cta-stagger);
+}
+
+/* sab ek saath nahi tairte: alag speed aur alag shuruaat */
+.cta-showcase-item:nth-child(1) { animation-duration: 5.5s; animation-delay: 0s; }
+.cta-showcase-item:nth-child(2) { animation-duration: 6.5s; animation-delay: -2.6s; }
+.cta-showcase-item:nth-child(3) { animation-duration: 6s;   animation-delay: -1.2s; }
+.cta-showcase-item:nth-child(4) { animation-duration: 7s;   animation-delay: -4.2s; }
+
+@keyframes cta-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--cta-float));
+  }
+}
+
+.cta-showcase-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.cta-showcase-item figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 90px 24px 22px;
+  background: linear-gradient(0deg, rgba(3, 10, 24, 0.92) 0%, rgba(3, 10, 24, 0.45) 55%, transparent 100%);
+  font-family: inherit;
+  font-size: clamp(1rem, 1.5vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+
+.cta-showcase-item figcaption span {
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cta-accent);
+}
+
+/* hover sirf mouse wale devices par */
+@media (hover: hover) {
+  .cta-button:hover .cta-button-arrow {
+    transform: rotate(-45deg);
+  }
+
+  .cta-button:hover::after {
+    left: 130%;
+  }
+
+  .cta-showcase-item:hover img {
+    transform: scale(1.07);
+  }
+}
+
+/* =========================================================
+   TABLET / MOBILE
+   ========================================================= */
+@media (max-width: 1000px) {
+  .cta-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .cta-visual {
+    justify-self: center;
+    max-width: 480px;
+  }
+
+  .cta-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .cta {
+    --cta-pad-x: 22px;
+    /* neeche fixed Call/WhatsApp bar ke liye jagah */
+    padding-bottom: calc(0px + 2px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cta-eyebrow {
+    margin-bottom: 16px;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+  }
+
+  .cta-eyebrow i {
+    width: 30px;
+  }
+
+  .cta-heading {
+    font-size: clamp(1.9rem, 8.2vw, 2.8rem);
+  }
+
+  .cta-text {
+    margin-bottom: 26px;
+    font-size: clamp(0.9rem, 3.8vw, 1.02rem);
+    line-height: 1.65;
+  }
+
+  .cta-button {
+    justify-content: space-between;
+    width: min(100%, 320px);
+    padding: 6px 6px 6px 24px;
+    font-size: 0.82rem;
+  }
+
+  .cta-button-arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cta-chip-inner {
+    padding: 12px 14px;
+  }
+
+  .cta-chip-label {
+    margin-bottom: 6px;
+    font-size: 1rem;
+  }
+
+  .cta-chip-inner li {
+    padding: 5px 0;
+    font-size: 0.8rem;
+  }
+
+  .cta-showcase {
+    --cta-stagger: 36px;
+    --cta-float: -8px;
+    gap: 14px;
+  }
+
+  .cta-showcase-item {
+    aspect-ratio: 3 / 4.4;
+    border-radius: 20px;
+  }
+
+  .cta-showcase-item:first-child {
+    border-radius: 999px 999px 20px 20px;
+  }
+
+  .cta-showcase-item figcaption {
+    gap: 8px;
+    padding: 56px 14px 14px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .cta-visual-chip {
+    width: 62%;
+  }
+
+  .cta-chip-inner li:nth-child(3) {
+    display: none; /* bahut chhoti screen par chip chhota rakho */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-showcase-item {
+    animation: none;
+  }
+
+  .cta-showcase-item img,
+  .cta-button-arrow,
+  .cta-button::after {
+    transition: none;
+  }
+}

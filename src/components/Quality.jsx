@@ -5,11 +5,14 @@ import "./Quality.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Mobile address-bar show/hide must NOT recalculate pins (causes jumps / overlap).
+ScrollTrigger.config({ ignoreMobileResize: true });
+
 /* Images: replace with your own photos from /public/products/ for the final build. */
 const products = [
   {
     number: "01",
-    title: "Footwear Fittings ",
+    title: "Footwear Fittings",
     category: "Garment",
     description:
       "Beautifully finished buttons that bring personality, elegance and individuality to every garment.",
@@ -53,7 +56,7 @@ const products = [
   },
   {
     number: "06",
-    title: "Logo Plates and Badges ",
+    title: "Logo Plates and Badges",
     category: "Leather",
     description:
       "Premium hardware, decorative fittings and studs crafted to elevate every leather piece.",
@@ -71,7 +74,7 @@ const products = [
   },
   {
     number: "08",
-    title: "Buttons  ",
+    title: "Buttons",
     category: "Footwear",
     description:
       "Stylish ornaments and buckles that give every pair its own character and finish.",
@@ -85,6 +88,7 @@ const pad = (v) => String(v).padStart(2, "0");
 export default function Quality() {
   const sectionRef = useRef(null);
   const pinRef = useRef(null);
+  const headRef = useRef(null);
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
   const fillRef = useRef(null);
@@ -95,17 +99,18 @@ export default function Quality() {
     const root = sectionRef.current;
     const q = gsap.utils.selector(root);
     const n = products.length;
+    let cancelled = false;
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
       /* ==========================================
          DESKTOP: pinned horizontal scroll
-         each card lands on the left, then the next
       ========================================== */
       mm.add(
         "(min-width: 861px) and (prefers-reduced-motion: no-preference)",
         () => {
+          // layout switches to "pinned, exactly one screen tall" BEFORE we measure anything
           root.classList.add("is-horizontal");
 
           const viewport = viewportRef.current;
@@ -119,7 +124,10 @@ export default function Quality() {
           const getDist = () =>
             Math.max(0, track.scrollWidth - viewport.clientWidth);
 
-          const tween = gsap.to(track, { x: () => -getDist(), ease: "none" });
+          const tween = gsap.to(track, {
+            x: () => -getDist(),
+            ease: "none",
+          });
 
           let last = -1;
 
@@ -143,15 +151,16 @@ export default function Quality() {
             start: "top top",
             end: () => "+=" + getDist(),
             pin: true,
-            scrub: 1,
+            pinSpacing: true,
+            scrub: 0.8,
             animation: tween,
-            anticipatePin: 1,
             invalidateOnRefresh: true,
             snap: {
               snapTo: 1 / (n - 1),
-              duration: { min: 0.25, max: 0.7 },
-              delay: 0.06,
+              duration: { min: 0.2, max: 0.6 },
+              delay: 0.08,
               ease: "power2.inOut",
+              inertia: false,
             },
             onUpdate: (self) => update(self.progress),
           });
@@ -163,7 +172,7 @@ export default function Quality() {
             const inner = card.querySelector(".pd-card-in");
             gsap.from(inner, {
               clipPath: "inset(100% 0% 0% 0%)",
-              duration: 1.1,
+              duration: 1,
               ease: "power4.inOut",
               scrollTrigger: {
                 trigger: card,
@@ -182,7 +191,7 @@ export default function Quality() {
       );
 
       /* ==========================================
-         MOBILE: native swipe + reveal
+         MOBILE: native swipe + reveal (no pin)
       ========================================== */
       mm.add(
         "(max-width: 860px) and (prefers-reduced-motion: no-preference)",
@@ -199,27 +208,39 @@ export default function Quality() {
       );
 
       /* ==========================================
-         HEADING: one orchestrated entrance
+         HEADING entrance
       ========================================== */
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const head = headRef.current;
         gsap
           .timeline({
-            scrollTrigger: { trigger: ".pd-head", start: "top 88%" },
+            scrollTrigger: { trigger: head, start: "top 90%", once: true },
           })
-          .from(".pd-mask h2", {
+          .from(head.querySelector(".pd-mask h2"), {
             yPercent: 108,
-            duration: 1.2,
+            duration: 1.1,
             ease: "power4.out",
           })
           .from(
-            ".pd-kicker, .pd-lead",
+            head.querySelectorAll(".pd-kicker, .pd-lead"),
             { opacity: 0, y: 20, stagger: 0.12, duration: 0.8, ease: "power3.out" },
             "-=0.8"
           );
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    /* Re-measure every pin once the whole page (fonts / images) is ready.
+       Wrong measurements here are what make sections overlap each other. */
+    const refresh = () => !cancelled && ScrollTrigger.refresh();
+    if (document.readyState === "complete") requestAnimationFrame(refresh);
+    else window.addEventListener("load", refresh);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", refresh);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -240,12 +261,12 @@ export default function Quality() {
           </span>
         </div>
 
-        <header className="pd-head">
+        <header className="pd-head" ref={headRef}>
           <div className="pd-head-copy">
             <p className="pd-kicker">Our collection</p>
             <div className="pd-mask">
               <h2>
-                 Our Featured  <em>Products</em>
+                Our Featured <em>Products</em>
               </h2>
             </div>
           </div>
@@ -268,7 +289,7 @@ export default function Quality() {
                     <img
                       src={p.image}
                       alt={p.title}
-                      loading="lazy"
+                      decoding="async"
                       onError={(e) => {
                         e.currentTarget.style.display = "none";
                       }}

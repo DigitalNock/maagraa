@@ -6,10 +6,10 @@ import About from "./components/About";
 import Philosophy from "./components/Philosophy";
 import Product from "./components/Product";
 import Collection from "./components/Collection";
-
 import Quality from "./components/Quality";
 import Gallery from "./components/Gallery";
 import Testimonial from "./components/Testimonial";
+import Cta from "./components/Cta";
 import Footer from "./components/Footer";
 import FloatingContact from "./components/FloatingContact";
 
@@ -31,10 +31,10 @@ export default function App() {
 <Philosophy />
 <Product />
 <Collection />
-
 <Quality />
 <Gallery />
 <Testimonial />
+<Cta />
 <Footer />
       <FloatingContact />
   </>

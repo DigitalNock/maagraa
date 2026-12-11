@@ -222,3 +222,8 @@ img {
     background: var(--ql-linen);
     color: var(--ql-ink);
 }
+.ft-field textarea {
+    min-height: 130px;
+    max-height: 120px;
+    resize: vertical;
+}
