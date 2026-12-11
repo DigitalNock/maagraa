@@ -274,6 +274,12 @@
   }
 }
 
+/* mobile par button ki chamak apne aap chalti hai (touch par hover nahi hota) */
+@keyframes hero-shine {
+  0%, 55% { left: -60%; }
+  100%    { left: 140%; }
+}
+
 /* =========================================================
    TABLET / chhota laptop (821px – 1100px)
    Do column rehte hain, bas thoda tight
@@ -293,8 +299,10 @@
 }
 
 /* =========================================================
-   MOBILE  (<= 820px)  — premium centred layout
-   [ arch image + glow ] / [ centred text + button ] / [ glass tabs ]
+   MOBILE  (<= 820px)  — PREMIUM centred layout
+   Order:  1) heading + content + chhota button
+           2) arch image (bacha hua poora space)
+           3) glass tabs (sabse neeche)
    Sab kuch svh se naapa gaya hai, isliye har phone ki screen me fit.
    Desktop (>820px) par is block ka koi asar nahi.
    ========================================================= */
@@ -302,16 +310,14 @@
   .hero {
     --nav-h: 68px;  /* mobile navbar ki height ke hisaab se badlo */
     --dock-h: 72px; /* neeche wale floating "Call Us" bar ki jagah */
-    --pad-top: calc(var(--nav-h) + clamp(14px, 5svh, 56px));
+    --pad-top: calc(var(--nav-h) + clamp(10px, 3svh, 36px));
   }
 
-  /* image, text, tabs ek dusre ke paas; bacha hua space teeno ke beech
-     barabar bant jaata hai */
   .hero__stage {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
-    align-content: space-between;
-    gap: clamp(14px, 2.4svh, 30px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-content: stretch;
+    gap: clamp(12px, 2.2svh, 26px);
     padding:
       var(--pad-top)
       max(22px, env(safe-area-inset-right, 0px))
@@ -319,32 +325,94 @@
       max(22px, env(safe-area-inset-left, 0px));
   }
 
-  /* brand naam ab image ke peeche, dono side se jhaankta hai */
+  /* brand naam image ke peeche, dono side se jhaankta hai */
   .hero__stage::before {
-    top: calc(var(--pad-top) + 9svh);
+    top: 56%;
     bottom: auto;
-    font-size: 22vw;
+    transform: translate(-50%, -50%);
+    font-size: 24vw;
     letter-spacing: 0.02em;
     -webkit-text-stroke: 1px rgba(201, 220, 242, 0.2);
   }
 
-  /* spotlight image ke peeche, beech me */
+  /* spotlight image ke peeche + upar halki roshni */
   .hero__stage::after {
     background:
-      radial-gradient(60% 38% at 50% 30%, rgba(90, 150, 230, 0.38), transparent 72%),
-      radial-gradient(80% 30% at 50% 100%, rgba(30, 80, 160, 0.25), transparent 70%),
+      radial-gradient(70% 16% at 50% 0%, rgba(143, 171, 208, 0.22), transparent 80%),
+      radial-gradient(64% 34% at 50% 58%, rgba(90, 150, 230, 0.4), transparent 72%),
+      radial-gradient(80% 26% at 50% 100%, rgba(30, 80, 160, 0.28), transparent 70%),
       repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 5px),
       repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 5px);
   }
 
-  /* ---------- arch image ---------- */
-  .hero__visual {
+  /* ---------- 1. text (centred) ---------- */
+  .hero__copy {
     grid-row: 1;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero__copy h1 {
+    margin: 0 0 6px;
+    max-width: 20ch;
+    font-size: clamp(1.5rem, 6.8vw, 2.4rem);
+    line-height: 1.16;
+    letter-spacing: 0.015em;
+  }
+
+  .hero__copy p {
+    margin: 0 0 14px;
+    padding-top: 16px;
+    max-width: 40ch;
+    font-size: clamp(0.82rem, 3.5vw, 1rem);
+    line-height: 1.6;
+    color: rgba(201, 220, 242, 0.9);
+  }
+
+  /* silai wali line beech me */
+  .hero__copy p::before {
+    left: 50%;
+    width: 72px;
+    transform: translateX(-50%);
+  }
+
+  /* CHHOTA Contact Us button: content jitni hi chaudai, full-width nahi */
+  .hero__btn {
+    width: auto;
+    justify-content: center;
+    gap: 10px;
+    padding: 4px 4px 4px 18px;
+    font-size: 0.78rem;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    box-shadow:
+      0 8px 20px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+  }
+
+  .hero__btn svg {
+    width: 14px;
+    height: 14px;
+    padding: 6px;
+  }
+
+  .hero__btn::after {
+    animation: hero-shine 3.6s ease-in-out 1.6s infinite;
+    transition: none;
+  }
+
+  /* ---------- 2. arch image: thodi chhoti (88%) ---------- */
+  .hero__visual {
+    grid-row: 2;
+    align-self: center;
     justify-self: center;
     width: auto;
+    height: 88%;          /* pehle 100% tha, ab thoda chhota */
     max-width: 100%;
-    /* screen ki height ya width, jo kam ho, usse fit; ratio hamesha 4:5 */
-    height: max(150px, min(44svh, calc((100vw - 44px) * 1.25)));
+    max-height: 88%;      /* pehle 100% tha */
     aspect-ratio: 4 / 5;
     border-radius: 999px 999px 22px 22px;
     box-shadow:
@@ -370,90 +438,61 @@
     pointer-events: none;
   }
 
-  /* ---------- text (centred) ---------- */
-  .hero__copy {
-    grid-row: 2;
-    align-self: start;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .hero__copy h1 {
-    margin: 0 0 8px;
-    max-width: 22ch;
-    /* FIX: pehle clamp(3.45rem, 7.4vw, 2.4rem) tha — min > max hone se
-       heading hamesha 3.45rem (bahut bada) rehti thi */
-    font-size: clamp(1.7rem, 7.4vw, 2.6rem);
-    line-height: 1.14;
-    letter-spacing: 0.02em;
-  }
-
-  .hero__copy p {
-    margin: 0 0 16px;
-    padding-top: 14px;
-    max-width: 44ch;
-    font-size: clamp(0.86rem, 3.8vw, 1.05rem);
-    line-height: 1.55;
-  }
-
-  /* silai wali line beech me */
-  .hero__copy p::before {
-    left: 50%;
-    width: 72px;
-    transform: translateX(-50%);
-  }
-
-  .hero__btn {
-    justify-content: space-between;
-    gap: 14px;
-    width: min(100%, 300px);
-    padding: 6px 6px 6px 24px;
-    font-size: 0.92rem;
-    letter-spacing: 0.02em;
-  }
-
-  .hero__btn svg {
-    padding: 9px;
-  }
-
-  /* ---------- tabs: glass bar ---------- */
+  /* ---------- 3. tabs: glass bar, sabse neeche ---------- */
   .hero__tabs {
     grid-row: 3;
     grid-column: auto;
-    gap: 12px;
-    padding: 12px 14px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(201, 220, 242, 0.2);
-    border-radius: 16px;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    gap: 6px;
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(201, 220, 242, 0.22);
+    border-radius: 18px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
 
   .hero__tabs button {
     gap: 8px;
-    min-height: 44px; /* touch target */
-    font-size: 0.86rem;
+    min-height: 46px; /* touch target */
+    padding: 9px 8px 0;
+    border-radius: 12px;
+    font-size: 0.84rem;
     line-height: 1.15;
+    text-align: center;
+    justify-content: space-between;
+    transition: color 0.3s, background-color 0.3s;
+  }
+
+  .hero__tabs button[aria-pressed="true"] {
+    background: rgba(201, 220, 242, 0.13);
+  }
+
+  .hero__bar {
+    margin: 0 -8px;
+    width: calc(100% + 16px);
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
   }
 }
 
 /* chhote / kam height wale phone (iPhone SE jaise) */
 @media (max-width: 820px) and (max-height: 700px) {
-  .hero__visual {
-    height: max(130px, min(28svh, calc((100vw - 44px) * 1.25)));
+  .hero {
+    --dock-h: 64px;
   }
 
   .hero__stage::before {
-    top: calc(var(--pad-top) + 3svh);
+    font-size: 20vw;
   }
 
   .hero__copy h1 {
-    font-size: clamp(1.45rem, 6.6vw, 2rem);
+    font-size: clamp(1.35rem, 6.2vw, 1.8rem);
   }
 
   .hero__copy p {
+    margin-bottom: 10px;
+    padding-top: 12px;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
@@ -461,12 +500,21 @@
     overflow: hidden;
   }
 
-  .hero__tabs {
-    padding: 9px 12px;
+  .hero__btn {
+    gap: 8px;
+    padding: 3px 3px 3px 15px;
+    font-size: 0.72rem;
+  }
+
+  .hero__btn svg {
+    width: 12px;
+    height: 12px;
+    padding: 5px;
   }
 
   .hero__tabs button {
     min-height: 0;
+    padding-top: 7px;
   }
 }
 
@@ -478,20 +526,25 @@
   }
 
   .hero__tabs {
-    gap: 8px;
-    padding: 10px;
+    gap: 4px;
+    padding: 5px;
   }
 
   .hero__tabs button {
-    font-size: 0.76rem;
+    padding-left: 5px;
+    padding-right: 5px;
+    font-size: 0.74rem;
+  }
+
+  .hero__bar {
+    margin: 0 -5px;
+    width: calc(100% + 10px);
   }
 }
 
 /* =========================================================
    PHONE LANDSCAPE (kam height) — kisi bhi width par
-   FIX: pehle 820px se chhoti width wale landscape phone (jaise 667x375)
-   ko portrait wala stacked layout mil jaata tha aur sab kat jaata tha.
-   Ab yahan do-column compact layout aata hai.
+   Do-column compact layout, warna image ke liye jagah nahi bachti.
    ========================================================= */
 @media (max-height: 520px) and (orientation: landscape) {
   .hero {
@@ -514,6 +567,7 @@
   .hero__stage::before {
     top: auto;
     bottom: 4%;
+    transform: translateX(-50%);
     font-size: clamp(4rem, 18vw, 9rem);
   }
 
@@ -547,7 +601,7 @@
   }
 
   .hero__copy p {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     padding-top: 12px;
     font-size: 0.9rem;
     line-height: 1.5;
@@ -566,25 +620,29 @@
 
   .hero__btn {
     width: auto;
-    padding: 4px 4px 4px 20px;
-    font-size: 0.88rem;
+    gap: 8px;
+    padding: 3px 3px 3px 15px;
+    font-size: 0.74rem;
   }
 
   .hero__btn svg {
-    padding: 8px;
+    width: 12px;
+    height: 12px;
+    padding: 5px;
   }
 
   .hero__tabs {
     grid-row: auto;
     grid-column: 1 / -1;
     gap: 10px;
-    padding: 6px 12px;
+    padding: 4px 8px;
     border-radius: 12px;
   }
 
   .hero__tabs button {
     min-height: 0;
     gap: 6px;
+    padding-top: 6px;
     font-size: 0.9rem;
   }
 }
@@ -597,6 +655,10 @@
   .hero__btn::after,
   .hero__tabs button {
     transition: none;
+  }
+
+  .hero__btn::after {
+    animation: none;
   }
 
   .hero__copy > * {

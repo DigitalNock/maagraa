@@ -50,21 +50,16 @@ export default function FloatingContact() {
 
   return (
     <div className="floating-contact">
-      {/* Desktop: sirf WhatsApp ka gola (scroll-top ke upar).
-          Mobile: neeche premium bar with Call Us + WhatsApp. */}
+      {/* Upar se neeche (mobile): Call -> WhatsApp -> Scroll to top
+          Desktop par Call chhupa rehta hai, sirf WhatsApp + Scroll to top dikhte hain. */}
       <div className="floating-dock">
         <a
           href={`tel:+${PHONE_NUMBER}`}
           className="floating-call"
           aria-label="Call MAGRAA"
         >
-          <span className="fc-icon">
-            <FontAwesomeIcon icon={faPhone} />
-          </span>
-          <span className="fc-text">
-            <small>Talk to us</small>
-            <strong>Call Us</strong>
-          </span>
+          <FontAwesomeIcon icon={faPhone} className="fc-icon" />
+          <span className="floating-tooltip">Call us</span>
         </a>
 
         <a
@@ -74,13 +69,7 @@ export default function FloatingContact() {
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
         >
-          <span className="fc-icon">
-            <FontAwesomeIcon icon={faWhatsapp} />
-          </span>
-          <span className="fc-text">
-            <small>Chat on</small>
-            <strong>WhatsApp</strong>
-          </span>
+          <FontAwesomeIcon icon={faWhatsapp} className="fc-icon" />
           <span className="floating-tooltip">Chat with us</span>
         </a>
       </div>
