@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 // Mobile address-bar show/hide must NOT recalculate pins (causes jumps / overlap).
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-/* Images: replace with your own photos from /public/products/ for the final build. */
+/* Replace with your own photos from /public/products/ for the final build. */
 const products = [
   {
     number: "01",
@@ -105,107 +105,92 @@ export default function Quality() {
       const mm = gsap.matchMedia();
 
       /* ==========================================
-         DESKTOP: pinned horizontal scroll
+         ALL SCREENS: pinned horizontal scroll
+         (same flow on desktop + mobile)
       ========================================== */
-      mm.add(
-        "(min-width: 861px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          // layout switches to "pinned, exactly one screen tall" BEFORE we measure anything
-          root.classList.add("is-horizontal");
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // switch layout to "pinned, exactly one screen tall" BEFORE measuring
+        root.classList.add("is-horizontal");
 
-          const viewport = viewportRef.current;
-          const track = trackRef.current;
-          const fill = fillRef.current;
-          const cards = q(".pd-card");
-          const ambients = q(".pd-ambient");
+        const viewport = viewportRef.current;
+        const track = trackRef.current;
+        const fill = fillRef.current;
+        const cards = q(".pd-card");
+        const ambients = q(".pd-ambient");
 
-          gsap.set(fill, { scaleX: 0, transformOrigin: "left center" });
+        gsap.set(fill, { scaleX: 0, transformOrigin: "left center" });
 
-          const getDist = () =>
-            Math.max(0, track.scrollWidth - viewport.clientWidth);
+        const getDist = () =>
+          Math.max(0, track.scrollWidth - viewport.clientWidth);
 
-          const tween = gsap.to(track, {
-            x: () => -getDist(),
-            ease: "none",
-          });
+        const tween = gsap.to(track, {
+          x: () => -getDist(),
+          ease: "none",
+        });
 
-          let last = -1;
+        let last = -1;
 
-          const update = (progress) => {
-            gsap.set(fill, { scaleX: progress });
+        const update = (progress) => {
+          gsap.set(fill, { scaleX: progress });
 
-            if (watermarkRef.current)
-              gsap.set(watermarkRef.current, { xPercent: -progress * 28 });
+          if (watermarkRef.current)
+            gsap.set(watermarkRef.current, { xPercent: -progress * 28 });
 
-            const idx = Math.min(n - 1, Math.round(progress * (n - 1)));
-            if (idx === last) return;
-            last = idx;
+          const idx = Math.min(n - 1, Math.round(progress * (n - 1)));
+          if (idx === last) return;
+          last = idx;
 
-            cards.forEach((c, i) => c.classList.toggle("is-active", i === idx));
-            ambients.forEach((a, i) => a.classList.toggle("is-on", i === idx));
-            if (counterRef.current) counterRef.current.textContent = pad(idx + 1);
-          };
+          cards.forEach((c, i) => c.classList.toggle("is-active", i === idx));
+          ambients.forEach((a, i) => a.classList.toggle("is-on", i === idx));
+          if (counterRef.current) counterRef.current.textContent = pad(idx + 1);
+        };
 
-          ScrollTrigger.create({
-            trigger: pinRef.current,
-            start: "top top",
-            end: () => "+=" + getDist(),
-            pin: true,
-            pinSpacing: true,
-            scrub: 0.8,
-            animation: tween,
-            invalidateOnRefresh: true,
-            snap: {
-              snapTo: 1 / (n - 1),
-              duration: { min: 0.2, max: 0.6 },
-              delay: 0.08,
-              ease: "power2.inOut",
-              inertia: false,
-            },
-            onUpdate: (self) => update(self.progress),
-          });
+        ScrollTrigger.create({
+          trigger: pinRef.current,
+          start: "top top",
+          end: () => "+=" + getDist(),
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+          scrub: 0.8,
+          animation: tween,
+          invalidateOnRefresh: true,
+          snap: {
+            snapTo: 1 / (n - 1),
+            duration: { min: 0.2, max: 0.6 },
+            delay: 0.08,
+            ease: "power2.inOut",
+            inertia: false,
+          },
+          onUpdate: (self) => update(self.progress),
+        });
 
-          update(0);
+        update(0);
 
-          /* card reveal as each one enters */
-          cards.forEach((card) => {
-            const inner = card.querySelector(".pd-card-in");
-            gsap.from(inner, {
-              clipPath: "inset(100% 0% 0% 0%)",
-              duration: 1,
-              ease: "power4.inOut",
-              scrollTrigger: {
-                trigger: card,
-                containerAnimation: tween,
-                start: "left 98%",
-                toggleActions: "play none none reverse",
-              },
-            });
-          });
-
-          return () => {
-            root.classList.remove("is-horizontal");
-            cards.forEach((c) => c.classList.remove("is-active"));
-          };
-        }
-      );
-
-      /* ==========================================
-         MOBILE: native swipe + reveal (no pin)
-      ========================================== */
-      mm.add(
-        "(max-width: 860px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          gsap.from(q(".pd-card"), {
-            y: 36,
+        /* card reveal as each one enters (cards stay visible if this never fires) */
+        cards.forEach((card, i) => {
+          if (i === 0) return; // first card is already on screen
+          const inner = card.querySelector(".pd-card-in");
+          gsap.from(inner, {
             opacity: 0,
-            stagger: 0.1,
-            duration: 0.8,
+            y: 40,
+            duration: 0.9,
             ease: "power3.out",
-            scrollTrigger: { trigger: viewportRef.current, start: "top 88%" },
+            scrollTrigger: {
+              trigger: card,
+              containerAnimation: tween,
+              start: "left 100%",
+              toggleActions: "play none none none",
+            },
           });
-        }
-      );
+        });
+
+        return () => {
+          root.classList.remove("is-horizontal");
+          cards.forEach((c) => c.classList.remove("is-active"));
+          gsap.set(track, { clearProps: "transform" });
+        };
+      });
 
       /* ==========================================
          HEADING entrance
@@ -229,8 +214,7 @@ export default function Quality() {
       });
     }, sectionRef);
 
-    /* Re-measure every pin once the whole page (fonts / images) is ready.
-       Wrong measurements here are what make sections overlap each other. */
+    /* Re-measure once fonts / images are ready */
     const refresh = () => !cancelled && ScrollTrigger.refresh();
     if (document.readyState === "complete") requestAnimationFrame(refresh);
     else window.addEventListener("load", refresh);
@@ -246,7 +230,6 @@ export default function Quality() {
   return (
     <section className="pd-section" id="products" ref={sectionRef}>
       <div className="pd-pin" ref={pinRef}>
-        {/* ambient background: blurred image of the active product */}
         <div className="pd-bg" aria-hidden="true">
           {products.map((p, i) => (
             <div
@@ -289,10 +272,9 @@ export default function Quality() {
                     <img
                       src={p.image}
                       alt={p.title}
+                      loading="eager"
                       decoding="async"
-                      onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                      }}
+                      referrerPolicy="no-referrer"
                     />
                   </span>
 
