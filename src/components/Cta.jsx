@@ -7,11 +7,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 const defaultVisual = {
   main: {
-    src: "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1000&q=80",
+    src: "/magraa-crafting.webp",
     alt: "Fashion collection and accessories",
   },
   small: {
-    src: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80",
+    src: "/crafting.jpg",
     alt: "Garments and craftsmanship details",
   },
   categories: ["Garments", "Leather Goods", "Footwear"],
@@ -31,12 +31,12 @@ const defaultShowcase = [
   {
     label: "Footwear",
     alt: "Footwear collection",
-    src: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80",
+    src: "/footwear-fitting1.jpg",
   },
   {
-    label: "Fashion Details",
+    label: "Polymer Buckles",
     alt: "Fashion details and craftsmanship",
-    src: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80",
+    src: "/polymer-buckles.webp",
   },
 ];
 

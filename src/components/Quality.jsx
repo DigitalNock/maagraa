@@ -13,76 +13,68 @@ const products = [
   {
     number: "01",
     title: "Footwear Fittings",
-    category: "Garment",
+    category: "Footwear",
     description:
-      "Beautifully finished buttons that bring personality, elegance and individuality to every garment.",
-    image:
-      "https://i.etsystatic.com/38265407/r/il/399f22/6807414431/il_800x800.6807414431_1sc1.jpg",
+      "Eyelets, lace hooks, buckles and ornaments built to last, adding durable detail and a refined finish to every pair.",
+    image: "images/product/footwear-fitting.webp",
   },
   {
     number: "02",
-    title: "Belt Bukles",
-    category: "Garment",
+    title: "Leather Goods Fittings",
+    category: "Leather",
     description:
-      "Smooth, durable zippers and fasteners engineered for strength and a flawless finish.",
-    image:
-      "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=80",
+      "D-rings, hooks, loops and clasps for bags, wallets and belts, giving leather pieces structure, strength and polish.",
+    image: "images/product/leather-good-fitting.webp",
   },
   {
     number: "03",
-    title: "Metal Fittings",
-    category: "Garment",
-    description:
-      "Decorative labels and trims that carry your brand identity into every detail.",
-    image:
-      "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=80",
-  },
-  {
-    number: "04",
     title: "Belt Buckles",
     category: "Leather",
     description:
-      "Distinctive metal buckles with sophisticated finishes, combining strength and contemporary style.",
-    image: "https://www.saimpex.co.in/assets/buckles-new-CPmF9g3a.png",
+      "Distinctive buckles in zinc and brass with rich electroplated finishes, combining strong build with contemporary style.",
+    image: "images/product/belt-bukles.webp",
+  },
+  {
+    number: "04",
+    title: "Metal Fittings",
+    category: "Garment",
+    description:
+      "Precision-cast metal trims and fasteners in zinc and brass, finished to match the colour and character of your garment.",
+    image: "images/product/metal-fitting.webp",
   },
   {
     number: "05",
-    title: "D-Rings & Hooks",
-    category: "Leather",
-    description:
-      "Precision-made D-rings, hooks and loops that give leather creations structure and polish.",
-    image:
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1000&q=80",
-  },
-  {
-    number: "06",
     title: "Logo Plates and Badges",
     category: "Leather",
     description:
-      "Premium hardware, decorative fittings and studs crafted to elevate every leather piece.",
-    image:
-      "https://karmineleathercraft.com/cdn/shop/collections/JK1_5265_1.jpg?v=1623963709&width=1400",
+      "Custom logo plates, badges and tags that carry your brand identity into every leather and footwear product.",
+    image: "images/product/logo-plate-wedge.webp",
+  },
+  {
+    number: "06",
+    title: "Rivets and Studs",
+    category: "Footwear",
+    description:
+      "Strong rivets and decorative studs that reinforce construction and add a sharp, premium edge to every design.",
+    image: "images/product/rivet-studs.webp",
   },
   {
     number: "07",
-    title: "Zipp Pullers",
-    category: "Footwear",
+    title: "Zipper Pullers",
+    category: "Garment",
     description:
-      "Engineered eyelets, lace hooks and rivets designed for durability and refined detailing.",
-    image:
-      "https://s.alicdn.com/@sc04/kf/Hf2003aae5a9744a3bd55f0dbf57b49c5p/Boot-Eyelets-Lace-Hook-Shoe-Hardware-Accessories-Rivets-Loop-D-Ring-with-Metal-Accessories-Bootlace-Speed-Shoe-Hook-for-Hiking.jpg",
+      "Elegant zipper pullers with a smooth, comfortable grip and a flawless finish, made to match your zip and style.",
+    image: "images/product/zipper-puller.webp",
   },
   {
     number: "08",
     title: "Buttons",
-    category: "Footwear",
+    category: "Garment",
     description:
-      "Stylish ornaments and buckles that give every pair its own character and finish.",
-    image:
-      "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1000&q=80",
+      "Metal and polymer buttons in plated, solid-colour and imitation-wood finishes that bring personality to every garment.",
+    image: "images/product/button.webp",
   },
 ];
-
 const pad = (v) => String(v).padStart(2, "0");
 
 export default function Quality() {

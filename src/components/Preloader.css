@@ -1,350 +1,340 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@property --ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
 
-/* ============================================
-   TOKENS  Magraa logo: electric blue + chrome silver + black
-============================================ */
 .pre {
-  --navy: #050a14;
-  --navy-2: #0a1424;
-  --blue: #1ba5f2; /* logo bright blue   */
-  --blue-2: #7fd6ff; /* logo light cyan    */
-  --blue-deep: #0a5fb0; /* logo deep blue     */
-  --silver: #d3d7de; /* logo chrome ring   */
-  --muted: #8e9ab0;
-  --serif: "Cormorant Garamond", "Times New Roman", serif;
-  --sans: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --btn: clamp(170px, 21vw, 250px);
+  --blue-bright: #27b4ff;
+  --blue: #0a84d8;
+  --blue-deep: #0b4fa0;
+  --silver: #c3c8cf;
+  --ink: #0d1116;
+  --muted: rgba(13, 17, 22, 0.5);
+  --orb: min(60vw, 40vh, 380px);
 
   position: fixed;
   inset: 0;
   z-index: 9999;
   overflow: hidden;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  color: #f3f6fa;
+  color: var(--ink);
+  font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
 }
 
-.pre *,
-.pre *::before,
-.pre *::after {
-  box-sizing: border-box;
-}
-
-.pre p {
-  margin: 0;
-}
-
-/* ============================================
-   BACKGROUND (opens like a button hole)
-============================================ */
-.pre__bg {
-  --r: 0px;
+/* ---------- stage ---------- */
+.pre__stage {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  background:
-    radial-gradient(55% 50% at 50% 46%, rgba(27, 165, 242, 0.18), transparent 70%),
-    radial-gradient(60% 60% at 0% 100%, rgba(10, 95, 176, 0.3), transparent 70%),
-    linear-gradient(180deg, var(--navy-2), var(--navy));
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px));
-  mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px));
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(20px, 4vw, 52px);
+  background: #fff;
+  will-change: transform, opacity;
 }
 
-/* soft ripples spreading from the button */
+.pre__glow {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 90vmin;
+  height: 90vmin;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(39, 180, 255, 0.2), rgba(39, 180, 255, 0.06) 45%, transparent 68%);
+  pointer-events: none;
+}
+
+.pre__top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- orb ---------- */
+.pre__main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vh, 20px);
+  min-height: 0;
+}
+
+.pre__orb {
+  position: relative;
+  width: var(--orb);
+  height: var(--orb);
+  margin-bottom: clamp(6px, 1.5vh, 16px);
+}
+
+.pre__orbit {
+  position: absolute;
+  inset: -9%;
+  border-radius: 50%;
+  border: 1px dashed rgba(122, 132, 145, 0.55);
+  animation: pre-spin 40s linear infinite;
+}
+@keyframes pre-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .pre__ripple {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(120vmin, 1100px);
-  height: min(120vmin, 1100px);
-  margin: calc(min(120vmin, 1100px) / -2) 0 0 calc(min(120vmin, 1100px) / -2);
+  inset: 0;
   border-radius: 50%;
-  border: 1px solid rgba(27, 165, 242, 0.2);
-  opacity: 0;
-  animation: pre-ripple 6s ease-out infinite;
-}
-
-.pre__ripple:nth-child(2) {
-  animation-delay: 2s;
-}
-
-.pre__ripple:nth-child(3) {
-  animation-delay: 4s;
-}
-
-/* blue edge of the opening */
-.pre__iris {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  border: 2px solid var(--blue-2);
-  box-shadow:
-    0 0 40px rgba(27, 165, 242, 0.55),
-    inset 0 0 40px rgba(27, 165, 242, 0.28);
-  transform: translate(-50%, -50%);
+  border: 2px solid var(--blue-bright);
+  box-shadow: 0 0 24px rgba(39, 180, 255, 0.5);
   opacity: 0;
   pointer-events: none;
 }
 
-/* ============================================
-   STAGE
-============================================ */
-.pre__stage {
+.pre__shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -9%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(11, 79, 160, 0.34), transparent 70%);
+  filter: blur(6px);
+}
+
+/* chrome rim */
+.pre__rim {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 4.2%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from var(--ang),
+    #f7f9fb,
+    #a9b0b9,
+    #ffffff,
+    #6f7883,
+    #e8ecf1,
+    #97a0aa,
+    #f7f9fb
+  );
+  box-shadow:
+    0 0 0 1px rgba(13, 17, 22, 0.18),
+    0 26px 50px rgba(11, 79, 160, 0.25);
+  animation: pre-glint 6s linear infinite;
+}
+@keyframes pre-glint {
+  to {
+    --ang: 360deg;
+  }
 }
 
-.pre__logo-top {
-  position: absolute;
-  top: clamp(24px, 5vh, 52px);
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.pre__logo-top img {
-  display: block;
-  height: clamp(44px, 6vh, 60px);
-  width: auto;
-  border-radius: 10px;
-}
-
-.pre__foot {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: clamp(22px, 4vh, 40px);
-  text-align: center;
-  font-size: 0.74rem;
-  font-weight: 300;
-  letter-spacing: 0.16em;
-  color: rgba(142, 154, 176, 0.75);
-}
-
-.pre__center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* ============================================
-   RUNNING-STITCH RING
-============================================ */
-.pre__ring-wrap {
+/* glass */
+.pre__glass {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: calc(var(--btn) * 1.6);
-  height: calc(var(--btn) * 1.6);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 35% 25%, #ffffff 0%, #eaf4fc 55%, #cfe3f5 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(13, 17, 22, 0.35),
+    inset 0 10px 30px rgba(11, 79, 160, 0.18);
 }
-
-.pre__ring {
+.pre__liquid {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
 }
-
-.pre__ring circle {
-  fill: none;
-  stroke-width: 2.4;
-  stroke-dasharray: 6 7;
-  stroke-linecap: round;
+.pre__bub {
+  fill: rgba(255, 255, 255, 0.6);
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 0.8;
+  opacity: 0;
+  animation: pre-rise 3s ease-in infinite;
 }
-
-.pre__ring--track circle {
-  stroke: rgba(255, 255, 255, 0.13);
-}
-
-.pre__ring--prog {
-  --a: 0deg;
-  -webkit-mask-image: conic-gradient(#000 var(--a), transparent var(--a));
-  mask-image: conic-gradient(#000 var(--a), transparent var(--a));
-}
-
-.pre__ring--prog circle {
-  stroke: var(--blue);
-  filter: drop-shadow(0 0 4px rgba(27, 165, 242, 0.75));
-}
-
-/* ============================================
-   THE BUTTON  (chrome ring + blue dish, like the logo)
-============================================ */
-.pre__float {
-  position: relative;
-  z-index: 1;
-}
-
-.pre__button {
-  position: relative;
-  width: var(--btn);
-  height: var(--btn);
-  border-radius: 50%;
-  /* chrome silver outer rim */
-  background:
-    conic-gradient(from 20deg, #ffffff, #9aa1ab 18%, #eceef1 36%, #5d646f 56%, #eceef1 76%, #aab0b9 90%, #ffffff);
-  box-shadow:
-    0 40px 70px -24px rgba(0, 0, 0, 0.9),
-    0 0 90px -20px rgba(27, 165, 242, 0.55),
-    inset 0 2px 3px rgba(255, 255, 255, 0.7);
-}
-
-/* inner blue dish */
-.pre__button::before {
-  content: "";
-  position: absolute;
-  inset: 8%;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 28%, #8fdcff 0%, #1ba5f2 34%, #0a74c8 68%, #064a8c 100%);
-  box-shadow:
-    inset 0 0 0 1.5px rgba(2, 30, 70, 0.4),
-    inset 0 6px 14px rgba(255, 255, 255, 0.35),
-    inset 0 -8px 16px rgba(2, 25, 60, 0.45);
-}
-
-/* fine groove ring */
-.pre__button::after {
-  content: "";
-  position: absolute;
-  inset: 17%;
-  border-radius: 50%;
-  border: 1px solid rgba(2, 40, 90, 0.35);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-
-.pre__hole {
-  position: absolute;
-  z-index: 1;
-  width: 11%;
-  height: 11%;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 40% 35%, #02040a, #0e1a2e);
-  box-shadow:
-    inset 0 3px 5px rgba(0, 0, 0, 0.85),
-    0 1px 0 rgba(255, 255, 255, 0.55),
-    0 0 0 2px rgba(205, 213, 226, 0.6);
-}
-
-.pre__hole--1 {
-  left: 35%;
-  top: 35%;
-}
-.pre__hole--2 {
-  left: 65%;
-  top: 35%;
-}
-.pre__hole--3 {
-  left: 35%;
-  top: 65%;
-}
-.pre__hole--4 {
-  left: 65%;
-  top: 65%;
-}
-
-/* ---------- thread ---------- */
-.pre__thread {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 1.5px 1.2px rgba(0, 0, 0, 0.55));
-}
-
-.pre__thread path {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 2.1;
-  stroke-linecap: butt;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-
-/* ============================================
-   COUNTER
-============================================ */
-.pre__info {
-  margin-top: clamp(-30px, -2vh, -10px);
-  text-align: center;
-}
-
-.pre__count {
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  gap: 6px;
-  font-family: 'Plus Jakarta Sans';
-  line-height: 1;
-}
-
-.pre__count span {
-  font-size: clamp(3rem, 6vw, 4.8rem);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  background: linear-gradient(180deg, var(--blue-2), var(--blue) 55%, var(--blue-deep));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.pre__count small {
-  font-size: 1.2rem;
-  color: var(--muted);
-}
-
-.pre__info p {
-  margin-top: 10px !important;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
-  color: #e6ecf5;
-}
-
-/* ============================================
-   MOTION + MOBILE
-============================================ */
-@keyframes pre-ripple {
+@keyframes pre-rise {
   0% {
-    transform: scale(0.35);
+    transform: translateY(0);
     opacity: 0;
   }
-  15% {
-    opacity: 1;
+  18% {
+    opacity: 0.85;
   }
   100% {
-    transform: scale(1.15);
+    transform: translateY(-110px);
     opacity: 0;
   }
 }
 
-@media (max-width: 720px) {
-  .pre {
-    --btn: clamp(150px, 46vw, 200px);
-  }
+/* glossy highlight, like the logo's blue disc */
+.pre__gloss {
+  position: absolute;
+  top: 5%;
+  left: 12%;
+  width: 56%;
+  height: 34%;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+.pre__glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 118%, rgba(111, 211, 255, 0.55), transparent 55%),
+    radial-gradient(circle at 50% 50%, transparent 60%, rgba(11, 79, 160, 0.22) 100%);
+}
 
-  .pre__ring-wrap {
-    width: calc(var(--btn) * 1.55);
-    height: calc(var(--btn) * 1.55);
+/* ---------- wordmark ---------- */
+.pre__word {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(30px, 6vw, 62px);
+  line-height: 1;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em; /* optically centre the tracking */
+  color: var(--ink);
+}
+.pre__ch {
+  display: block;
+  overflow: hidden;
+  padding: 0.05em 0;
+}
+.pre__ch i {
+  display: block;
+  font-style: normal;
+}
+.pre__sub {
+  margin: 0;
+  padding-left: 0.4em;
+  font-size: clamp(10px, 1.5vw, 13px);
+  font-weight: 300;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #3c3f45;
+}
+
+/* ---------- real logo reveal ---------- */
+.pre__reveal {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(78vw, 560px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  mix-blend-mode: multiply; /* white logo background melts into the page */
+  pointer-events: none;
+}
+
+/* ---------- bottom ---------- */
+.pre__bottom {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.pre__count {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 2.2ch;
+  font-size: clamp(52px, 8.5vw, 100px);
+  font-weight: 200;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.pre__count span {
+  background: linear-gradient(120deg, var(--blue-deep), var(--blue) 50%, var(--blue-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.pre__count small {
+  font-size: 0.26em;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--blue);
+}
+.pre__copy {
+  margin: 0 0 4px;
+  text-align: right;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  line-height: 1.9;
+}
+.pre__copy em {
+  display: block;
+  font-style: normal;
+  color: var(--blue);
+}
+
+/* ---------- sweep layers ---------- */
+.pre__layer {
+  position: absolute;
+  left: 0;
+  top: -14vh;
+  width: 100%;
+  height: calc(100% + 28vh);
+  border-radius: 50% / 14vh;
+  will-change: transform;
+}
+.pre__layer--a {
+  z-index: 2;
+  background: linear-gradient(180deg, #eef1f5, #b9c0c9);
+}
+.pre__layer--b {
+  z-index: 3;
+  background: linear-gradient(180deg, #6fd3ff, #1aa5f5);
+}
+.pre__layer--c {
+  z-index: 4;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(39, 180, 255, 0.35), transparent 55%),
+    linear-gradient(180deg, #0e6fd0, #0b3f86);
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 640px) {
+  .pre {
+    --orb: min(66vw, 36vh);
+  }
+  .pre__top span:last-child {
+    display: none;
+  }
+  .pre__top {
+    justify-content: center;
+  }
+  .pre__copy {
+    font-size: 10px;
+    letter-spacing: 0.18em;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pre__ripple {
+  .pre__orbit,
+  .pre__rim,
+  .pre__bub {
     animation: none;
   }
-}
-
-.pre__count {
-  direction: ltr;
-  unicode-bidi: isolate;
 }

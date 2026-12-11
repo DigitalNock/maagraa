@@ -149,9 +149,7 @@ export default function Product() {
         {/* Left: heading, index, details */}
         <div className="product-left">
           <h2 className="product-heading">
-            Designed to define
-            <br />
-            every detail.
+             MAGRAA — Excellence in Every Element.
           </h2>
 
           <ul className="product-list">

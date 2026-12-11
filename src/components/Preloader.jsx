@@ -1,127 +1,164 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import gsap from "gsap";
 import "./Preloader.css";
 
 /*
-  BUTTON STITCH PRELOADER
-  A gold button is sewn on with thread: the X stitch is drawn through its
-  four holes while a running-stitch ring fills around it. When it reaches
-  100%, the screen opens from the centre like a round button hole.
+  MAGRAA LIQUID ORB PRELOADER
+  A chrome-rim glass orb (like the ring in the logo) fills with glossy blue
+  liquid as the site loads. At 100% it dissolves into the real logo, then
+  three curved layers (silver, cyan, deep blue) sweep over the screen and lift
+  away like a wave.
+  Needs /logo.png in the public folder.
 */
+const BUBBLES = 9;
+
+/* one long sine wave, 3 periods wide so it can slide seamlessly */
+const wave = (amp, period, width) => {
+  let d = "M 0 0";
+  for (let x = 0; x <= width; x += 8) {
+    d += ` L ${x} ${(amp * Math.sin((x / period) * Math.PI * 2)).toFixed(2)}`;
+  }
+  return d + ` L ${width} 700 L 0 700 Z`;
+};
+const WAVE_FRONT = wave(11, 400, 1200);
+const WAVE_BACK = wave(8, 400, 1200);
+
+const WORD = "MAGRAA".split("");
+
 export default function Preloader({ onComplete }) {
   const root = useRef(null);
-  const bg = useRef(null);
-  const iris = useRef(null);
   const stage = useRef(null);
-  const float = useRef(null);
-  const btn = useRef(null);
-  const ring = useRef(null);
+  const level = useRef(null);
+  const waveF = useRef(null);
+  const waveB = useRef(null);
   const counter = useRef(null);
-  const t1a = useRef(null);
-  const t1b = useRef(null);
-  const t2a = useRef(null);
-  const t2b = useRef(null);
+  const layerA = useRef(null);
+  const layerB = useRef(null);
+  const layerC = useRef(null);
   const done = useRef(onComplete);
 
   done.current = onComplete;
+
+  const bubbles = useMemo(
+    () =>
+      Array.from({ length: BUBBLES }).map(() => ({
+        cx: 50 + Math.random() * 300,
+        cy: 90 + Math.random() * 230,
+        r: 2 + Math.random() * 5,
+        delay: Math.random() * 3,
+        dur: 2.2 + Math.random() * 2.4,
+      })),
+    []
+  );
 
   useLayoutEffect(() => {
     document.body.style.overflow = "hidden";
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const state = { p: 0, r: 0 };
+    const state = { p: 0 };
 
-    /* progress: first stitch 0-50%, second stitch 50-100% */
     const draw = (p) => {
-      const a = Math.min(1, p / 0.5);
-      const b = Math.max(0, (p - 0.5) / 0.5);
-      t1a.current.style.strokeDashoffset = String(1 - a);
-      t1b.current.style.strokeDashoffset = String(1 - a);
-      t2a.current.style.strokeDashoffset = String(1 - b);
-      t2b.current.style.strokeDashoffset = String(1 - b);
-      ring.current.style.setProperty("--a", (p * 360).toFixed(1) + "deg");
-      if (counter.current) {
-        counter.current.textContent = Math.round(p * 100)
-          .toString()
-          .padStart(2, "0");
-      }
-    };
-
-    /* size of the round opening */
-    const setHole = (r) => {
-      bg.current.style.setProperty("--r", r.toFixed(1) + "px");
-      iris.current.style.width = r * 2 + "px";
-      iris.current.style.height = r * 2 + "px";
+      level.current.setAttribute("transform", `translate(0 ${(430 - p * 460).toFixed(1)})`);
+      counter.current.textContent = Math.round(p * 100)
+        .toString()
+        .padStart(2, "0");
     };
 
     draw(0);
-    setHole(0);
 
     const ctx = gsap.context(() => {
-      /* gentle idle float */
-      gsap.to(float.current, {
-        y: -8,
-        rotation: 1.5,
-        duration: 2.4,
-        yoyo: true,
-        repeat: -1,
-        ease: "sine.inOut",
-      });
+      const layers = [layerA.current, layerB.current, layerC.current];
+      gsap.set(layers, { yPercent: 100 });
+
+      /* ambient motion */
+      gsap.fromTo(
+        waveF.current,
+        { x: 0 },
+        { x: -400, duration: 3.2, repeat: -1, ease: "none" }
+      );
+      gsap.fromTo(
+        waveB.current,
+        { x: -400 },
+        { x: 0, duration: 4.6, repeat: -1, ease: "none" }
+      );
 
       const tl = gsap.timeline();
 
-      tl.from(btn.current, {
-        scale: 0.55,
-        rotation: -140,
-        opacity: 0,
-        duration: 1.3,
-        ease: "back.out(1.4)",
-      })
+      /* intro */
+      tl.from(".pre__glow", { opacity: 0, scale: 0.8, duration: 1.4, ease: "power2.out" })
         .from(
-          ".pre__ring-wrap .pre__ring",
-          { opacity: 0, duration: 0.9, ease: "power2.out" },
-          "-=0.9"
+          ".pre__rim",
+          { scale: 0.55, opacity: 0, rotation: -90, duration: 1.4, ease: "back.out(1.4)" },
+          "-=1"
         )
         .from(
-          ".pre__logo-top, .pre__info, .pre__foot",
-          { opacity: 0, y: 18, stagger: 0.12, duration: 0.8, ease: "power3.out" },
+          ".pre__orbit",
+          { opacity: 0, scale: 0.85, duration: 1.2, ease: "power2.out" },
+          "<0.2"
+        )
+        .from(
+          ".pre__shadow",
+          { opacity: 0, scaleX: 0.4, duration: 1.1, ease: "power2.out" },
+          "<"
+        )
+        .from(
+          ".pre__ch i",
+          { yPercent: 115, duration: 0.9, stagger: 0.07, ease: "power4.out" },
           "-=0.8"
         )
-        /* sewing */
+        .from(
+          ".pre__sub, .pre__top > *, .pre__count, .pre__copy",
+          { opacity: 0, y: 14, stagger: 0.08, duration: 0.8, ease: "power3.out" },
+          "-=0.8"
+        )
+        /* filling */
         .to(
           state,
           {
             p: 1,
-            duration: 3.4,
+            duration: 3.8,
             ease: "power1.inOut",
             onUpdate: () => draw(state.p),
           },
-          "+=0.1"
+          "+=0.05"
         )
-        /* tied off */
-        .to(btn.current, { scale: 1.07, duration: 0.25, ease: "power2.out" })
-        .to(btn.current, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.5)" })
-        /* content leaves, screen opens like a button hole */
+        /* full: pulse + ripples */
+        .to(".pre__rim", { scale: 1.06, duration: 0.3, ease: "power2.out" })
+        .to(".pre__rim", { scale: 1, duration: 0.8, ease: "elastic.out(1, 0.45)" })
+        .fromTo(
+          ".pre__ripple",
+          { scale: 1, opacity: 0.8 },
+          { scale: 2.3, opacity: 0, duration: 1.2, stagger: 0.18, ease: "power2.out" },
+          "<-1"
+        )
+        /* orb dissolves into the real logo */
         .to(
-          stage.current,
-          { scale: 1.18, opacity: 0, duration: 0.7, ease: "power2.in" },
-          "+=0.3"
+          ".pre__main, .pre__count, .pre__copy, .pre__top",
+          { opacity: 0, scale: 0.94, duration: 0.7, ease: "power2.in" },
+          "+=0.15"
         )
-        .set(iris.current, { opacity: 1 }, "<0.1")
+        .fromTo(
+          ".pre__reveal",
+          { opacity: 0, scale: 0.92 },
+          { opacity: 1, scale: 1, duration: 1, ease: "power3.out" },
+          "-=0.25"
+        )
+        /* wave sweeps over the screen */
         .to(
-          state,
-          {
-            r: () => Math.hypot(window.innerWidth, window.innerHeight) / 2 + 80,
-            duration: 1.4,
-            ease: "power3.inOut",
-            onUpdate: () => setHole(state.r),
-          },
-          "<"
+          layers,
+          { yPercent: 0, duration: 1.05, ease: "power3.inOut", stagger: 0.12 },
+          "+=0.7"
         )
-        .to(iris.current, { opacity: 0, duration: 0.4 }, "-=0.45")
+        .set(stage.current, { display: "none" })
         .add(() => {
           done.current?.();
-        }, "-=1.0")
+        })
+        /* ...and lifts away to show the site */
+        .to(
+          [layerC.current, layerB.current, layerA.current],
+          { yPercent: -100, duration: 1.15, ease: "power3.inOut", stagger: 0.12 },
+          "+=0.15"
+        )
         .set(root.current, { display: "none" })
         .add(() => {
           document.body.style.overflow = "";
@@ -138,63 +175,84 @@ export default function Preloader({ onComplete }) {
 
   return (
     <div className="pre" ref={root} role="status" aria-label="Loading">
-      <div className="pre__bg" ref={bg} aria-hidden="true">
-        <span className="pre__ripple" />
-        <span className="pre__ripple" />
-        <span className="pre__ripple" />
-      </div>
-
-      <div className="pre__iris" ref={iris} aria-hidden="true" />
-
       <div className="pre__stage" ref={stage}>
-        <div className="pre__logo-top">
-          <img src="/logo.png" alt="MAGRAA Fashion Accessories" />
-        </div>
+        <span className="pre__glow" aria-hidden="true" />
 
-        <div className="pre__center">
-          <div className="pre__ring-wrap">
-            {/* running stitch ring: faint track + gold progress */}
-            <svg className="pre__ring pre__ring--track" viewBox="0 0 200 200" aria-hidden="true">
-              <circle cx="100" cy="100" r="94" />
-            </svg>
-            <svg
-              className="pre__ring pre__ring--prog"
-              ref={ring}
-              viewBox="0 0 200 200"
-              aria-hidden="true"
-            >
-              <circle cx="100" cy="100" r="94" />
-            </svg>
+        <header className="pre__top">
+          <span>Accessories with Passion</span>
+          <span>Bengaluru, India</span>
+        </header>
 
-            <div className="pre__float" ref={float}>
-              <div className="pre__button" ref={btn}>
-                <span className="pre__hole pre__hole--1" />
-                <span className="pre__hole pre__hole--2" />
-                <span className="pre__hole pre__hole--3" />
-                <span className="pre__hole pre__hole--4" />
+        <div className="pre__main">
+          <div className="pre__orb">
+            <span className="pre__orbit" aria-hidden="true" />
+            <span className="pre__ripple" aria-hidden="true" />
+            <span className="pre__ripple" aria-hidden="true" />
+            <span className="pre__shadow" aria-hidden="true" />
 
-                {/* X stitch through the four holes */}
-                <svg className="pre__thread" viewBox="0 0 100 100" aria-hidden="true">
-                  <path ref={t1a} pathLength="1" d="M36.1 33.9 L66.1 63.9" />
-                  <path ref={t1b} pathLength="1" d="M33.9 36.1 L63.9 66.1" />
-                  <path ref={t2a} pathLength="1" d="M66.1 36.1 L36.1 66.1" />
-                  <path ref={t2b} pathLength="1" d="M63.9 33.9 L33.9 63.9" />
+            <div className="pre__rim">
+              <div className="pre__glass">
+                <svg className="pre__liquid" viewBox="0 0 400 400" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="preLiqFront" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stopColor="#35bfff" />
+                      <stop offset="0.45" stopColor="#0a84d8" />
+                      <stop offset="1" stopColor="#0b4fa0" />
+                    </linearGradient>
+                    <linearGradient id="preLiqBack" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stopColor="#8fdcff" />
+                      <stop offset="1" stopColor="#27b4ff" />
+                    </linearGradient>
+                  </defs>
+
+                  <g ref={level}>
+                    <path ref={waveB} d={WAVE_BACK} fill="url(#preLiqBack)" opacity="0.65" />
+                    <path ref={waveF} d={WAVE_FRONT} fill="url(#preLiqFront)" />
+                    {bubbles.map((b, i) => (
+                      <circle
+                        key={i}
+                        className="pre__bub"
+                        cx={b.cx}
+                        cy={b.cy}
+                        r={b.r}
+                        style={{ animationDelay: b.delay + "s", animationDuration: b.dur + "s" }}
+                      />
+                    ))}
+                  </g>
                 </svg>
+                <span className="pre__gloss" aria-hidden="true" />
               </div>
             </div>
           </div>
 
-          <div className="pre__info">
-            <div className="pre__count">
-              <span ref={counter}>00</span>
-              <small>%</small>
-            </div>
-            <p>Magraa Fashions Private Limited</p>
-          </div>
+          <h1 className="pre__word" aria-label="MAGRAA">
+            {WORD.map((c, i) => (
+              <span className="pre__ch" key={i} aria-hidden="true">
+                <i>{c}</i>
+              </span>
+            ))}
+          </h1>
+          <p className="pre__sub">Accessories with Passion</p>
         </div>
 
-        <p className="pre__foot">Magraa © 2026</p>
+        <img className="pre__reveal" src="/logo.png" alt="MAGRAA Fashion Accessories" />
+
+        <footer className="pre__bottom">
+          <div className="pre__count">
+            <span ref={counter}>00</span>
+            <small>%</small>
+          </div>
+          <p className="pre__copy">
+            Magraa Fashions Pvt. Ltd.
+            <em>© 2026</em>
+          </p>
+        </footer>
       </div>
+
+      {/* sweep layers */}
+      <div className="pre__layer pre__layer--a" ref={layerA} aria-hidden="true" />
+      <div className="pre__layer pre__layer--b" ref={layerB} aria-hidden="true" />
+      <div className="pre__layer pre__layer--c" ref={layerC} aria-hidden="true" />
     </div>
   );
 }

@@ -7,13 +7,14 @@ import "./FloatingContact.css";
 const RING_RADIUS = 22;
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
 
-export default function FloatingContact() {
-  const phoneNumber = "919448376584";
+const PHONE_NUMBER = "919448376584";
+const WA_MESSAGE = "Hello Magraa, I would like to know more about your accessories.";
 
+export default function FloatingContact() {
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
 
-  // scroll ke saath button dikhao + progress ring bharo
+  /* scroll ke saath top button dikhao + progress ring bharo */
   useEffect(() => {
     let frame = 0;
 
@@ -49,27 +50,37 @@ export default function FloatingContact() {
 
   return (
     <div className="floating-contact">
-      {/* Mobile: neeche fixed footer bar (Call + WhatsApp, horizontal).
-          Desktop: sirf WhatsApp ka floating gola, Call chhupa rehta hai. */}
+      {/* Desktop: sirf WhatsApp ka gola (scroll-top ke upar).
+          Mobile: neeche premium bar with Call Us + WhatsApp. */}
       <div className="floating-dock">
         <a
-          href={`tel:+${phoneNumber}`}
+          href={`tel:+${PHONE_NUMBER}`}
           className="floating-call"
           aria-label="Call MAGRAA"
         >
-          <FontAwesomeIcon icon={faPhone} />
-          <span className="floating-label">Call Us</span>
+          <span className="fc-icon">
+            <FontAwesomeIcon icon={faPhone} />
+          </span>
+          <span className="fc-text">
+            <small>Talk to us</small>
+            <strong>Call Us</strong>
+          </span>
         </a>
 
         <a
-          href={`https://wa.me/${phoneNumber}`}
+          href={`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(WA_MESSAGE)}`}
           className="floating-whatsapp"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
         >
-          <FontAwesomeIcon icon={faWhatsapp} />
-          <span className="floating-label">WhatsApp</span>
+          <span className="fc-icon">
+            <FontAwesomeIcon icon={faWhatsapp} />
+          </span>
+          <span className="fc-text">
+            <small>Chat on</small>
+            <strong>WhatsApp</strong>
+          </span>
           <span className="floating-tooltip">Chat with us</span>
         </a>
       </div>
