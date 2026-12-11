@@ -3,7 +3,7 @@
   --pd-bg: #0b0b0c;
   --pd-fg: #f4f1ea;
   --pd-muted: rgba(244, 241, 234, 0.65);
-  --pd-accent: #c9a24b;
+  --pd-accent: #34a5eb;
   --pd-pad: clamp(16px, 5vw, 64px);
 
   position: relative;
