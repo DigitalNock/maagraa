@@ -9,29 +9,28 @@ const SLIDES = [
     name: "Garment Accessories",
     color: "#071a30",
     image: "/garment.jpg",
-    title: "Elevating fashion through exceptional details.",
+    title: "Where every detail defines your style.",
     text:
-      "Discover premium buttons, jeans buttons, zipper pullers, stoppers, blazer pins and decorative garment accessories crafted for modern fashion.",
+      "Discover an exclusive collection of premium buttons, jeans buttons, zipper pullers, stoppers, blazer pins and decorative trims, crafted to elevate modern fashion with elegance and precision.",
   },
   {
     name: "Leather Accessories",
     color: "#0a2542",
     image:
       "https://a.1stdibscdn.com/dolce-gabbana-dark-brown-leather-d-ring-flap-hobo-for-sale-picture-8/v_13101/1562080731751/luxury_women_dolcegabbana_used_handbags_p195417_008_master.jpg?width=768",
-    title: "Precision hardware. Timeless sophistication.",
+    title: "Crafting luxury through every detail.",
     text:
-      "Explore stylish buckles, metal fittings, hooks, rings and functional accessories designed to enhance leather goods and premium fashion creations.",
+      "Explore premium leather fittings, belt buckles, metal hooks, rings and functional hardware designed to bring durability, sophistication and timeless appeal to leather creations.",
   },
   {
     name: "Footwear Accessories",
     color: "#0c1118",
     image: "/shooes.jpg",
-    title: "The perfect finishing touch to every creation.",
+    title: "Designed to make every step exceptional.",
     text:
-      "Quality eyelets, buckles, decorative fittings and footwear accessories that combine durability, functionality and contemporary design.",
+      "Discover premium eyelets, footwear buckles, decorative metal fittings and functional components that combine lasting strength, refined aesthetics and superior craftsmanship.",
   },
 ];
-
 const SLIDE_TIME = 4000; // ek banner kitni der (ms)
 const RESUME_AFTER = 3000; // user ke chhune ke baad auto scroll kab wapas chale (ms)
 
