@@ -29,7 +29,7 @@ const products = [
   {
     number: "03",
     title: "Belt Buckles",
-    category: "Leather",
+    category: "Belt Buckles",
     description:
       "Distinctive buckles in zinc and brass with rich electroplated finishes, combining strong build with contemporary style.",
     image: "images/product/belt-bukles.webp",
@@ -37,7 +37,7 @@ const products = [
   {
     number: "04",
     title: "Metal Fittings",
-    category: "Garment",
+    category: "Metal Fittings",
     description:
       "Precision-cast metal trims and fasteners in zinc and brass, finished to match the colour and character of your garment.",
     image: "images/product/metal-fitting.webp",
@@ -45,7 +45,7 @@ const products = [
   {
     number: "05",
     title: "Logo Plates and Badges",
-    category: "Leather",
+    category: "Logo Plates",
     description:
       "Custom logo plates, badges and tags that carry your brand identity into every leather and footwear product.",
     image: "images/product/logo-plate-wedge.webp",
@@ -53,7 +53,7 @@ const products = [
   {
     number: "06",
     title: "Rivets and Studs",
-    category: "Footwear",
+    category: "Rivets and Studs",
     description:
       "Strong rivets and decorative studs that reinforce construction and add a sharp, premium edge to every design.",
     image: "images/product/rivet-studs.webp",
@@ -61,7 +61,7 @@ const products = [
   {
     number: "07",
     title: "Zipper Pullers",
-    category: "Garment",
+    category: "Zipper Pullers",
     description:
       "Elegant zipper pullers with a smooth, comfortable grip and a flawless finish, made to match your zip and style.",
     image: "images/product/zipper-puller.webp",
@@ -69,7 +69,7 @@ const products = [
   {
     number: "08",
     title: "Buttons",
-    category: "Garment",
+    category: "Buttons",
     description:
       "Metal and polymer buttons in plated, solid-colour and imitation-wood finishes that bring personality to every garment.",
     image: "images/product/button.webp",
