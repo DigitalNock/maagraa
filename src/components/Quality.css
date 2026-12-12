@@ -143,9 +143,9 @@
   overflow: hidden;
   background: #17171a;
   isolation: isolate;
-  opacity: 0.6;
+  opacity: 1;                       /* pehle 0.6 tha */
   transform: scale(0.97);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition: transform 0.5s ease;  /* opacity transition hata diya */
 }
 .pd-card.is-active .pd-card-in {
   opacity: 1;
@@ -171,12 +171,9 @@
 .pd-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgb(112 102 102 / 6%) 0%,
-    rgb(238 230 230 / 2%) 35%,
-    rgb(40 38 38 / 55%) 100%
-  );
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 22%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.55) 62%, rgba(0, 0, 0, 0.9) 100%);
 }
 .pd-num {
   position: absolute;
@@ -184,7 +181,8 @@
   left: 18px;
   font-size: 14px;
   letter-spacing: 0.2em;
-  color: var(--pd-fg);
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
 }
 .pd-cat {
   position: absolute;
@@ -194,10 +192,11 @@
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  border: 1px solid rgba(244, 241, 234, 0.35);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 999px;
-  backdrop-filter: blur(6px);
-  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.5);
 }
 .pd-copy {
   position: absolute;
@@ -211,6 +210,8 @@
   font-size: clamp(20px, 2.4vw, 28px);
   line-height: 1.15;
   font-weight: 600;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
 }
 .pd-more {
   display: grid;
@@ -223,7 +224,8 @@
   margin: 0;
   font-size: 14px;
   line-height: 1.55;
-  color: var(--pd-muted);
+  color: rgba(255, 255, 255, 0.92);   /* pehle muted tha */
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
 }
 .pd-card.is-active .pd-more {
   grid-template-rows: 1fr;
@@ -239,6 +241,7 @@
   text-transform: uppercase;
   color: var(--pd-accent);
   text-decoration: none;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
 }
 .pd-link i {
   display: inline-block;
@@ -416,7 +419,6 @@
     transition: none;
   }
   .pd-card-in {
-    opacity: 1;
     transform: none;
   }
   .pd-more {
