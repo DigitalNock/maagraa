@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import "./About.css";
+import "./about.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -108,7 +108,9 @@ export default function About() {
   const pageRef = useRef(null);
 
   useLayoutEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (reduce) return undefined;
 
     const ctx = gsap.context(() => {
@@ -119,7 +121,11 @@ export default function About() {
         .from(".ab-lead", { y: 22, opacity: 0, duration: 0.8 }, "-=0.4")
         .from(".ab-crumb", { y: 18, opacity: 0, duration: 0.7 }, "-=0.5");
 
-      gsap.from(".ab-banner-bg img", { opacity: 0, duration: 1.6, ease: "power2.out" });
+      gsap.from(".ab-banner-bg img", {
+        opacity: 0,
+        duration: 1.6,
+        ease: "power2.out",
+      });
 
       /* ---------- about intro ---------- */
       gsap.from(".ab-intro-copy > *", {
@@ -250,7 +256,6 @@ export default function About() {
             <i />
           </div>
 
-
           <nav className="ab-crumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
             <ChevronRight size={15} />
@@ -264,20 +269,18 @@ export default function About() {
         <div className="ab-intro-top">
           <div className="ab-intro-copy">
             <span className="ab-kicker">About Us</span>
-            <h2>
-              Magraa Fashions
-              
-              Pvt. Ltd.
-            </h2>
+            <h2>Magraa Fashions Pvt. Ltd.</h2>
             <p>
-              Magraa Fashions bridges fashion-forward aesthetics with industrial-grade
-              functionality. Backed by nearly 35+ years of manufacturing expertise, we engineer an
-              extensive catalogue of 5,000+ products. Operating out of an expanded, state-of-the-art
-              manufacturing facility in Electronic City, Bengaluru — one of India&apos;s leading
-              industrial hubs—we transform raw materials into durable, stylish components that
-              elevate Fashion products across global markets. Our solutions are precision-built to
-              meet the demanding standards of modern apparel, footwear, garment, luggage, active
-              gear, and travel components.
+              Magraa Fashions bridges fashion-forward aesthetics with
+              industrial-grade functionality. Backed by nearly 35+ years of
+              manufacturing expertise, we engineer an extensive catalogue of
+              5,000+ products. Operating out of an expanded, state-of-the-art
+              manufacturing facility in Electronic City, Bengaluru — one of
+              India&apos;s leading industrial hubs—we transform raw materials
+              into durable, stylish components that elevate Fashion products
+              across global markets. Our solutions are precision-built to meet
+              the demanding standards of modern apparel, footwear, garment,
+              luggage, active gear, and travel components.
             </p>
           </div>
 
@@ -287,7 +290,11 @@ export default function About() {
             <span className="ab-ring ab-ring-3" aria-hidden="true" />
 
             <div className="ab-core">
-              <strong className="ab-count" data-end={STATS[0].num} data-suffix={STATS[0].suffix}>
+              <strong
+                className="ab-count"
+                data-end={STATS[0].num}
+                data-suffix={STATS[0].suffix}
+              >
                 {fmt(STATS[0].num)}
                 {STATS[0].suffix}
               </strong>
@@ -296,7 +303,11 @@ export default function About() {
 
             {STATS.slice(1).map((s, i) => (
               <div className={`ab-chip ab-chip-${i + 1}`} key={s.label}>
-                <strong className="ab-count" data-end={s.num} data-suffix={s.suffix}>
+                <strong
+                  className="ab-count"
+                  data-end={s.num}
+                  data-suffix={s.suffix}
+                >
                   {fmt(s.num)}
                   {s.suffix}
                 </strong>
@@ -348,7 +359,9 @@ export default function About() {
                   <span className="ab-infra-icon">
                     <Icon size={26} strokeWidth={1.5} />
                   </span>
-                  <span className="ab-infra-num">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="ab-infra-num">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                 </div>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -380,7 +393,9 @@ export default function About() {
           <ul className="ab-eco-list">
             {PRODUCTS.map((name, i) => (
               <li className="ab-eco-item" key={name}>
-                <span className="ab-eco-no">{String(i + 1).padStart(2, "0")}</span>
+                <span className="ab-eco-no">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <span className="ab-eco-name">{name}</span>
                 <ArrowUpRight size={18} className="ab-eco-arrow" />
               </li>

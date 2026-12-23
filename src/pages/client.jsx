@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import "./Client.css";
+import "./client.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,7 +17,8 @@ export default function Client() {
   const pageRef = useRef(null);
 
   useLayoutEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return undefined;
 
     const ctx = gsap.context(() => {
       /* ---------- banner entrance ---------- */
@@ -27,7 +28,11 @@ export default function Client() {
         .from(".cl-lead", { y: 22, opacity: 0, duration: 0.8 }, "-=0.4")
         .from(".cl-crumb", { y: 18, opacity: 0, duration: 0.7 }, "-=0.5");
 
-      gsap.from(".cl-banner-bg img", { opacity: 0, duration: 1.6, ease: "power2.out" });
+      gsap.from(".cl-banner-bg img", {
+        opacity: 0,
+        duration: 1.6,
+        ease: "power2.out",
+      });
 
       /* ---------- updating soon section ---------- */
       gsap.from(".cl-soon-inner > *", {
@@ -66,7 +71,6 @@ export default function Client() {
             <i></i>
           </div>
 
-
           <nav className="cl-crumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
             <ChevronRight size={15} />
@@ -85,7 +89,10 @@ export default function Client() {
             <i></i>
           </span>
           <p>
-Discover the trusted clients and valued partnerships that reflect our commitment to quality, excellence, and lasting relationships.       </p>
+            Discover the trusted clients and valued partnerships that reflect
+            our commitment to quality, excellence, and lasting
+            relationships.{" "}
+          </p>
         </div>
       </section>
     </main>
