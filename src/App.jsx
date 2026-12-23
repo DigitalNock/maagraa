@@ -1,11 +1,5 @@
 import { useState, useEffect } from "react";
-import {
-  Routes,
-  Route,
-  useLocation,
-  Navigate,
-  Link,
-} from "react-router-dom";
+import { Routes, Route, useLocation, Navigate, Link } from "react-router-dom";
 
 // Components
 import Preloader from "./components/Preloader";
@@ -24,7 +18,7 @@ import Footer from "./components/Footer";
 import FloatingContact from "./components/FloatingContact";
 
 // Inner Pages
-import AboutPage from "./pages/About";
+import AboutPage from "./pages/about";
 import QualityPage from "./pages/Quality";
 import GalleryPage from "./pages/Gallery";
 import ClientPage from "./pages/client";
@@ -118,76 +112,212 @@ const SITE = "Magraa Fashions Pvt. Ltd.";
 
 const PRODUCT_ROUTES = [
   // Footwear Fittings
-  { path: "footwear-buckles", title: "Footwear Buckles", Component: FootwearBuckles },
-  { path: "footwear-ornaments", title: "Footwear Ornaments", Component: FootwearOrnaments },
-  { path: "footwear-logo-branding-plates", title: "Footwear Logo Branding Plates", Component: FootwearLogoBrandingPlates },
-  { path: "footwear-rivets-studs", title: "Footwear Rivets & Studs", Component: FootwearRivetsStuds },
+  {
+    path: "footwear-buckles",
+    title: "Footwear Buckles",
+    Component: FootwearBuckles,
+  },
+  {
+    path: "footwear-ornaments",
+    title: "Footwear Ornaments",
+    Component: FootwearOrnaments,
+  },
+  {
+    path: "footwear-logo-branding-plates",
+    title: "Footwear Logo Branding Plates",
+    Component: FootwearLogoBrandingPlates,
+  },
+  {
+    path: "footwear-rivets-studs",
+    title: "Footwear Rivets & Studs",
+    Component: FootwearRivetsStuds,
+  },
   { path: "lace-holders", title: "Lace Holders", Component: LaceHolders },
   { path: "trimms", title: "Trimms", Component: Trimms },
 
   // Leather Goods Fittings
-  { path: "adjuster-buckle", title: "Adjuster Buckle", Component: AdjusterBuckle },
-  { path: "circular-flat-rings", title: "Circular Flat Rings", Component: CircularFlatRings },
+  {
+    path: "adjuster-buckle",
+    title: "Adjuster Buckle",
+    Component: AdjusterBuckle,
+  },
+  {
+    path: "circular-flat-rings",
+    title: "Circular Flat Rings",
+    Component: CircularFlatRings,
+  },
   { path: "d-rings", title: "D Rings", Component: DRings },
-  { path: "eliptical-ring-er", title: "Eliptical Ring ER", Component: ElipticalRingER },
+  {
+    path: "eliptical-ring-er",
+    title: "Eliptical Ring ER",
+    Component: ElipticalRingER,
+  },
   { path: "oval-rings", title: "Oval Rings", Component: OvalRings },
   { path: "handle-holders", title: "Handle Holders", Component: HandleHolder },
-  { path: "rectangular-rings", title: "Rectangular Rings", Component: RectangularRings },
-  { path: "slider-roller-buckles", title: "Slider & Roller Buckles", Component: SliderRollerBuckles },
+  {
+    path: "rectangular-rings",
+    title: "Rectangular Rings",
+    Component: RectangularRings,
+  },
+  {
+    path: "slider-roller-buckles",
+    title: "Slider & Roller Buckles",
+    Component: SliderRollerBuckles,
+  },
   { path: "h-buckles", title: "H Buckles", Component: HBuckles },
   { path: "leather-trimms", title: "Leather Trimms", Component: LeatherTrimms },
   { path: "end-tip", title: "End Tip", Component: EndTip },
   { path: "plastic-hook", title: "Plastic Hook", Component: PlasticHook },
-  { path: "leather-rivets-studs", title: "Leather Rivets & Studs", Component: LeatherRivetsStuds },
+  {
+    path: "leather-rivets-studs",
+    title: "Leather Rivets & Studs",
+    Component: LeatherRivetsStuds,
+  },
   { path: "dog-hooks", title: "Dog Hooks", Component: DogHooks },
 
   // Belt Bukles
   { path: "belt-buckles", title: "Belt Buckles", Component: BeltBuckles },
-  { path: "reversible-buckles", title: "Reversible Buckles", Component: ReversibleBuckles },
-  { path: "belt-bukles-trimms", title: "Belt Buckles Trimms", Component: BeltBuklesTrimms },
+  {
+    path: "reversible-buckles",
+    title: "Reversible Buckles",
+    Component: ReversibleBuckles,
+  },
+  {
+    path: "belt-bukles-trimms",
+    title: "Belt Buckles Trimms",
+    Component: BeltBuklesTrimms,
+  },
 
   // Metal Fittings
-  { path: "adjuster-buckle-metal-fittings", title: "Adjuster Buckle Metal Fittings", Component: AdjusterBuckleMetalFittings },
-  { path: "circular-flatrings", title: "Circular Flatrings", Component: CircularFlatrings },
+  {
+    path: "adjuster-buckle-metal-fittings",
+    title: "Adjuster Buckle Metal Fittings",
+    Component: AdjusterBuckleMetalFittings,
+  },
+  {
+    path: "circular-flatrings",
+    title: "Circular Flatrings",
+    Component: CircularFlatrings,
+  },
   { path: "metal-d-rings", title: "Metal D Rings", Component: MetalDRings },
-  { path: "elliptical-oval-rings", title: "Elliptical / Oval Rings", Component: EllipticalOvalRings },
-  { path: "metal-handle-holder", title: "Metal Handle Holder", Component: MetalHandleHolder },
-  { path: "metal-slider-roller-buckles", title: "Metal Slider & Roller Buckles", Component: MetalSliderRollerBuckles },
+  {
+    path: "elliptical-oval-rings",
+    title: "Elliptical / Oval Rings",
+    Component: EllipticalOvalRings,
+  },
+  {
+    path: "metal-handle-holder",
+    title: "Metal Handle Holder",
+    Component: MetalHandleHolder,
+  },
+  {
+    path: "metal-slider-roller-buckles",
+    title: "Metal Slider & Roller Buckles",
+    Component: MetalSliderRollerBuckles,
+  },
   { path: "loops", title: "Loops", Component: Loops },
-  { path: "metal-suspender-buckles", title: "Metal Suspender Buckles", Component: MetalSuspenderBuckles },
+  {
+    path: "metal-suspender-buckles",
+    title: "Metal Suspender Buckles",
+    Component: MetalSuspenderBuckles,
+  },
   { path: "metal-end-tip", title: "Metal End Tip", Component: MetalEndTip },
   { path: "metal-trims", title: "Metal Trims", Component: MetalTrims },
 
   // Logo Plates and Badges
-  { path: "badges-enamel-plates", title: "Badges / Enamel Plates", Component: BadgesEnamelPlates },
-  { path: "branding-logo-plates", title: "Branding Logo Plates", Component: BrandingLogoPlates },
+  {
+    path: "badges-enamel-plates",
+    title: "Badges / Enamel Plates",
+    Component: BadgesEnamelPlates,
+  },
+  {
+    path: "branding-logo-plates",
+    title: "Branding Logo Plates",
+    Component: BrandingLogoPlates,
+  },
 
   // Rivets and Studs
-  { path: "rivets-and-studs", title: "Rivets and Studs", Component: RivetsAndStuds },
+  {
+    path: "rivets-and-studs",
+    title: "Rivets and Studs",
+    Component: RivetsAndStuds,
+  },
 
   // Zipp Pullers
-  { path: "plain-design-pullers-metal", title: "Plain / Design Pullers (Metal)", Component: PlainDesignPullers },
-  { path: "rubber-pullers-plastic", title: "Rubber Pullers (Plastic)", Component: RubberPullers },
+  {
+    path: "plain-design-pullers-metal",
+    title: "Plain / Design Pullers (Metal)",
+    Component: PlainDesignPullers,
+  },
+  {
+    path: "rubber-pullers-plastic",
+    title: "Rubber Pullers (Plastic)",
+    Component: RubberPullers,
+  },
 
   // Buttons
   { path: "metal-buttons", title: "Metal Buttons", Component: MetalButtons },
-  { path: "polymer-buttons", title: "Polymer Buttons", Component: PolymerButtons },
-  { path: "logo-engraved-buttons", title: "Logo / Engraved Buttons", Component: LogoEngravedButtons },
-  { path: "special-effect-combination-buttons", title: "Special Effect / Combination Buttons", Component: SpecialEffectButtons },
+  {
+    path: "polymer-buttons",
+    title: "Polymer Buttons",
+    Component: PolymerButtons,
+  },
+  {
+    path: "logo-engraved-buttons",
+    title: "Logo / Engraved Buttons",
+    Component: LogoEngravedButtons,
+  },
+  {
+    path: "special-effect-combination-buttons",
+    title: "Special Effect / Combination Buttons",
+    Component: SpecialEffectButtons,
+  },
   { path: "jeans-button", title: "Jeans Button", Component: JeansButton },
-  { path: "rubber-button-soft", title: "Rubber Button (Soft)", Component: RubberButton },
-  { path: "nylon-electroplated-buttons", title: "Nylon / Electroplated Buttons", Component: NylonElectroplatedButtons },
+  {
+    path: "rubber-button-soft",
+    title: "Rubber Button (Soft)",
+    Component: RubberButton,
+  },
+  {
+    path: "nylon-electroplated-buttons",
+    title: "Nylon / Electroplated Buttons",
+    Component: NylonElectroplatedButtons,
+  },
 
   // Polymer Buckles
-  { path: "d-rings-polymer", title: "D Rings (Polymer)", Component: PolymerDRings },
-  { path: "buckles-polymer", title: "Buckles (Polymer)", Component: PolymerBuckle },
+  {
+    path: "d-rings-polymer",
+    title: "D Rings (Polymer)",
+    Component: PolymerDRings,
+  },
+  {
+    path: "buckles-polymer",
+    title: "Buckles (Polymer)",
+    Component: PolymerBuckle,
+  },
 
   // Garment Accesseries
-  { path: "single-two-hole-stoppers", title: "Single / Two Hole Stoppers", Component: SingleTwoHoleStoppers },
-  { path: "rope-ends-bell-stoppers", title: "Rope Ends / Bell Stoppers", Component: RopeEndsBellStoppers },
+  {
+    path: "single-two-hole-stoppers",
+    title: "Single / Two Hole Stoppers",
+    Component: SingleTwoHoleStoppers,
+  },
+  {
+    path: "rope-ends-bell-stoppers",
+    title: "Rope Ends / Bell Stoppers",
+    Component: RopeEndsBellStoppers,
+  },
   { path: "beads-toggles", title: "Beads & Toggles", Component: BeadsToggles },
-  { path: "garment-suspender-buckles", title: "Garment Suspender Buckles", Component: GarmentSuspenderBuckles },
-  { path: "garment-buttons", title: "Garment Buttons", Component: GarmentButtons },
+  {
+    path: "garment-suspender-buckles",
+    title: "Garment Suspender Buckles",
+    Component: GarmentSuspenderBuckles,
+  },
+  {
+    path: "garment-buttons",
+    title: "Garment Buttons",
+    Component: GarmentButtons,
+  },
   { path: "blazer-pins", title: "Blazer Pins", Component: BlazerPins },
   { path: "garment-trimms", title: "Garment Trimms", Component: GarmentTrimms },
 
@@ -207,7 +337,7 @@ const PAGE_TITLES = {
     PRODUCT_ROUTES.map(({ path, title }) => [
       `/products/${path}`,
       `${title} | ${SITE}`,
-    ])
+    ]),
   ),
 };
 
@@ -275,11 +405,11 @@ export default function App() {
   const { pathname } = useLocation();
 
   const [showPreloader, setShowPreloader] = useState(
-    () => pathname === "/" && !preloaderPlayed
+    () => pathname === "/" && !preloaderPlayed,
   );
 
   const [loaded, setLoaded] = useState(
-    () => pathname !== "/" || preloaderPlayed
+    () => pathname !== "/" || preloaderPlayed,
   );
 
   // Preloader complete
