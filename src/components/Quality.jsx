@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./Quality.css";
@@ -8,71 +9,91 @@ gsap.registerPlugin(ScrollTrigger);
 // Mobile address-bar show/hide must NOT recalculate pins (causes jumps / overlap).
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-/* Replace with your own photos from /public/products/ for the final build. */
+/*
+  Har card ka `link` App.jsx ke PRODUCT_ROUTES ke ek existing path par jaata hai
+  (/products/<path>). Link badalna ho to sirf yahan `link` change karo.
+  Image paths mein shuru ka "/" zaroori hai, taaki inner routes par images na toot'en.
+*/
 const products = [
   {
     number: "01",
+    slug: "footwear-fittings",
+    link: "/products/footwear-buckles",
     title: "Footwear Fittings",
     category: "Footwear",
     description:
       "Eyelets, lace hooks, buckles and ornaments built to last, adding durable detail and a refined finish to every pair.",
-    image: "images/product/footwear-fitting.webp",
+    image: "/images/product/footwear-fitting.webp",
   },
   {
     number: "02",
+    slug: "leather-goods-fittings",
+    link: "/products/adjuster-buckle",
     title: "Leather Goods Fittings",
     category: "Leather",
     description:
       "D-rings, hooks, loops and clasps for bags, wallets and belts, giving leather pieces structure, strength and polish.",
-    image: "images/product/leather-good-fitting.webp",
+    image: "/images/product/leather-good-fitting.webp",
   },
   {
     number: "03",
+    slug: "belt-buckles",
+    link: "/products/belt-buckles",
     title: "Belt Buckles",
     category: "Belt Buckles",
     description:
       "Distinctive buckles in zinc and brass with rich electroplated finishes, combining strong build with contemporary style.",
-    image: "images/product/belt-bukles.webp",
+    image: "/images/product/belt-bukles.webp",
   },
   {
     number: "04",
+    slug: "metal-fittings",
+    link: "/products/adjuster-buckle-metal-fittings",
     title: "Metal Fittings",
     category: "Metal Fittings",
     description:
       "Precision-cast metal trims and fasteners in zinc and brass, finished to match the colour and character of your garment.",
-    image: "images/product/metal-fitting.webp",
+    image: "/images/product/metal-fitting.webp",
   },
   {
     number: "05",
+    slug: "logo-plates-and-badges",
+    link: "/products/badges-enamel-plates",
     title: "Logo Plates and Badges",
     category: "Logo Plates",
     description:
       "Custom logo plates, badges and tags that carry your brand identity into every leather and footwear product.",
-    image: "images/product/logo-plate-wedge.webp",
+    image: "/images/product/logo-plate-wedge.webp",
   },
   {
     number: "06",
+    slug: "rivets-and-studs",
+    link: "/products/rivets-and-studs",
     title: "Rivets and Studs",
     category: "Rivets and Studs",
     description:
       "Strong rivets and decorative studs that reinforce construction and add a sharp, premium edge to every design.",
-    image: "images/product/rivet-studs.webp",
+    image: "/images/product/rivet-studs.webp",
   },
   {
     number: "07",
+    slug: "zipper-pullers",
+    link: "/products/plain-design-pullers-metal",
     title: "Zipper Pullers",
     category: "Zipper Pullers",
     description:
       "Elegant zipper pullers with a smooth, comfortable grip and a flawless finish, made to match your zip and style.",
-    image: "images/product/zipper-puller.webp",
+    image: "/images/product/zipper-puller.webp",
   },
   {
     number: "08",
+    slug: "buttons",
+    link: "/products/metal-buttons",
     title: "Buttons",
     category: "Buttons",
     description:
       "Metal and polymer buttons in plated, solid-colour and imitation-wood finishes that bring personality to every garment.",
-    image: "images/product/button.webp",
+    image: "/images/product/button.webp",
   },
 ];
 const pad = (v) => String(v).padStart(2, "0");
@@ -280,10 +301,10 @@ export default function Quality() {
                     <div className="pd-more">
                       <p>{p.description}</p>
                     </div>
-                    <a className="pd-link" href="#contact">
-                      <span>Enquire now</span>
+                    <Link className="pd-link" to={p.link}>
+                      <span>View More</span>
                       <i aria-hidden="true"></i>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </article>
@@ -305,9 +326,9 @@ export default function Quality() {
             <span className="pd-count-total">/ {pad(products.length)}</span>
           </div>
 
-          <a className="pd-all" href="/products">
+          <Link className="pd-all" to="/products/footwear-buckles">
             View all products
-          </a>
+          </Link>
         </div>
       </div>
     </section>

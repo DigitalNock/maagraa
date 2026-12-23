@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Link } from "react-router-dom";
 import "./Cta.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -161,11 +162,10 @@ export default function CTASection({
             collection to life.
           </p>
 
-          <a href={ctaHref} className="cta-button">
-            <span>START A PROJECT</span>
-            <span className="cta-button-arrow">↗</span>
-          </a>
-        </div>
+<Link to="/products/footwear-buckles" className="cta-button">
+  <span>START A PROJECT</span>
+  <span className="cta-button-arrow">↗</span>
+</Link>        </div>
 
         <div className="cta-visual">
           <div className="cta-visual-main">

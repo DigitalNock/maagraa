@@ -1,0 +1,989 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap');
+
+/* ============ AdjusterBuckle.css — premium "Polished Hardware" ============
+   Fonts : Fraunces (display serif) + Plus Jakarta Sans (UI/body)
+   Motif : chrome-edged cards
+   Class prefix: adjb-
+================================================================== */
+
+.adjb-page {
+  --night: #031330;
+  --deep: #06234a;
+  --deep-2: #0a3a78;
+  --deep-3: #0f5aa8;
+  --accent: #1796e0;
+  --accent-light: #6fd0ff;
+  --accent-dark: #0a63b0;
+  --ivory: #f4f7fb;
+  --paper: #ffffff;
+  --ink: #0b1626;
+  --muted: #5a667b;
+  --line: #dbe2ec;
+  --silver: #b4bcc8;
+  --chrome: linear-gradient(135deg, #f7f9fc 0%, #c3cbd6 28%, #ffffff 48%, #9aa5b4 72%, #e9eef5 100%);
+
+  --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --sans: "Plus Jakarta Sans", "Segoe UI", system-ui, Arial, sans-serif;
+  --fs-sm: 14.5px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+
+  --radius: 22px;
+  --radius-sm: 12px;
+  --adjb-card-ratio: 300 / 339;   /* apni image ki asli width / height */
+  --adjb-img-fit: cover;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow-soft: 0 1px 2px rgba(6, 35, 74, 0.05), 0 20px 36px -26px rgba(6, 35, 74, 0.4);
+  --shadow-lift: 0 2px 4px rgba(6, 35, 74, 0.06), 0 46px 70px -30px rgba(6, 35, 74, 0.6);
+  --adjb-sticky-top: 100px;   /* fixed navbar ke neeche menu yahan ruk jata hai */
+  --adjb-nav-h: 105px;
+  --adjb-sidebar-w: 320px;
+  --adjb-item-py: 14px;     /* menu item ke upar/neeche padding */
+  --adjb-item-px: 14px;     /* menu item ke left/right padding */
+  --adjb-title-gap: 20px;   /* "Our Products" heading aur pehle menu item ke beech ki jagah */
+  --adjb-pad-x: 28px;         /* sidebar menu ka left/right padding */
+  --adjb-control-h: 48px;     /* tabs bar aur search bar dono ki same height */
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-md);
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.adjb-page *,
+.adjb-page *::before,
+.adjb-page *::after { box-sizing: border-box; }
+
+.adjb-page ::selection { background: var(--accent); color: #fff; }
+
+.adjb-title,
+.adjb-sidebar-title,
+.adjb-empty,
+.adjb-count strong {
+  font-family: 'Plus Jakarta Sans';
+  font-variation-settings: "opsz" 144;
+  text-wrap: balance;
+}
+
+/* ================= BANNER ================= */
+.adjb-banner {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  background: var(--night);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.adjb-banner-bg { position: absolute; inset: 0; z-index: -3; }
+
+.adjb-banner-bg img {
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(0.85) contrast(1.08) brightness(0.9);
+}
+
+.adjb-banner-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 35%, rgba(2, 10, 26, 0.7) 100%),
+    radial-gradient(ellipse 60% 70% at 50% 120%, rgba(23, 150, 224, 0.45), transparent 70%),
+    radial-gradient(ellipse 40% 60% at 0% 0%, rgba(111, 208, 255, 0.18), transparent 70%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 12px),
+    linear-gradient(180deg, rgba(3, 19, 48, 0.95), rgba(8, 48, 102, 0.86));
+}
+
+.adjb-banner-inner {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  padding: calc(var(--adjb-nav-h) + 70px) 20px 130px;
+}
+
+.adjb-banner-inner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 600px;
+  height: 340px;
+  max-width: 100%;
+  transform: translate(-50%, -40%);
+  background: radial-gradient(closest-side, rgba(23, 150, 224, 0.34), transparent);
+  filter: blur(16px);
+  pointer-events: none;
+}
+
+.adjb-title {
+  margin: 0 0 26px;
+  font-size: clamp(38px, 5vw, 92px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #ffffff 30%, #bfe2ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.4));
+}
+
+.adjb-title::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 9px;
+  margin: 26px auto 0;
+  background:
+    linear-gradient(var(--accent-light), var(--accent-light)) center / 9px 9px no-repeat,
+    linear-gradient(90deg, transparent, #ffffff 40%, #8fa0b6 100%) left center / 46px 1px no-repeat,
+    linear-gradient(270deg, transparent, #ffffff 40%, #8fa0b6 100%) right center / 46px 1px no-repeat;
+  -webkit-text-fill-color: initial;
+  animation: adjbRule 1.1s 0.5s var(--ease) both;
+}
+
+@keyframes adjbRule {
+  from { opacity: 0; transform: scaleX(0.2); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+.adjb-lead {
+  margin: 0 auto 36px;
+  max-width: 56ch;
+  font-size: var(--fs-lg);
+  font-weight: 300;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.86);
+  text-wrap: pretty;
+}
+
+.adjb-crumb {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.adjb-crumb a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+.adjb-crumb a:hover { color: var(--accent-light); }
+.adjb-crumb span[aria-current="page"] { color: var(--accent-light); font-weight: 700; }
+
+/* ================= CONTENT PANEL ================= */
+.adjb-main {
+  position: relative;
+  z-index: 2;
+  margin-top: -40px;
+  padding: 90px 24px 120px;
+  border-radius: 40px 40px 0 0;
+  box-shadow: 0 -30px 64px -34px rgba(3, 19, 48, 0.65);
+  background:
+    radial-gradient(ellipse 50% 28% at 10% 0%, rgba(23, 150, 224, 0.14), transparent 70%),
+    radial-gradient(ellipse 40% 26% at 94% 6%, rgba(111, 208, 255, 0.14), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(6, 35, 74, 0.055) 1px, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(180deg, var(--ivory) 0, var(--paper) 360px);
+}
+
+.adjb-main::before {
+  content: "";
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, transparent, var(--silver) 15%, #ffffff 35%, var(--accent-light) 50%, #ffffff 65%, var(--silver) 85%, transparent);
+  background-size: 200% 100%;
+  animation: adjbShimmer 7s linear infinite;
+}
+
+@keyframes adjbShimmer {
+  from { background-position: 0 0; }
+  to { background-position: -200% 0; }
+}
+
+.adjb-main-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--adjb-sidebar-w);
+  gap: 60px;
+  align-items: start;
+}
+
+/* sidebar hide hone par (sirf All tab me sidebar hai) content poori width le */
+.adjb-main-inner.adjb-no-sidebar { grid-template-columns: minmax(0, 1fr); }
+.adjb-main-inner.adjb-no-sidebar .adjb-sidebar { display: none; }
+
+/* container-type: toolbar ko apne column ki asli width ke hisaab se adjust karne ke liye.
+   (sidebar ho ya na ho, content ki width alag hoti hai) */
+.adjb-content {
+  min-width: 0;
+  container-type: inline-size;
+  container-name: adjbcontent;
+}
+
+/* ================= TOOLBAR (tabs left, search right, ek hi row) =================
+   Pehle yahan do alag toolbar rules the jo aapas me takra rahe the
+   (flex-wrap + grid). Ab sirf ye ek hi rule hai.                              */
+.adjb-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+  align-items: center;
+  gap: 16px;
+}
+
+.adjb-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  height: var(--adjb-control-h);
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, #ffffff, var(--ivory)) padding-box,
+    var(--chrome) border-box;
+  box-shadow:
+    0 0 0 1px rgba(6, 35, 74, 0.06),
+    0 0 22px rgba(6, 35, 74, 0.18),
+    0 8px 24px -6px rgba(6, 35, 74, 0.22);
+}
+
+.adjb-tab {
+  flex: 1 1 0;                 /* saare tabs barabar width */
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: #46526a;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.adjb-tab:hover { color: var(--deep); background: rgba(6, 35, 74, 0.05); }
+
+.adjb-tab.active {
+  background: linear-gradient(135deg, var(--deep-3), var(--night));
+  color: #fff;
+  box-shadow:
+    0 0 16px rgba(15, 90, 168, 0.55),
+    0 4px 14px rgba(3, 19, 48, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.adjb-search {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.adjb-search input {
+  display: block;
+  width: 100%;
+  height: var(--adjb-control-h);
+  padding: 0 50px 0 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    var(--chrome) border-box;
+  box-shadow: var(--shadow-soft);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--ink);
+  transition: box-shadow 0.25s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* browser ka default "x" clear button hata ke apna icon saaf dikhane ke liye */
+.adjb-search input::-webkit-search-decoration,
+.adjb-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+.adjb-search input::placeholder { color: #8b94a7; font-weight: 400; }
+
+.adjb-search input:focus {
+  outline: none;
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    linear-gradient(135deg, var(--accent), var(--accent-light)) border-box;
+  box-shadow: 0 0 0 5px rgba(23, 150, 224, 0.16), var(--shadow-soft);
+}
+
+.adjb-search-icon {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+  color: var(--accent-dark);
+  pointer-events: none;
+}
+
+.adjb-tab:focus-visible,
+.adjb-group-btn:focus-visible,
+.adjb-sub-link:focus-visible,
+.adjb-card-media:focus-visible,
+.adjb-enquire:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* content column patla ho to (sidebar ke saath chhoti screen): tabs upar, search neeche */
+@container adjbcontent (max-width: 660px) {
+  .adjb-toolbar { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* bahut patla column: 5 tabs ki jagah 3 + 2 ki grid, taaki text kate nahi */
+@container adjbcontent (max-width: 440px) {
+  .adjb-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    height: auto;
+    border-radius: 22px;
+  }
+  .adjb-tab { min-height: 38px; padding: 0 4px; font-size: 13px; }
+}
+
+/* results count */
+.adjb-count {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 36px 0 0;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.adjb-count::before {
+  content: "";
+  align-self: center;
+  flex: none;
+  width: 34px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+}
+
+.adjb-count strong {
+  margin: 0 -4px 0 2px;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--deep);
+}
+
+/* ================= CARD GRID ================= */
+.adjb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 28px;
+  margin-top: 34px;
+  align-items: stretch;
+}
+
+.adjb-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    var(--chrome) border-box;
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.5s ease, transform 0.5s var(--ease);
+}
+
+.adjb-card:hover {
+  box-shadow: 0 0 0 1px rgba(23, 150, 224, 0.55), var(--shadow-lift);
+  transform: translateY(-8px);
+}
+
+.adjb-card-media {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background:
+    linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%) 0 0 / 220% 100% no-repeat,
+    var(--ivory);
+  aspect-ratio: var(--adjb-card-ratio);
+  overflow: hidden;
+  cursor: zoom-in;
+  animation: adjbSkeleton 2.2s linear infinite;
+}
+
+@keyframes adjbSkeleton {
+  from { background-position: 120% 0, 0 0; }
+  to { background-position: -120% 0, 0 0; }
+}
+
+/* !important: global img { height:auto } jaise rules ko override karne ke liye */
+.adjb-card-media img {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: var(--adjb-img-fit) !important;
+  object-position: center !important;
+  display: block;
+  background: var(--ivory);
+  transition: transform 1.1s var(--ease);
+}
+
+.adjb-card:hover .adjb-card-media img { transform: scale(1.07); }
+
+.adjb-card-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(3, 19, 48, 0) 50%, rgba(3, 19, 48, 0.62));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.adjb-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%) 100% 0 / 250% 100% no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  transition: background-position 1.1s ease;
+  pointer-events: none;
+}
+
+.adjb-card:hover .adjb-card-media::before { opacity: 1; }
+.adjb-card:hover .adjb-card-media::after { background-position: 0 0; }
+
+.adjb-zoom {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--chrome);
+  color: var(--deep);
+  box-shadow: 0 14px 26px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 #fff;
+  opacity: 0;
+  transform: scale(0.7) rotate(-45deg);
+  transition: opacity 0.35s ease, transform 0.5s var(--ease), background 0.2s ease;
+}
+
+.adjb-card:hover .adjb-zoom,
+.adjb-card-media:focus-visible .adjb-zoom {
+  opacity: 1;
+  transform: scale(1) rotate(0);
+}
+
+.adjb-zoom:hover { background: var(--accent-light); }
+
+/* enquire bar */
+.adjb-enquire {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 18px 12px;
+  background: linear-gradient(135deg, var(--deep-2), var(--night));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: #fff;
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.35s ease;
+}
+
+.adjb-enquire::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  transform: translateY(101%);
+  transition: transform 0.5s var(--ease);
+}
+
+.adjb-enquire::after {
+  content: "\2192";
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--chrome);
+  color: var(--deep);
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 0.4s var(--ease);
+}
+
+.adjb-enquire:hover { color: var(--night); }
+.adjb-enquire:hover::before { transform: translateY(0); }
+.adjb-enquire:hover::after { transform: translateX(6px); }
+
+.adjb-empty {
+  grid-column: 1 / -1;
+  margin: 70px 0;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* ================= SIDEBAR (andar scroll nahi, page scroll par sticky) ================= */
+.adjb-sidebar {
+  position: sticky;
+  top: var(--adjb-sticky-top);
+  align-self: start;
+  max-height: none;
+  overflow: visible;
+  border-radius: var(--radius);
+}
+
+.adjb-sidebar-card {
+  position: relative;
+  padding: 28px var(--adjb-pad-x) 22px;
+  color: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 40% at 100% 0%, rgba(111, 208, 255, 0.28), transparent 70%),
+    radial-gradient(ellipse 80% 40% at 0% 100%, rgba(23, 150, 224, 0.18), transparent 70%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 12px),
+    linear-gradient(170deg, var(--deep-2), var(--night));
+  box-shadow: 0 36px 60px -32px rgba(3, 19, 48, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+.adjb-sidebar-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--silver), #ffffff 50%, var(--silver));
+}
+
+.adjb-sidebar-title {
+  position: relative;
+  margin: 0 0 var(--adjb-title-gap);
+  padding: 0 var(--adjb-item-px) 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 30px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.adjb-sidebar-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 9px;
+  height: 9px;
+  background: var(--accent-light);
+  transform: rotate(45deg);
+  box-shadow: 0 0 14px rgba(111, 208, 255, 0.85);
+}
+
+.adjb-menu { margin-top: 6px; }
+.adjb-group { border-top: 1px solid rgba(255, 255, 255, 0.09); }
+.adjb-group:first-child { border-top: 0; }
+
+.adjb-group-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.94);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.adjb-group-btn:hover,
+.adjb-group.open .adjb-group-btn { color: var(--accent-light); }
+
+.adjb-group-arrow { flex: none; transition: transform 0.4s var(--ease); }
+.adjb-group.open .adjb-group-arrow { transform: rotate(180deg); }
+
+.adjb-sub-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+
+.adjb-group.open .adjb-sub-wrap { grid-template-rows: 1fr; }
+
+.adjb-sub {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adjb-group.open .adjb-sub { padding-bottom: 12px; }
+
+.adjb-sub-link {
+  position: relative;
+  display: block;
+  margin: 2px var(--adjb-item-px) 2px var(--adjb-item-px);
+  padding: 8px 0 8px 18px;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  transition: color 0.2s ease, border-color 0.2s ease, padding 0.3s var(--ease);
+}
+
+.adjb-sub-link:hover {
+  color: #fff;
+  border-left-color: var(--accent);
+  padding-left: 24px;
+}
+
+.adjb-sub-link.active {
+  color: var(--accent-light);
+  font-weight: 700;
+  border-left: 2px solid var(--accent-light);
+}
+
+.adjb-sub-link.active::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  box-shadow: 0 0 12px rgba(111, 208, 255, 0.95);
+  transform: translateY(-50%);
+}
+
+/* khula hua group: highlight card ki poori width tak, text padding ke andar */
+.adjb-group.open {
+  margin: 0 calc(var(--adjb-pad-x) * -1);
+  padding: 0 var(--adjb-pad-x);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 3px 0 0 var(--accent-light);
+}
+
+.adjb-sidebar .adjb-group-btn:focus-visible,
+.adjb-sidebar .adjb-sub-link:focus-visible { outline-color: var(--accent-light); }
+
+/* ================= LIGHTBOX ================= */
+.adjb-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 40%, rgba(15, 90, 168, 0.4), transparent 70%),
+    rgba(2, 12, 30, 0.96);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: adjbFade 0.3s ease both;
+}
+
+@keyframes adjbFade { from { opacity: 0; } to { opacity: 1; } }
+
+.adjb-lightbox-close {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--chrome);
+  color: var(--deep);
+  box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.35s var(--ease);
+}
+
+.adjb-lightbox-close:hover { background: var(--accent-light); transform: rotate(90deg); }
+
+.adjb-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.3s var(--ease), border-color 0.25s ease;
+}
+
+.adjb-lightbox-prev { left: 28px; }
+.adjb-lightbox-next { right: 28px; }
+
+.adjb-lightbox-nav:hover {
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+  color: var(--night);
+}
+
+.adjb-lightbox-prev:hover { transform: translateY(-50%) translateX(-4px); }
+.adjb-lightbox-next:hover { transform: translateY(-50%) translateX(4px); }
+.adjb-lightbox-nav:active { transform: translateY(-50%) scale(0.94); }
+
+.adjb-lightbox-nav:focus-visible,
+.adjb-lightbox-close:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+.adjb-lightbox-count {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 2;
+  padding: 7px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: var(--serif);
+  font-size: var(--fs-md);
+  font-style: italic;
+  letter-spacing: 0.06em;
+  font-variant-numeric: lining-nums tabular-nums;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.adjb-lightbox-box {
+  margin: 0;
+  max-width: min(920px, 100%);
+  animation: adjbPop 0.5s var(--ease) both;
+}
+
+@keyframes adjbPop {
+  from { opacity: 0; transform: scale(0.94) translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.adjb-lightbox-box img {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 86vh !important;
+  object-fit: contain !important;
+  display: block;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(180, 225, 255, 0.5);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.05), 0 50px 90px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* unwanted pseudo-elements band */
+.adjb-banner::before,
+.adjb-banner::after,
+.adjb-card::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* ================= RESPONSIVE =================
+   Order: bade screen -> chhote screen
+   (toolbar ka responsive upar @container rules me hai)
+================================================ */
+
+/* ---- sidebar menu: chhoti HEIGHT wale laptops par compact (andar scroll nahi) ---- */
+@media (min-width: 901px) and (max-height: 900px) {
+  .adjb-page { --adjb-sticky-top: 96px; }
+  .adjb-sidebar-card { padding: 22px var(--adjb-pad-x) 8px; }
+  .adjb-page { --adjb-title-gap: 16px; }
+  .adjb-sidebar-title { font-size: 26px; padding-bottom: 14px; }
+  .adjb-page { --adjb-item-py: 10px; }
+  .adjb-group-btn { font-size: 14px; }
+  .adjb-sub-link { margin-top: 1px; margin-bottom: 1px; padding-top: 5px; padding-bottom: 5px; font-size: 14px; }
+  .adjb-group.open .adjb-sub { padding-bottom: 6px; }
+}
+
+@media (min-width: 901px) and (max-height: 760px) {
+  .adjb-page { --adjb-sticky-top: 88px; }
+  .adjb-sidebar-card { padding: 16px var(--adjb-pad-x) 6px; }
+  .adjb-page { --adjb-title-gap: 12px; }
+  .adjb-sidebar-title { font-size: 22px; padding-bottom: 10px; }
+  .adjb-page { --adjb-item-py: 6px; }
+  .adjb-group-btn { font-size: 13px; }
+  .adjb-sub-link { margin-top: 0; margin-bottom: 0; padding-top: 3px; padding-bottom: 3px; font-size: 13px; }
+  .adjb-group.open .adjb-sub { padding-bottom: 4px; }
+}
+
+@media (max-width: 1180px) {
+  .adjb-page { --adjb-sidebar-w: 280px; --adjb-pad-x: 24px; }
+  .adjb-main-inner { gap: 36px; }
+  .adjb-grid { gap: 24px 20px; }
+}
+
+/* sidebar ke saath content patla hota hai, isliye 2 columns */
+@media (max-width: 1060px) {
+  .adjb-main-inner:not(.adjb-no-sidebar) .adjb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* tablet / mobile: sidebar content ke neeche, poori width */
+@media (max-width: 900px) {
+  .adjb-page { --adjb-nav-h: 84px; --adjb-pad-x: 26px; }
+  .adjb-banner { min-height: 400px; }
+  .adjb-main { padding: 72px 20px 90px; }
+  .adjb-main-inner,
+  .adjb-main-inner.adjb-no-sidebar { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .adjb-sidebar { position: static; }
+  .adjb-main-inner .adjb-grid,
+  .adjb-main-inner:not(.adjb-no-sidebar) .adjb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .adjb-count { margin-top: 28px; }
+  .adjb-lightbox { padding: 12px; }
+  .adjb-lightbox-close { top: 12px; right: 12px; width: 42px; height: 42px; }
+  .adjb-lightbox-nav { width: 42px; height: 42px; }
+  .adjb-lightbox-prev { left: 8px; }
+  .adjb-lightbox-next { right: 8px; }
+  .adjb-lightbox-count { bottom: 14px; }
+}
+
+@media (max-width: 520px) {
+  .adjb-page { --adjb-pad-x: 22px; }
+  .adjb-banner { min-height: 360px; }
+  .adjb-banner-inner { padding: calc(var(--adjb-nav-h) + 40px) 16px 96px; }
+  .adjb-title { font-size: clamp(34px, 11vw, 44px); margin-bottom: 20px; }
+  .adjb-lead { font-size: 16px; margin-bottom: 28px; }
+  .adjb-crumb { padding: 8px 16px; font-size: 13px; }
+  .adjb-main { margin-top: -28px; padding: 58px 16px 72px; border-radius: 28px 28px 0 0; }
+  .adjb-main::before { left: 28px; right: 28px; }
+  .adjb-main-inner .adjb-grid,
+  .adjb-main-inner:not(.adjb-no-sidebar) .adjb-grid { grid-template-columns: 1fr; }
+  .adjb-sidebar-title { font-size: 26px; }
+  .adjb-count strong { font-size: 30px; }
+  .adjb-empty { font-size: 24px; margin: 48px 0; }
+  .adjb-zoom { opacity: 1; transform: none; }
+}
+
+@media (hover: none) {
+  .adjb-card:hover { transform: none; }
+  .adjb-zoom { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adjb-main::before,
+  .adjb-title::after,
+  .adjb-card-media,
+  .adjb-lightbox,
+  .adjb-lightbox-box { animation: none; }
+
+  .adjb-card,
+  .adjb-card-media img,
+  .adjb-card-media::before,
+  .adjb-card-media::after,
+  .adjb-zoom,
+  .adjb-enquire::before,
+  .adjb-enquire::after,
+  .adjb-sub-wrap,
+  .adjb-group-arrow,
+  .adjb-lightbox-close,
+  .adjb-lightbox-nav { transition: none; }
+}

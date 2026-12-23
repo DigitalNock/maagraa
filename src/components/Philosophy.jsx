@@ -44,11 +44,12 @@ export default function Philosophy() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
 
+    // gsap.context scope = sectionRef, isliye andar ke class selectors
+    // sirf is section ke elements ko hi target karenge.
     const ctx = gsap.context(() => {
-      // One orchestrated entrance: heading lines, then panels unveil like fabric
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: ".phil-section",
+          trigger: sectionRef.current, // ".phil-section" string ki jagah ref
           start: "top 70%",
           once: true,
         },
@@ -83,7 +84,13 @@ export default function Philosophy() {
         );
     }, sectionRef);
 
-    return () => ctx.revert();
+    // Route change ke baad layout settle hone par positions dobara calculate
+    const t = setTimeout(() => ScrollTrigger.refresh(), 300);
+
+    return () => {
+      clearTimeout(t);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -94,13 +101,15 @@ export default function Philosophy() {
           <p className="phil-eyebrow phil-heading-item">The Magraa approach</p>
 
           <h2 className="phil-title-main phil-heading-item">
-Where Every Detail            
-            Defines Excellence.
+            Where Every Detail Defines Excellence.
           </h2>
 
           <div className="phil-side phil-heading-item">
             <p>
-We believe every detail matters. From thoughtful design to precision craftsmanship, we create fashion accessories that bring character, quality and distinction to every creation.            </p>
+              We believe every detail matters. From thoughtful design to
+              precision craftsmanship, we create fashion accessories that bring
+              character, quality and distinction to every creation.
+            </p>
             <ul className="phil-keywords">
               <li>Design</li>
               <li>Innovation</li>

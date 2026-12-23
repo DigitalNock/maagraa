@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import "./Hero.css";
 
-/* slide background colours follow the MAGRAA logo: deep blue, royal navy, graphite black */
+/* slide background colours follow the MAGRAA logo: deep blue, royal navy, graphite black
+   `link` = us category ka inner product page. Router mein jo slug hai wahi yahan rakhein. */
 
 const SLIDES = [
   {
     name: "Garment Accessories",
     color: "#071a30",
     image: "/garment.jpg",
+    link: "/products/single-two-hole-stoppers",
+    cta: "Explore garment accessories",
     title: "Where every detail defines your style.",
     text:
       "Discover an exclusive collection of premium buttons, jeans buttons, zipper pullers, stoppers, blazer pins and decorative trims, crafted to elevate modern fashion with elegance and precision.",
@@ -18,6 +22,8 @@ const SLIDES = [
     color: "#0a2542",
     image:
       "https://a.1stdibscdn.com/dolce-gabbana-dark-brown-leather-d-ring-flap-hobo-for-sale-picture-8/v_13101/1562080731751/luxury_women_dolcegabbana_used_handbags_p195417_008_master.jpg?width=768",
+    link: "/products/belt-buckles",
+    cta: "Explore leather accessories",
     title: "Crafting luxury through every detail.",
     text:
       "Explore premium leather fittings, belt buckles, metal hooks, rings and functional hardware designed to bring durability, sophistication and timeless appeal to leather creations.",
@@ -26,6 +32,8 @@ const SLIDES = [
     name: "Footwear Accessories",
     color: "#0c1118",
     image: "/shooes.jpg",
+    link: "/products/footwear-buckles",
+    cta: "Explore footwear accessories",
     title: "Designed to make every step exceptional.",
     text:
       "Discover premium eyelets, footwear buckles, decorative metal fittings and functional components that combine lasting strength, refined aesthetics and superior craftsmanship.",
@@ -159,9 +167,9 @@ export default function Hero() {
         <div className="hero__copy" key={index}>
           <h1>{slide.title}</h1>
           <p>{slide.text}</p>
-          <a href="#contact" className="hero__btn">
-            Contact Us <ArrowRight size={18} aria-hidden="true" />
-          </a>
+          <Link to={slide.link} className="hero__btn">
+            {slide.cta} <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
 
         <div className="hero__visual">

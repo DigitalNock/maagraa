@@ -1,10 +1,11 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
 /* ---- edit these to match your project ---- */
-const LOGO = "/logo.png";        // public/images/...
-const BG = "/images/footer-bg.jpg";            // footer background photo
-const ENQUIRY_ENDPOINT = "/api/enquiry";       // your Node.js route
+const LOGO = "/logo.png";
+const BG = "/images/footer-bg.jpg";
+const ENQUIRY_ENDPOINT = "/api/enquiry";
 
 const PHONE_LABEL = "+91-9448376584";
 const PHONE_HREF = "tel:+919448376584";
@@ -18,13 +19,13 @@ const MAP_EMBED = `https://www.google.com/maps?q=${MAP_QUERY}&output=embed`;
 const MAP_OPEN = `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`;
 
 const EXPLORE = [
-  { label: "Home", href: "#home" },
-  { label: "About Us", href: "#about" },
-  { label: "Quality", href: "#quality" },
-  { label: "Products", href: "#products" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Clients", href: "#clients" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Quality", href: "/quality" },
+{ label: "Products", href: "/products/footwear-buckles" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Clients", href: "/clients" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 const ENQUIRY_TYPES = [
@@ -111,7 +112,7 @@ const SOCIALS = [
   { name: "WhatsApp", href: "https://wa.me/919448376584", Cmp: WhatsappIcon },
 ];
 
-const EMPTY = { name: "", phone: "", type: "", message: "" };
+const EMPTY = { name: "", phone: "", email: "", type: "", message: "" };
 
 export default function Footer() {
   const [form, setForm] = useState(EMPTY);
@@ -146,9 +147,9 @@ export default function Footer() {
       <div className="ft-main">
         {/* ---------- 1. Brand ---------- */}
         <div className="ft-col ft-brand">
-          <a href="#home" className="ft-logo" aria-label="Magraa Fashions">
+          <Link to="/" className="ft-logo" aria-label="Magraa Fashions">
             <img src={LOGO} alt="Magraa Accessories with Passion" />
-          </a>
+          </Link>
 
           <p className="ft-about">
             Magraa Fashions delivers premium fashion accessories for garments,
@@ -181,7 +182,7 @@ export default function Footer() {
           <ul>
             {EXPLORE.map((l) => (
               <li key={l.label}>
-                <a href={l.href}>{l.label}</a>
+                <Link to={l.href}>{l.label}</Link>
               </li>
             ))}
           </ul>
@@ -219,6 +220,19 @@ export default function Footer() {
                 />
               </label>
 
+              <label className="ft-field ft-full">
+                <span>Email Id *</span>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Your Email Address"
+                  value={form.email}
+                  onChange={onChange}
+                  autoComplete="email"
+                  required
+                />
+              </label>
+
               <label className="ft-field ft-select ft-full">
                 <span>Enquiry type *</span>
                 <select
@@ -240,22 +254,6 @@ export default function Footer() {
                   <ChevronIcon />
                 </i>
               </label>
-
-                            <label className="ft-field ft-select ft-full">
-                                <span>Email Id *</span>
-                <input
-                  type="tel"
-                  name="Email"
-                  placeholder="Your Email Address"
-                  value={form.phone}
-                  onChange={onChange}
-                  autoComplete="tel"
-                  required
-                />
-</label>
-              
-
-
 
               <label className="ft-field ft-full">
                 <span>Your message *</span>

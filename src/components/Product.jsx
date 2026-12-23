@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Link } from "react-router-dom";
 import "./Product.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,6 +16,7 @@ const products = [
     image:
       "https://karmineleathercraft.com/cdn/shop/collections/JK1_5265_1.jpg?v=1623963709&width=3000",
     category: "Leather Collection",
+    link: "/products/d-rings",
   },
   {
     number: "02",
@@ -24,15 +26,16 @@ const products = [
     image:
       "https://s.alicdn.com/@sc04/kf/Hf2003aae5a9744a3bd55f0dbf57b49c5p/Boot-Eyelets-Lace-Hook-Shoe-Hardware-Accessories-Rivets-Loop-D-Ring-with-Metal-Accessories-Bootlace-Speed-Shoe-Hook-for-Hiking.jpg",
     category: "Footwear Collection",
+    link: "/products/footwear-buckles",
   },
   {
     number: "03",
     title: "Belt Buckles",
     description:
       "Distinctive metal buckles with sophisticated finishes, combining functionality, strength and contemporary fashion.",
-    image:
-      "https://www.saimpex.co.in/assets/buckles-new-CPmF9g3a.png",
+    image: "https://www.saimpex.co.in/assets/buckles-new-CPmF9g3a.png",
     category: "Buckle Collection",
+    link: "/products/belt-buckles",
   },
   {
     number: "04",
@@ -42,6 +45,7 @@ const products = [
     image:
       "https://i.etsystatic.com/38265407/r/il/399f22/6807414431/il_800x800.6807414431_1sc1.jpg",
     category: "Button Collection",
+    link: "/products/metal-buttons",
   },
 ];
 
@@ -172,10 +176,9 @@ export default function Product() {
               <article className="product-detail" key={p.number}>
                 <span className="product-tag">{p.category}</span>
                 <p>{p.description}</p>
-                <a className="product-link" href="/products">
-                  Explore collection
-                </a>
-              </article>
+<Link className="product-link" to={p.link}>
+  Explore collection
+</Link>              </article>
             ))}
           </div>
         </div>

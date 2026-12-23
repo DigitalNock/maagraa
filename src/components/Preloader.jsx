@@ -239,7 +239,7 @@ export default function Preloader({ onComplete }) {
         </header>
 
         <main className="pre__main">
-          <img className="pre__logo" src="/logo.png" alt="MAGRAA Fashion Accessories" />
+          <img className="pre__logo" src="/preloader.png" alt="MAGRAA Fashion Accessories" />
 
           <svg className="pre__scene" viewBox="-110 -110 220 220" aria-hidden="true">
             <defs>

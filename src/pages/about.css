@@ -1,0 +1,872 @@
+/* =====================================================================
+   About.css — COMPLETE (banner + sections 2–5, redesigned)
+   Theme: Magraa logo colours (blue + chrome silver + black).
+   Colors badalne ke liye .ab-page aur section ke variables badlein.
+   ===================================================================== */
+
+.ab-page {
+  --ab-accent: #0b78c9;
+  --ab-accent-2: #3fb4ff;
+  width: 100%;
+  overflow-x: hidden;
+  background: #fff;
+}
+
+/* =================== 1. INNER BANNER =================== */
+.ab-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(380px, 44vw, 470px);
+  padding: clamp(60px, 7vw, 90px) clamp(20px, 5vw, 70px);
+  text-align: center;
+  color: #fff;
+  background: #0b1a4a;
+  overflow: hidden;
+}
+
+.ab-banner-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ab-banner-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* navy blue opacity layer over the image (same as Clients banner) */
+.ab-banner-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg,
+      rgba(12, 30, 84, 0.9) 0%,
+      rgba(18, 48, 120, 0.82) 55%,
+      rgba(22, 62, 140, 0.78) 100%);
+}
+
+.ab-banner-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ab-title {
+  margin: 0;
+  font-size: clamp(3rem, 5vw, 5.6rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 4px 24px rgba(5, 12, 40, 0.45);
+}
+
+/* divider: line - square - line */
+.ab-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 30px 0 34px;
+}
+
+.ab-divider i {
+  display: block;
+  width: clamp(40px, 6vw, 62px);
+  height: 1px;
+  background: #3fb4ff;
+}
+
+.ab-divider b {
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: #3fb4ff;
+  box-shadow: 0 0 14px rgba(63, 180, 255, 0.7);
+}
+
+.ab-lead {
+  margin: 0 0 34px;
+  max-width: 1100px;
+  font-size: clamp(1.02rem, 1.6vw, 1.3rem);
+  line-height: 1.65;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(5, 12, 40, 0.5);
+}
+
+.ab-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 38px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(14, 36, 104, 0.88);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  font-weight: 500;
+}
+
+.ab-crumb a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.ab-crumb a:hover {
+  color: #3fb4ff;
+}
+
+.ab-crumb svg {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.ab-crumb span {
+  color: #3fb4ff;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .ab-banner {
+    min-height: 340px;
+  }
+  .ab-crumb {
+    padding: 12px 24px;
+    gap: 12px;
+  }
+}
+
+/* =================== SHARED (sections 2–5) =================== */
+.ab-intro,
+.ab-vision,
+.ab-infra,
+.ab-eco {
+  --ab-accent: #0b78c9;
+  --ab-accent-2: #3fb4ff;
+  --ab-ink: #0b1a4a;
+  --ab-muted: #4a5878;
+  --ab-bg: #ffffff;
+  --ab-bg-soft: #eef3fb;
+  --ab-line: rgba(120, 135, 150, 0.25);
+  --ab-grad: linear-gradient(135deg, #0b3d91 0%, #1566c0 55%, #1d9bf0 100%);
+  position: relative;
+  overflow: hidden;
+  color: var(--ab-ink);
+}
+
+.ab-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ab-accent);
+  margin-bottom: 18px;
+}
+
+.ab-kicker::before {
+  content: "";
+  width: 38px;
+  height: 2px;
+  background: var(--ab-grad);
+  border-radius: 2px;
+}
+
+/* =================== 2. ABOUT INTRO =================== */
+.ab-intro {
+  background:
+    radial-gradient(700px 420px at 100% 0%, rgba(63, 180, 255, 0.18), transparent 70%),
+    radial-gradient(600px 380px at 0% 100%, rgba(11, 120, 201, 0.1), transparent 70%),
+    #fff;
+  padding: clamp(50px, 0vw, 120px) clamp(20px, 5vw, 67px) clamp(130px, 14vw, 128px);
+;
+}
+
+.ab-intro-top {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(40px, 6vw, 90px);
+  align-items: center;
+}
+
+.ab-intro-copy h2 {
+  margin: 0 0 26px;
+  font-size: clamp(2.3rem, 4.8vw, 4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, var(--ab-ink) 40%, #1d9bf0 130%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ab-intro-copy p {
+  margin: 0 0 30px;
+  padding-left: 24px;
+  border-left: 3px solid var(--ab-accent);
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.9;
+  color: var(--ab-muted);
+}
+
+.ab-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--ab-line);
+  box-shadow: 0 10px 26px rgba(11, 26, 74, 0.08);
+  font-weight: 600;
+  color: var(--ab-ink);
+}
+
+.ab-location svg {
+  color: var(--ab-accent);
+}
+
+/* ring visual with stats */
+.ab-intro-visual {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ab-ring {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.ab-ring-1 {
+  inset: 0;
+  border: 1px dashed rgba(11, 120, 201, 0.4);
+  animation: abSpin 40s linear infinite;
+}
+
+.ab-ring-2 {
+  inset: 9%;
+  border: 10px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from 200deg, #8e9aa6, #f1f4f7, #0b78c9, #1d9bf0, #f1f4f7, #8e9aa6) border-box;
+  box-shadow: 0 30px 70px rgba(11, 61, 145, 0.22);
+}
+
+.ab-ring-3 {
+  inset: 20%;
+  background: radial-gradient(circle at 30% 25%, #1d9bf0, #0b3d91 75%);
+  box-shadow: inset 0 -14px 40px rgba(5, 12, 40, 0.45), 0 20px 50px rgba(11, 61, 145, 0.4);
+}
+
+.ab-core {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+  padding: 0 14%;
+}
+
+.ab-core strong {
+  display: block;
+  font-size: clamp(3.4rem, 7vw, 5.4rem);
+  font-weight: 500;
+  line-height: 1;
+  color: #fff;
+}
+
+.ab-core span {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.ab-chip {
+  position: absolute;
+  z-index: 3;
+  width: clamp(130px, 14vw, 170px);
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--ab-line);
+  box-shadow: 0 18px 40px rgba(11, 26, 74, 0.16);
+  animation: abBob 6s ease-in-out infinite;
+}
+
+.ab-chip strong {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ab-accent);
+}
+
+.ab-chip span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--ab-muted);
+}
+
+.ab-chip-1 { top: 2%; right: -4%; }
+.ab-chip-2 { bottom: 8%; right: -6%; animation-delay: -2s; }
+.ab-chip-3 { bottom: 2%; left: -6%; animation-delay: -4s; }
+
+@keyframes abSpin { to { transform: rotate(360deg); } }
+@keyframes abBob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+/* =================== 3. VISION =================== */
+.ab-vision {
+  margin-top: -64px;
+  border-radius: 56px 56px 0 0;
+  background:
+    radial-gradient(640px 420px at 50% -10%, rgba(63, 180, 255, 0.3), transparent 70%),
+    radial-gradient(500px 340px at 90% 110%, rgba(29, 155, 240, 0.25), transparent 70%),
+    #0a1640;
+  color: #fff;
+  padding: clamp(80px, 10vw, 130px) clamp(20px, 5vw, 70px) clamp(130px, 13vw, 180px);
+  text-align: center;
+  z-index: 2;
+}
+
+.ab-vision::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+
+.ab-vision-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.ab-arch-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 104px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(63, 180, 255, 0.7);
+  border-radius: 999px 999px 8px 8px;
+  color: #3fb4ff;
+  background: rgba(63, 180, 255, 0.08);
+  box-shadow: 0 0 0 10px rgba(63, 180, 255, 0.06), 0 0 50px rgba(63, 180, 255, 0.3);
+  animation: abFloat 5s ease-in-out infinite;
+}
+
+@keyframes abFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.ab-vision .ab-kicker {
+  display: flex;
+  justify-content: center;
+  color: #3fb4ff;
+}
+
+.ab-vision .ab-kicker::after {
+  content: "";
+  width: 38px;
+  height: 2px;
+  background: var(--ab-grad);
+  border-radius: 2px;
+}
+
+.ab-vision h2 {
+  margin: 0 0 28px;
+  font-size: clamp(2.2rem, 4.8vw, 4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, #fff 40%, #3fb4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ab-vision p {
+  position: relative;
+  margin: 0;
+  padding-top: 28px;
+  font-size: clamp(1.02rem, 1.35vw, 1.22rem);
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ab-vision p::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 70px;
+  height: 2px;
+  transform: translateX(-50%);
+  background: var(--ab-grad);
+}
+
+.ab-pillars {
+  list-style: none;
+  margin: 44px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ab-pillar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(8px);
+  font-weight: 500;
+  color: #fff;
+  transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+
+.ab-pillar svg {
+  color: #3fb4ff;
+}
+
+.ab-pillar:hover {
+  transform: translateY(-4px);
+  background: rgba(63, 180, 255, 0.18);
+  border-color: rgba(63, 180, 255, 0.6);
+}
+
+/* =================== 4. INFRASTRUCTURE =================== */
+.ab-infra {
+  margin-top: -64px;
+  border-radius: 56px 56px 0 0;
+  background:
+    radial-gradient(560px 360px at 0% 0%, rgba(63, 180, 255, 0.2), transparent 70%),
+    var(--ab-bg-soft);
+  padding: clamp(56px, 3vw, 120px) clamp(20px, 5vw, 70px) clamp(130px, 13vw, 156px);
+  z-index: 3;
+}
+
+.ab-infra-inner,
+.ab-eco-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.ab-infra-head {
+  margin-bottom: clamp(34px, 5vw, 60px);
+  text-align: center;
+}
+
+.ab-infra-head .ab-kicker {
+  justify-content: center;
+}
+
+.ab-infra-head h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ab-ink);
+}
+
+.ab-infra-head h2 span {
+  background: var(--ab-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* bento grid */
+.ab-infra-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.ab-infra-card {
+  position: relative;
+  background: #fff;
+  border-radius: 26px;
+  padding: 36px 32px 40px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(11, 26, 74, 0.07);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease;
+}
+
+.ab-infra-card.is-wide {
+  grid-column: span 2;
+}
+
+.ab-infra-card::after {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(63, 180, 255, 0.35), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.ab-infra-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(11, 61, 145, 0.25);
+}
+
+.ab-infra-card:hover::after {
+  opacity: 1;
+}
+
+.ab-infra-card.is-dark {
+  background:
+    radial-gradient(400px 260px at 100% 0%, rgba(63, 180, 255, 0.35), transparent 70%),
+    linear-gradient(135deg, #0a1640, #123a8c);
+}
+
+.ab-infra-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.ab-infra-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 20px;
+  background: rgba(11, 120, 201, 0.12);
+  color: var(--ab-accent);
+  transition: background 0.45s ease, color 0.45s ease, transform 0.45s ease;
+}
+
+.ab-infra-card:hover .ab-infra-icon {
+  background: var(--ab-grad);
+  color: #fff;
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.is-dark .ab-infra-icon {
+  background: rgba(255, 255, 255, 0.12);
+  color: #3fb4ff;
+}
+
+.ab-infra-num {
+  font-size: 2.8rem;
+  font-weight: 600;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(11, 120, 201, 0.45);
+}
+
+.is-dark .ab-infra-num {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+}
+
+.ab-infra-card h3 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 14px;
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ab-ink);
+}
+
+.ab-infra-card p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 0.99rem;
+  line-height: 1.8;
+  color: var(--ab-muted);
+}
+
+.is-dark h3 {
+  color: #fff;
+}
+
+.is-dark p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* =================== 5. PRODUCT ECO-SYSTEM =================== */
+.ab-eco {
+  margin-top: -64px;
+  border-radius: 56px 56px 0 0;
+  background:
+    radial-gradient(600px 360px at 100% 100%, rgba(63, 180, 255, 0.2), transparent 70%),
+    #fff;
+  padding: clamp(37px, 3vw, 120px) clamp(20px, 4vw, 70px) clamp(80px, 7vw, 56px);
+;
+  z-index: 4;
+}
+
+.ab-eco-inner {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(36px, 6vw, 90px);
+  align-items: start;
+}
+
+.ab-eco-side {
+  position: sticky;
+  top: 120px;
+}
+
+.ab-eco-side h2 {
+  margin: 0 0 34px;
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ab-ink);
+}
+
+.ab-eco-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.ab-eco-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid var(--ab-line);
+  border-radius: 16px;
+  font-weight: 600;
+  color: var(--ab-ink);
+  overflow: hidden;
+  z-index: 0;
+  box-shadow: 0 6px 18px rgba(11, 26, 74, 0.05);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.ab-eco-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ab-grad);
+  transform: translateX(-101%);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: -1;
+}
+
+.ab-eco-no {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(11, 120, 201, 0.12);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ab-accent);
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+.ab-eco-name {
+  flex: 1;
+  line-height: 1.3;
+}
+
+.ab-eco-arrow {
+  flex: none;
+  opacity: 0.35;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.ab-eco-item:hover {
+  transform: translateY(-5px);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 18px 36px rgba(11, 61, 145, 0.3);
+}
+
+.ab-eco-item:hover::before {
+  transform: translateX(0);
+}
+
+.ab-eco-item:hover .ab-eco-no {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+.ab-eco-item:hover .ab-eco-arrow {
+  opacity: 1;
+  transform: translate(3px, -3px);
+}
+
+.ab-eco-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.ab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 30px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.ab-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.ab-btn:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.ab-btn-solid {
+  background: var(--ab-grad);
+  background-size: 200% 100%;
+  color: #fff;
+  border: 1px solid transparent;
+  box-shadow: 0 14px 30px rgba(11, 61, 145, 0.35);
+}
+
+.ab-btn-solid:hover {
+  background-position: 100% 0;
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(11, 61, 145, 0.5);
+}
+
+.ab-btn-ghost {
+  color: var(--ab-ink);
+  border: 1.5px solid var(--ab-ink);
+}
+
+.ab-btn-ghost:hover {
+  background: var(--ab-ink);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* =================== RESPONSIVE =================== */
+@media (max-width: 1000px) {
+  .ab-intro-top {
+    grid-template-columns: 1fr;
+  }
+  .ab-intro-visual {
+    max-width: 460px;
+  }
+  .ab-chip-1 { right: 0; }
+  .ab-chip-2 { right: 0; }
+  .ab-chip-3 { left: 0; }
+  .ab-infra-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ab-infra-card.is-wide {
+    grid-column: span 2;
+  }
+  .ab-eco-inner {
+    grid-template-columns: 1fr;
+  }
+  .ab-eco-side {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .ab-vision,
+  .ab-infra,
+  .ab-eco {
+    border-radius: 32px 32px 0 0;
+    margin-top: -40px;
+  }
+  .ab-infra-grid,
+  .ab-eco-list {
+    grid-template-columns: 1fr;
+  }
+  .ab-infra-card.is-wide {
+    grid-column: auto;
+  }
+  .ab-chip {
+    width: 128px;
+    padding: 10px 12px;
+  }
+  .ab-chip strong {
+    font-size: 1.3rem;
+  }
+  .ab-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-ring-1,
+  .ab-chip,
+  .ab-arch-badge {
+    animation: none;
+  }
+  .ab-infra-card,
+  .ab-eco-item,
+  .ab-btn,
+  .ab-pillar {
+    transition: none;
+  }
+}

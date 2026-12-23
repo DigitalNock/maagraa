@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight, ChevronDown, ChevronRight, Menu, X } from "lucide-react";
-import { BRAND, PRODUCTS, slug } from "./products";
+import { BRAND, PRODUCTS, itemName, itemSlug } from "./products";
 import "./Navbar.css";
 
 export default function Navbar() {
@@ -10,14 +11,21 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const ref = useRef(null);
 
-  const close = () => { setMenu(false); setDrop(false); setActive(null); };
+  const close = () => {
+    setMenu(false);
+    setDrop(false);
+    setActive(null);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
-    const onOutside = (e) => !ref.current.contains(e.target) && close();
+    const onOutside = (e) =>
+      ref.current && !ref.current.contains(e.target) && close();
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("pointerdown", onOutside);
+
     return () => {
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("pointerdown", onOutside);
@@ -27,51 +35,83 @@ export default function Navbar() {
   const mouse = (fn) => (e) => e.pointerType === "mouse" && fn();
   const isMouse = (e) => e.nativeEvent.pointerType === "mouse";
 
-  // Mouse click se hover wala menu band nahi hoga; touch/keyboard par toggle
+  // Mouse par hover se menu khulta hai; touch/keyboard par click se toggle
   const toggleDrop = (e) => {
     setDrop(isMouse(e) || !drop);
     setActive(null);
   };
+
   const toggleCategory = (e, name) =>
     setActive(!isMouse(e) && active === name ? null : name);
 
   return (
-    <header ref={ref} className={`nav ${scrolled ? "nav--scrolled" : ""}`}
-            onKeyDown={(e) => e.key === "Escape" && close()}>
-<a href="#home" className="nav__brand" onClick={close}>
-  <img src="/logo.png" alt={BRAND} className="nav__logo" />
-</a>
-      <button type="button" className="nav__toggle" onClick={() => setMenu(!menu)}
-              aria-label="Menu" aria-expanded={menu}>
+    <header
+      ref={ref}
+      className={`nav ${scrolled ? "nav--scrolled" : ""}`}
+      onKeyDown={(e) => e.key === "Escape" && close()}
+    >
+      <Link to="/" className="nav__brand" onClick={close}>
+        <img src="/logo.png" alt={BRAND} className="nav__logo" />
+      </Link>
+
+      <button
+        type="button"
+        className="nav__toggle"
+        onClick={() => setMenu(!menu)}
+        aria-label="Menu"
+        aria-expanded={menu}
+      >
         {menu ? <X /> : <Menu />}
       </button>
 
       <nav className={`nav__menu ${menu ? "is-open" : ""}`}>
-        <a className="nav__item" href="#home" onClick={close}>Home</a>
-        <a className="nav__item" href="#about" onClick={close}>About</a>
-        <a className="nav__item" href="#industries" onClick={close}>Quality</a>
+        <Link className="nav__item" to="/" onClick={close}>Home</Link>
+        <Link className="nav__item" to="/about" onClick={close}>About</Link>
+        <Link className="nav__item" to="/quality" onClick={close}>Quality</Link>
 
-        <div className="nav__drop"
-             onPointerEnter={mouse(() => setDrop(true))}
-             onPointerLeave={mouse(() => { setDrop(false); setActive(null); })}>
-          <button type="button" className="nav__item" onClick={toggleDrop} aria-expanded={drop}>
+        <div
+          className="nav__drop"
+          onPointerEnter={mouse(() => setDrop(true))}
+          onPointerLeave={mouse(() => {
+            setDrop(false);
+            setActive(null);
+          })}
+        >
+          <button
+            type="button"
+            className="nav__item"
+            onClick={toggleDrop}
+            aria-expanded={drop}
+          >
             Products <ChevronDown size={15} className="nav__chevron" />
           </button>
 
           <div className={`nav__panel ${drop ? "is-open" : ""}`}>
             {PRODUCTS.map(({ name, items }) => (
-              <div key={name} className="nav__group"
-                   onPointerEnter={mouse(() => setActive(name))}>
-                <button type="button"
-                        className={`nav__category ${active === name ? "is-active" : ""}`}
-                        aria-expanded={active === name}
-                        onClick={(e) => toggleCategory(e, name)}>
+              <div
+                key={name}
+                className="nav__group"
+                onPointerEnter={mouse(() => setActive(name))}
+              >
+                <button
+                  type="button"
+                  className={`nav__category ${active === name ? "is-active" : ""}`}
+                  aria-expanded={active === name}
+                  onClick={(e) => toggleCategory(e, name)}
+                >
                   {name} <ChevronRight size={15} />
                 </button>
+
                 {active === name && (
                   <div className="nav__sub">
                     {items.map((item) => (
-                      <a key={item} href={`#${slug(name)}`} onClick={close}>{item}</a>
+                      <Link
+                        key={`${name}-${itemSlug(item)}`}
+                        to={`/products/${itemSlug(item)}`}
+                        onClick={close}
+                      >
+                        {itemName(item)}
+                      </Link>
                     ))}
                   </div>
                 )}
@@ -79,14 +119,14 @@ export default function Navbar() {
             ))}
           </div>
         </div>
-        <a className="nav__item" href="#industries" onClick={close}>Gallery</a>
 
-        <a className="nav__item" href="#industries" onClick={close}>Clients</a>
-                <a className="nav__item" href="#industries" onClick={close}>Contact Us</a>
+        <Link className="nav__item" to="/gallery" onClick={close}>Gallery</Link>
+        <Link className="nav__item" to="/clients" onClick={close}>Clients</Link>
+        <Link className="nav__item" to="/contact" onClick={close}>Contact Us</Link>
 
-        <a className="nav__cta" href="#contact" onClick={close}>
+        <Link className="nav__cta" to="/contact" onClick={close}>
           Send Enquiry <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
+        </Link>
       </nav>
     </header>
   );

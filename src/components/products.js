@@ -7,7 +7,7 @@ export const PRODUCTS = [
       "Footwear Buckles",
       "Footwear Ornaments",
       "Footwear Logo / Branding Plates",
-      "Rivets & Studs",
+      { name: "Rivets & Studs", slug: "footwear-rivets-studs" },
       "Lace Holders",
       "Trimms",
     ],
@@ -24,30 +24,30 @@ export const PRODUCTS = [
       "Rectangular Rings",
       "Slider & Roller Buckles",
       "H Buckles",
-      "Trimms",
+      "Leather Trimms",
       "End Tip",
       "Plastic Hook",
-      "Rivets & Studs",
+      { name: "Rivets & Studs", slug: "leather-rivets-studs" },
       "Dog Hooks",
     ],
   },
   {
     name: "Belt Bukles",
-    items: ["Belt Buckles", "Reversible Buckles", "Trimms"],
+    items: ["Belt Buckles", "Reversible Buckles", { name: "Trimms", slug: "belt-bukles-trimms" }],
   },
   {
     name: "Metal Fittings",
     items: [
-      "Adjuster Buckle (Metal Fitting)",
+      "Adjuster Buckle (Metal Fittings)",
       "Circular / Flatrings",
-      "D Rings",
+      { name: "D Rings", slug: "metal-d-rings" },
       "Elliptical / Oval Rings",
-      "Handle Holder",
-      "Slider & Roller Buckles",
+            { name: "Handle Holder", slug: "metal-handle-holder" },
+          { name: "Slider & Roller Buckles", slug: "metal-slider-roller-buckles" },
       "Loops",
-      "Suspender Buckles",
-      "End Tip",
-      "Trims",
+      { name: "Suspender Buckles", slug: "metal-suspender-buckles" },
+      { name: "End Tip", slug: "metal-end-tip" },
+      { name: "Trims", slug: "metal-trims" },
     ],
   },
   {
@@ -84,10 +84,10 @@ export const PRODUCTS = [
       "Single / Two Hole Stoppers",
       "Rope Ends / Bell Stoppers",
       "Beads & Toggles",
-      "Suspender Buckles",
-      "Buttons",
+    { name: "Suspender Buckles", slug: "garment-suspender-buckles" },
+    { name: "Buttons", slug: "garment-buttons" },
       "Blazer Pins",
-      "Trimms",
+    { name: "Trimms", slug: "garment-trimms" },
     ],
   },
   {
@@ -96,4 +96,12 @@ export const PRODUCTS = [
   },
 ];
 
-export const slug = (text) => text.toLowerCase().replace(/\s+/g, "-");
+export const slug = (s) =>
+  s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+// Item string ho ya object ({ name, slug }), dono ke liye kaam karta hai
+export const itemName = (item) =>
+  typeof item === "string" ? item : item.name;
+
+export const itemSlug = (item) =>
+  typeof item === "string" ? slug(item) : item.slug;

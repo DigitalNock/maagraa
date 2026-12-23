@@ -1,0 +1,292 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+/* =========================================================
+   MAGRAA - CLIENT PAGE
+   Banner = Footwear Buckles / Contact banner jaisa
+   ========================================================= */
+
+.cl-page {
+  --cl-navy: #0a1a44;
+  --cl-text: #4a5365;
+  --cl-bg: #eaf5ff;
+  --cl-sky: #4db8f5;
+
+  background: var(--cl-bg);
+  color: var(--cl-text);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: clip;
+}
+
+.cl-page *,
+.cl-page *::before,
+.cl-page *::after {
+  box-sizing: border-box;
+}
+
+.cl-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cl-page :focus-visible {
+  outline: 2px solid var(--cl-sky);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   1. INNER BANNER
+   ========================================================= */
+
+.cl-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 550px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 24px 40px; /* 105px = fixed navbar ki height */
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(75% 70% at 50% 92%, rgba(38, 110, 205, 0.6), transparent 72%),
+    linear-gradient(180deg, #0a1a3a 0%, #0e2a56 50%, #123a74 100%);
+}
+
+.cl-banner-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cl-banner-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* halki tirchhi lines */
+.cl-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.028) 0,
+    rgba(255, 255, 255, 0.028) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+.cl-banner-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.cl-title {
+  margin: 0;
+  font-size: clamp(48px, 5.5vw, 108px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  word-spacing: -0.04em;
+  color: #f0f7ff;
+  text-shadow: 0 0 45px rgba(110, 180, 255, 0.35);
+}
+
+.cl-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 34px 0 40px;
+}
+
+.cl-divider i {
+  display: block;
+  width: 52px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #62c4fa);
+}
+
+.cl-divider i:last-child {
+  transform: scaleX(-1);
+}
+
+.cl-divider b {
+  width: 11px;
+  height: 11px;
+  background: var(--cl-sky);
+}
+
+.cl-lead {
+  max-width: 900px;
+  margin: 0 auto 38px;
+  font-size: clamp(16px, 1.25vw, 24px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: #e8f1fc;
+}
+
+.cl-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(110, 160, 230, 0.5);
+  background: rgba(16, 42, 92, 0.55);
+  backdrop-filter: blur(8px);
+  font-size: clamp(15px, 1.05vw, 20px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #cfe2f8;
+}
+
+.cl-crumb a {
+  color: #e8f1fc;
+  transition: color 0.25s ease;
+}
+
+.cl-crumb a:hover {
+  color: var(--cl-sky);
+}
+
+.cl-crumb svg {
+  flex-shrink: 0;
+  color: #cfe2f8;
+}
+
+.cl-crumb span[aria-current] {
+  font-weight: 600;
+  color: var(--cl-sky);
+}
+
+/* =========================================================
+   2. WILL BE UPDATED SOON (curved light section)
+   ========================================================= */
+
+.cl-soon {
+  position: relative;
+  z-index: 3;
+  margin-top: -100px;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 150px 24px 130px;
+  text-align: center;
+  background:
+    radial-gradient(rgba(60, 120, 200, 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(180deg, #e9f2fd 0%, #f7fbff 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7);
+}
+
+.cl-soon-inner {
+  max-width: 720px;
+}
+
+.cl-soon h2 {
+  margin: 0;
+  font-size: clamp(38px, 4.6vw, 80px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--cl-navy);
+}
+
+.cl-soon-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 30px 0 26px;
+}
+
+.cl-soon-rule i {
+  display: block;
+  width: 52px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #2f7fd6);
+}
+
+.cl-soon-rule i:last-child {
+  transform: scaleX(-1);
+}
+
+.cl-soon-rule b {
+  width: 11px;
+  height: 11px;
+  background: #2f7fd6;
+}
+
+.cl-soon p {
+  margin: 0;
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: var(--cl-text);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .cl-banner {
+    min-height: 560px;
+    padding: 95px 18px 70px;
+  }
+
+  .cl-divider {
+    margin: 24px 0 26px;
+  }
+
+  .cl-crumb {
+    padding: 11px 20px;
+    gap: 12px;
+  }
+
+  .cl-soon {
+    margin-top: -70px;
+    min-height: 380px;
+    padding: 110px 20px 90px;
+    border-radius: 48px 48px 0 0;
+  }
+}
+/* ===== Banner background image: blue tint + low opacity ===== */
+.cl-banner-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cl-banner-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;                         /* 0.25 (halki) se 0.5 (zyada) tak badal sakte ho */
+  filter: grayscale(1) contrast(1.1);    /* beige/gold rang hata deta hai */
+  mix-blend-mode: luminosity;            /* image navy banner ke rang mein ghul jaati hai */
+}
+
+/* image ke upar navy-blue fade: text saaf rahe aur neeche blue glow rahe */
+.cl-banner-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(75% 70% at 50% 92%, rgba(38, 110, 205, 0.55), transparent 72%),
+    linear-gradient(180deg, rgba(10, 26, 58, 0.82) 0%, rgba(14, 42, 86, 0.5) 50%, rgba(18, 58, 116, 0.6) 100%);
+}
