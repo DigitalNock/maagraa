@@ -85,23 +85,6 @@ const INFRA = [
   },
 ];
 
-/* ---------- section 5: product eco-system (docx) ---------- */
-const PRODUCTS = [
-  "Branding badges",
-  "Adjustable belt buckles",
-  "Belt buckles",
-  "Footwear fittings",
-  "Plastic fittings",
-  "Dog hooks",
-  "Blazer pins & Trims",
-  "Isofix buttons",
-  "Metal / Plastic buttons",
-  "Toggles",
-  "Belt keepers & lace holder/studs",
-  "Zip pullers",
-  "Key chains",
-];
-
 const fmt = (n) => Math.round(n).toLocaleString("en-US");
 
 export default function About() {
@@ -368,39 +351,6 @@ export default function About() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ============ 5. OUR PRODUCT ECO-SYSTEM ============ */}
-      <section className="ab-eco">
-        <div className="ab-eco-inner">
-          <div className="ab-eco-side">
-            <span className="ab-kicker">Products</span>
-            <h2>Our Product Eco-System</h2>
-
-            <div className="ab-eco-actions">
-              <Link to="/products" className="ab-btn ab-btn-solid">
-                <span>View products</span>
-                <ArrowUpRight size={18} />
-              </Link>
-              <Link to="/contact" className="ab-btn ab-btn-ghost">
-                <span>Contact us</span>
-                <ArrowUpRight size={18} />
-              </Link>
-            </div>
-          </div>
-
-          <ul className="ab-eco-list">
-            {PRODUCTS.map((name, i) => (
-              <li className="ab-eco-item" key={name}>
-                <span className="ab-eco-no">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="ab-eco-name">{name}</span>
-                <ArrowUpRight size={18} className="ab-eco-arrow" />
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     </main>

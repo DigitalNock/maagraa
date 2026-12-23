@@ -38,12 +38,14 @@ export default function About() {
 
         <div>
           <p>
-              Magraa Fashions bridges fashion-forward aesthetics with industrial-grade
-              functionality. Backed by nearly 35+ years of manufacturing expertise, we engineer an
-              extensive catalogue of 5,000+ products. Operating out of an expanded, state-of-the-art
-              manufacturing facility in Electronic City, Bengaluru — one of India&apos;s leading
-              industrial hubs—we transform raw materials into durable, stylish components that
-              elevate Fashion products across global markets.
+            Magraa Fashions bridges fashion-forward aesthetics with
+            industrial-grade functionality. Backed by nearly 35+ years of
+            manufacturing expertise, we engineer an extensive catalogue of
+            5,000+ products. Operating out of an expanded, state-of-the-art
+            manufacturing facility in Electronic City, Bengaluru — one of
+            India&apos;s leading industrial hubs—we transform raw materials into
+            durable, stylish components that elevate Fashion products across
+            global markets.
           </p>
 
           <Link to="/about" className="about__link">
